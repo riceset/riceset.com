@@ -23,7 +23,7 @@ const HomeAbout: QuartzComponent = () => (
         <span class="tilt-shadow" aria-hidden="true"></span>
         <div class="home-about-portrait-card tilt-card">
           <img
-            src="/static/portrait.webp"
+            src="/static/portrait-2.webp"
             {...localizedAttrs({
               alt: {
                 en: "Portrait of Thiago Komeno",
