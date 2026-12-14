@@ -173,8 +173,8 @@ export default (() => {
         <link
           rel="icon"
           href={faviconIcoPath}
+          type="image/x-icon"
           sizes="16x16 32x32 48x48 96x96"
-          media="(prefers-color-scheme: light)"
         />
         <link rel="icon" href={faviconSvgPath} type="image/svg+xml" sizes="any" />
         <link rel="apple-touch-icon" href={appleTouchIconPath} sizes="180x180" />
