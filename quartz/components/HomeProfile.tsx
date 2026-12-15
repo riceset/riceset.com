@@ -249,15 +249,6 @@ const hackathons: Entry[] = [
     orgPlus: ["Tokyo Student Network"],
     result: { en: "1st Place", zh: "第一名" },
     place: tokyo,
-    links: [
-      {
-        label: {
-          en: "Group photo on Instagram",
-          zh: "Instagram 上的大合照",
-        },
-        url: "https://www.instagram.com/p/DZ_XJXogen8/",
-      },
-    ],
   },
   {
     date: { en: "Apr 2026", zh: "2026 年 4 月" },
@@ -266,15 +257,6 @@ const hackathons: Entry[] = [
     orgPlus: ["Cybozu", "MIXI", "pixiv"],
     result: { en: "Winner", zh: "得獎" },
     place: tokyo,
-    links: [
-      {
-        label: {
-          en: "Group photo on X",
-          zh: "X 上的大合照",
-        },
-        url: "https://x.com/HR_mixi/status/2042940019481223188",
-      },
-    ],
   },
   {
     date: { en: "Sep 2024", zh: "2024 年 9 月" },
