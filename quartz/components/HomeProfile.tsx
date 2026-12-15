@@ -26,9 +26,6 @@ interface Entry {
   articleUrl?: string
   // Replaces the linked article's title, for titles too long to show.
   articleLabel?: Localized
-  // A product on the Projects page that this entry relates to: a link, not a description.
-  projectUrl?: string
-  projectLabel?: string
   // External follow-ups listed under the description, e.g. a recording or press.
   links?: { label: Localized; url: string }[]
 }
@@ -108,8 +105,6 @@ const awards: Entry[] = [
     },
     articleUrl: "/Swift-Student-Challenge-2026",
     articleLabel: "Swift Student Challenge",
-    projectUrl: "/projects#diary",
-    projectLabel: "Diary",
   },
   {
     date: years(2023),
@@ -186,8 +181,6 @@ const hackathons: Entry[] = [
     org: "Deloitte",
     result: { en: "1st Place", zh: "第一名" },
     place: tokyo,
-    projectUrl: "/projects#tabekiri",
-    projectLabel: "Tabekiri",
   },
   {
     date: { en: "Jun 2026", zh: "2026 年 6 月" },
@@ -447,17 +440,6 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
                 <T text={entry.articleLabel ?? articleTitle(entry.articleUrl)} />
                 <span class="about-arrow" aria-hidden="true">
                   {"⁠ →"}
-                </span>
-              </a>
-            )}
-            {entry.projectUrl && (
-              <a class="about-entry-link" href={entry.projectUrl}>
-                <span class="about-entry-link-label">
-                  <T text={{ en: "Project", zh: "作品" }} />
-                </span>
-                {entry.projectLabel}
-                <span class="about-arrow" aria-hidden="true">
-                  {"⁠ →"}
                 </span>
               </a>
             )}
