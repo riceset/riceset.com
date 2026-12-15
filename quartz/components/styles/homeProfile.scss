@@ -158,6 +158,13 @@ $about-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   color: var(--gray);
 }
 
+// A result like "1st Place" leads the org line in the primary text color, so it is the first
+// thing seen under the title and lines up down the list.
+.about-entry-result {
+  color: var(--dark);
+  font-weight: 500;
+}
+
 .about-entry-desc {
   max-width: 36rem;
   margin: 0.6rem 0 0;

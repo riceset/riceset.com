@@ -19,6 +19,8 @@ interface Entry {
   // Co-organizers, shown as a plain "+N" after the org; hover, focus or tap reveals their names.
   orgPlus?: string[]
   detail?: Localized
+  // A competition result ("1st Place"): leads the org line, set apart from the quieter detail.
+  result?: Localized
   place?: Localized
   description?: Localized
   articleUrl?: string
@@ -47,10 +49,6 @@ const ongoingSince = (start: Record<SiteLang, string>): Localized => ({
 
 const tokyo: Localized = { en: "Tokyo", zh: "東京" }
 const seoul: Localized = { en: "Seoul", zh: "首爾" }
-const studentOrganization: Localized = {
-  en: "Student Organization",
-  zh: "學生社團",
-}
 
 const experience: Entry[] = [
   {
@@ -158,7 +156,6 @@ const community: Entry[] = [
       zh: "核心團隊成員",
     },
     org: "Japan's Venture Academy",
-    detail: studentOrganization,
     place: tokyo,
     description: {
       en: "Member of the Lab department at Japan's Venture Academy, a student-led startup community supported by Shibuya Startup Support, focused on experimenting with new ideas and building entrepreneurial initiatives.",
@@ -167,15 +164,14 @@ const community: Entry[] = [
   },
   {
     date: ongoingSince({
-      en: "Oct 2026",
-      zh: "2026 年 10 月",
+      en: "Nov 2026",
+      zh: "2026 年 11 月",
     }),
     title: {
       en: "Frontend Team Member",
       zh: "前端團隊成員",
     },
     org: "GDGoC Waseda University",
-    detail: studentOrganization,
     place: tokyo,
     description: {
       en: "Member of the frontend team at Waseda University's Google-supported student developer community.",
@@ -184,15 +180,14 @@ const community: Entry[] = [
   },
   {
     date: ongoingSince({
-      en: "Oct 2026",
-      zh: "2026 年 10 月",
+      en: "Nov 2026",
+      zh: "2026 年 11 月",
     }),
     title: {
       en: "Case Department Member",
       zh: "案例部門成員",
     },
     org: "OVAL JAPAN",
-    detail: studentOrganization,
     place: tokyo,
     description: {
       en: "At OVAL JAPAN, which organizes business contests for students, I’m on the team that develops contest topics and materials for participants.",
@@ -209,10 +204,6 @@ const community: Entry[] = [
       zh: "谷歌學生大使",
     },
     org: "Google Japan",
-    detail: {
-      en: "Ambassador Program",
-      zh: "大使計畫",
-    },
     place: tokyo,
     description: {
       en: "Part of the program’s first cohort, sharing everyday AI use cases with more than 1,000 followers. Helped fellow university students learn to use AI safely and effectively.",
@@ -243,14 +234,14 @@ const hackathons: Entry[] = [
     title: "NextGen Hackacase Hackathon",
     org: "Deloitte",
     orgPlus: ["Tokyo Student Network"],
-    detail: { en: "1st Place", zh: "第一名" },
+    result: { en: "1st Place", zh: "第一名" },
     place: tokyo,
   },
   {
     date: { en: "Jun 2026", zh: "2026 年 6 月" },
     title: "Build with OpenAI Hackathon",
     org: "OpenAI",
-    detail: {
+    result: {
       en: "Finalist",
       zh: "入圍決賽",
     },
@@ -261,7 +252,7 @@ const hackathons: Entry[] = [
     title: "SDGs to Startups Hackathon",
     org: "Tokyo AI",
     orgPlus: ["Tokyo Student Network"],
-    detail: { en: "1st Place", zh: "第一名" },
+    result: { en: "1st Place", zh: "第一名" },
     place: tokyo,
     links: [
       {
@@ -278,7 +269,7 @@ const hackathons: Entry[] = [
     title: "try! Swift Tokyo Hackathon",
     org: { en: "Mercari", zh: "Mercari" },
     orgPlus: ["Cybozu", "MIXI", "pixiv"],
-    detail: { en: "Winner", zh: "得獎" },
+    result: { en: "Winner", zh: "得獎" },
     place: tokyo,
     links: [
       {
@@ -295,7 +286,7 @@ const hackathons: Entry[] = [
     title: "24-Hour Hackathon by 42 Asia",
     org: "SUTD",
     orgPlus: ["École 42", "foodpanda"],
-    detail: { en: "2nd Place", zh: "第二名" },
+    result: { en: "2nd Place", zh: "第二名" },
     place: seoul,
     links: [
       {
@@ -495,8 +486,20 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
             <h3 class="about-entry-title" lang={entry.titleLang}>
               <T text={entry.title} />
             </h3>
-            {(entry.org || entry.detail) && (
+            {(entry.org || entry.detail || entry.result) && (
               <p class="about-entry-org" lang={entry.orgLang}>
+                {entry.result && (
+                  <>
+                    <span class="about-entry-result">
+                      <T text={entry.result} />
+                    </span>
+                    {entry.org && (
+                      <span class="about-entry-sep" aria-hidden="true">
+                        ·
+                      </span>
+                    )}
+                  </>
+                )}
                 <T text={entry.org} />
                 {entry.orgPlus && (
                   <span class="about-entry-plus" role="button">
