@@ -54,6 +54,7 @@ const experience: Entry[] = [
   {
     title: "Ken",
     org: "BaseMe",
+    detail: { en: "Product Engineer", zh: "產品工程師" },
     place: tokyo,
     date: {
       en: "May 2026 – Dec 2026",
@@ -67,6 +68,7 @@ const experience: Entry[] = [
   {
     title: "LINE",
     org: "LY Corporation",
+    detail: { en: "iOS Engineer", zh: "iOS 工程師" },
     place: { en: "Fukuoka", zh: "福岡" },
     date: { en: "Aug – Sep 2026", zh: "2026 年 8 月至 9 月" },
     articleUrl: "/LINE-Internship",
@@ -78,6 +80,7 @@ const experience: Entry[] = [
   {
     title: "Eight",
     org: "Sansan",
+    detail: { en: "iOS Engineer", zh: "iOS 工程師" },
     place: tokyo,
     date: { en: "Aug – Sep 2026", zh: "2026 年 8 月至 9 月" },
     articleUrl: "/Sansan-Internship",
@@ -89,6 +92,7 @@ const experience: Entry[] = [
   {
     title: { en: "FamilyAlbum", zh: "家家相簿" },
     org: "MIXI",
+    detail: { en: "iOS Engineer", zh: "iOS 工程師" },
     place: tokyo,
     date: { en: "Jan – Mar 2026", zh: "2026 年 1 月至 3 月" },
     articleUrl: "/MIXI-Internship",
@@ -133,15 +137,6 @@ const awards: Entry[] = [
       en: "Awarded through embassy recommendation, covering full tuition, living expenses, and travel for undergraduate studies in Japan.",
       zh: "2023 年透過日本大使館推薦，獲得 MEXT 大學部獎學金，並赴日留學。",
     },
-    links: [
-      {
-        label: {
-          en: "Covered by Brasil Nippou",
-          zh: "Brasil Nippou 報導",
-        },
-        url: "https://brasilnippou.com/ja/articles/230329-24colonia",
-      },
-    ],
   },
 ]
 
