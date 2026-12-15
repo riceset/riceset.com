@@ -133,7 +133,7 @@ const community: Entry[] = [
       en: "Frontend Team Member",
       zh: "前端團隊成員",
     },
-    org: "GDG on Campus — Waseda University",
+    org: "GDGoC Waseda University",
     place: tokyo,
     description: {
       en: "Member of the frontend team at Waseda University's Google-supported student developer community.",
