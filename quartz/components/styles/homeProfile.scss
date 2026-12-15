@@ -175,95 +175,6 @@ $about-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   }
 }
 
-// Grouped items (several roles at one company, or one role at several) reuse the entry grid:
-// each item's date and place sit in the margin column, like any other entry, and its title,
-// company and text on the right. A dot per item and a thin line between them form the
-// timeline. The list reaches back into the margin column so the items can use it.
-.about-entry-roles {
-  --role-gap: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: var(--role-gap);
-  margin: 1.1rem 0 0 calc(-8.5rem - 1.5rem);
-  padding: 0;
-  list-style: none;
-}
-
-.about-entry-role {
-  display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
-  column-gap: 1.5rem;
-  margin: 0;
-}
-
-// Aligns the margin text with the first line of the smaller item title.
-.about-entry-role-when {
-  padding-top: 0.3rem;
-}
-
-.about-entry-role-when-inline {
-  display: none;
-}
-
-.about-entry-role-main {
-  position: relative;
-  min-width: 0;
-  padding-left: 1.4rem;
-
-  &::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.5rem;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--gray);
-  }
-}
-
-// The same 0.4rem gap under a dot and above the next one: a dot's bottom edge is at
-// 0.875rem, and the next dot starts one list gap plus its 0.5rem offset below this item.
-.about-entry-role:not(:last-child) .about-entry-role-main::after {
-  content: "";
-  position: absolute;
-  left: 2.5px;
-  top: 1.275rem;
-  bottom: calc(-1 * var(--role-gap) - 0.1rem);
-  width: 1px;
-  background: var(--lightgray);
-}
-
-.about-entry-role-title {
-  margin: 0;
-  font-family: $about-serif;
-  font-size: 1.15rem;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--dark);
-
-  & [data-text-lang="zh"] {
-    font-family: "Instrument Serif", "Noto Serif TC", serif;
-  }
-}
-
-.about-entry-role-meta {
-  margin: 0.3rem 0 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--gray);
-
-  .about-entry-sep {
-    margin: 0 0.5em;
-  }
-}
-
-// The company stands out from the quieter place and dates beside it.
-.about-entry-role-company {
-  color: var(--darkgray);
-}
-
 .about-entry-link,
 .about-entry-link:visited {
   display: block;
@@ -394,11 +305,6 @@ $about-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
     order: 2;
   }
 
-  // A grouped entry has no date of its own; on desktop its empty margin cell holds the column.
-  .about-entry-when:empty {
-    display: none;
-  }
-
   .about-entry-when {
     order: 3;
     flex-direction: row;
@@ -415,37 +321,8 @@ $about-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   }
 
   .about-entry-desc,
-  .about-entry-link,
-  .about-entry-roles {
+  .about-entry-link {
     order: 4;
-  }
-
-  // No margin column on phones: the list stops reaching into it, and each item's date and
-  // place drop to one quiet line under its title instead.
-  .about-entry-roles {
-    margin-left: 0;
-  }
-
-  .about-entry-role {
-    display: block;
-  }
-
-  .about-entry-role-when {
-    display: none;
-  }
-
-  .about-entry-role-when-inline {
-    display: block;
-    margin: 0.2rem 0 0;
-    font-family: var(--codeFont);
-    font-size: 0.72rem;
-    line-height: 1.4;
-    color: var(--gray);
-
-    .about-entry-sep {
-      margin: 0 0.5em;
-      font-weight: 700;
-    }
   }
 
   // Wrapped flex rows don't share columns, so an odd count looks lopsided.
