@@ -21,11 +21,25 @@ interface Entry {
   detail?: Localized
   place?: Localized
   description?: Localized
+  roles?: Role[]
   articleUrl?: string
   // Replaces the linked article's title, for titles too long to show.
   articleLabel?: Localized
   // External follow-ups listed under the description, e.g. a recording or press.
   links?: { label: Localized; url: string }[]
+}
+
+// One stop on a timeline under a shared heading: several roles at one organization, or one
+// role at several organizations (like LinkedIn's grouped positions). The entry carries the
+// shared heading; each stop its own title, dates and text.
+interface Role {
+  title: Localized
+  org?: Localized
+  detail?: Localized
+  place?: Localized
+  date: Localized
+  description: Localized
+  articleUrl?: string
 }
 
 interface Language {
@@ -55,79 +69,87 @@ const studentOrganization: Localized = {
   en: "Student Organization",
   zh: "學生社團",
 }
-const appDevEngineer: Localized = {
-  en: "Application Development Engineer",
-  zh: "應用程式開發工程師",
+const iosEngineer: Localized = {
+  en: "iOS Engineer",
+  zh: "iOS 工程師",
 }
 
 const experience: Entry[] = [
   {
-    date: ongoingSince({
-      en: "May 2026",
-      zh: "2026 年 5 月",
-    }),
-    title: {
-      en: "Full-Stack Software Engineer",
-      zh: "全端軟體工程師",
-    },
-    org: "BaseMe",
-    detail: {
-      en: "Part-time",
-      zh: "兼職",
-    },
-    place: tokyo,
-    description: {
-      en: "Built features for BaseMe’s AI career chat, such as using your notes as context and stopping a reply, and redesigned how company recommendations appear. Students can now see how many times their profile has been viewed.",
-      zh: "為 BaseMe 的 AI 職涯聊天新增兩項功能：回答時參考學生的筆記，以及讓學生能中途停止生成回答。也依新版設計調整推薦企業區塊，並讓學生能查看自己個人檔案的瀏覽次數。",
-    },
+    title: { en: "Product Engineer", zh: "產品工程師" },
+    org: "",
+    roles: [
+      {
+        title: { en: "Infrastructure Engineer", zh: "基礎架構工程師" },
+        org: "BaseMe",
+        detail: { en: "Part-time", zh: "兼職" },
+        place: tokyo,
+        date: {
+          en: "Sep 2026 – Dec 2026",
+          zh: "2026 年 9 月至 12 月",
+        },
+        description: {
+          en: "Managed AWS database replicas through Terraform and coordinated database and operating system upgrades within a single maintenance window. Built automated Slack alerts to help the team detect service outages before users reported them. Identified unnecessary audit logging that accounted for 78% of a 30-million-row database table and stopped recording those changes.",
+          zh: "使用 Terraform 管理 AWS 資料庫的唯讀副本，並在同一次維護時段完成資料庫與作業系統更新。建立 Slack 自動告警機制，協助團隊在使用者回報前發現服務異常。找出不必要的稽核紀錄，這類紀錄占一個三千萬筆資料表的 78%，並停止記錄相關異動。",
+        },
+      },
+      {
+        title: { en: "Full-Stack Engineer", zh: "全端工程師" },
+        org: "BaseMe",
+        detail: { en: "Part-time", zh: "兼職" },
+        place: tokyo,
+        date: {
+          en: "May 2026 – Dec 2026",
+          zh: "2026 年 5 月至 12 月",
+        },
+        description: {
+          en: "Built features for an AI-powered career platform for university students, allowing students to use their personal notes in career conversations. Improved company recommendations by making it easier to explore employers directly from the chat. Added profile view counts and built native iOS features for managing profile visibility and notification permissions.",
+          zh: "為面向大學生的 AI 職涯平台開發新功能，讓學生能在職涯對話中使用個人筆記。改善企業推薦功能，讓學生能直接透過聊天室深入了解企業。新增個人檔案瀏覽次數，並在原生 iOS App 中開發個人檔案公開設定及通知權限管理功能。",
+        },
+      },
+    ],
   },
   {
-    date: {
-      en: "Aug – Sep 2026",
-      zh: "2026 年 8 月至 9 月",
-    },
-    title: appDevEngineer,
-    org: {
-      en: "LY Corporation",
-      zh: "LY Corporation",
-    },
-    detail: internship,
-    place: { en: "Fukuoka", zh: "福岡" },
-    articleUrl: "/LINE-Internship",
-    description: {
-      en: "Updated LINE’s sticker and emoji settings screens in UIKit for the Liquid Glass redesign and fixed layout issues that appeared in iOS 26, refining the details with designers in English and Japanese. Also prototyped migrating the coin history screen footer from UIKit to SwiftUI.",
-      zh: "配合 Liquid Glass 的設計，以 UIKit 更新 LINE 的貼圖與表情貼設定畫面，並修正 iOS 26 的版面問題。與設計師以日文和英文討論畫面細節，依討論結果調整 UI。另外，也製作了將代幣紀錄畫面的底部區塊由 UIKit 改用 SwiftUI 的原型。",
-    },
-  },
-  {
-    date: {
-      en: "Aug – Sep 2026",
-      zh: "2026 年 8 月至 9 月",
-    },
-    title: appDevEngineer,
-    org: "Sansan",
-    detail: internship,
-    place: tokyo,
-    articleUrl: "/Sansan-Internship",
-    description: {
-      en: "Built a proof of concept for on-device business card search in Japanese with Apple’s Foundation Models and MeCab, matching natural-language queries to names and companies. At Eight, also revised when its TipKit tips for Eight Premium appear and removed an unneeded toolbar from the Premium screen to give its web page more room, writing the specs for both.",
-      zh: "使用 Apple 的 Foundation Models 和 MeCab，開發了在裝置端執行的概念驗證，讓使用者能用日文句子搜尋名片。在 Eight，調整了以 TipKit 呈現的 Eight Premium 方案提示規則，也移除 Premium 介紹畫面中不必要的工具列，讓網頁有更多顯示空間。負責兩項修改的實作與規格書。",
-    },
-  },
-  {
-    date: {
-      en: "Jan – Mar 2026",
-      zh: "2026 年 1 月至 3 月",
-    },
-    title: appDevEngineer,
-    org: "MIXI",
-    detail: internship,
-    place: tokyo,
-    articleUrl: "/MIXI-Internship",
-    description: {
-      en: "For FamilyAlbum, I restricted an AI feature that identifies family members in photos and suggests photos for albums to countries where it could legally be offered. I cached country lookup results to avoid repeated API calls and used Swift Testing to cover allowed, blocked, and unknown-country cases. I also replaced PanModal with native iOS sheets after it ran into issues on iOS 26.",
-      zh: "在「家家相簿」（FamilyAlbum），為 AI 照片推薦功能加入國別使用限制。這項功能會辨識照片中的家人，推薦適合放進相簿的照片；加入限制後，只會在法規允許的國家提供。將國家判定結果存入快取，以減少重複呼叫 API，並用 Swift Testing 測試可使用、不可使用及無法判定國家的情況。PanModal 在 iOS 26 出現問題後，也將相關畫面改用 iOS 原生的 sheet。",
-    },
+    title: iosEngineer,
+    org: "",
+    roles: [
+      {
+        title: "LINE",
+        org: "LY Corporation",
+        detail: internship,
+        place: { en: "Fukuoka", zh: "福岡" },
+        date: { en: "Aug – Sep 2026", zh: "2026 年 8 月至 9 月" },
+        articleUrl: "/LINE-Internship",
+        description: {
+          en: "Updated LINE’s sticker and emoji settings screens in UIKit for the Liquid Glass redesign and fixed layout issues that appeared in iOS 26, refining the details with designers in English and Japanese. Also prototyped migrating the coin history screen footer from UIKit to SwiftUI.",
+          zh: "配合 Liquid Glass 的設計，以 UIKit 更新 LINE 的貼圖與表情貼設定畫面，並修正 iOS 26 的版面問題。與設計師以日文和英文討論畫面細節，依討論結果調整 UI。另外，也製作了將代幣紀錄畫面的底部區塊由 UIKit 改用 SwiftUI 的原型。",
+        },
+      },
+      {
+        title: "Eight",
+        org: "Sansan",
+        detail: internship,
+        place: tokyo,
+        date: { en: "Aug – Sep 2026", zh: "2026 年 8 月至 9 月" },
+        articleUrl: "/Sansan-Internship",
+        description: {
+          en: "Built a proof of concept for on-device business card search in Japanese with Apple’s Foundation Models and MeCab, matching natural-language queries to names and companies. At Eight, also revised when its TipKit tips for Eight Premium appear and removed an unneeded toolbar from the Premium screen to give its web page more room, writing the specs for both.",
+          zh: "使用 Apple 的 Foundation Models 和 MeCab，開發了在裝置端執行的概念驗證，讓使用者能用日文句子搜尋名片。在 Eight，調整了以 TipKit 呈現的 Eight Premium 方案提示規則，也移除 Premium 介紹畫面中不必要的工具列，讓網頁有更多顯示空間。負責兩項修改的實作與規格書。",
+        },
+      },
+      {
+        title: { en: "FamilyAlbum", zh: "家家相簿" },
+        org: "MIXI",
+        detail: internship,
+        place: tokyo,
+        date: { en: "Jan – Mar 2026", zh: "2026 年 1 月至 3 月" },
+        articleUrl: "/MIXI-Internship",
+        description: {
+          en: "For FamilyAlbum, I restricted an AI feature that identifies family members in photos and suggests photos for albums to countries where it could legally be offered. I cached country lookup results to avoid repeated API calls and used Swift Testing to cover allowed, blocked, and unknown-country cases. I also replaced PanModal with native iOS sheets after it ran into issues on iOS 26.",
+          zh: "在「家家相簿」（FamilyAlbum），為 AI 照片推薦功能加入國別使用限制。這項功能會辨識照片中的家人，推薦適合放進相簿的照片；加入限制後，只會在法規允許的國家提供。將國家判定結果存入快取，以減少重複呼叫 API，並用 Swift Testing 測試可使用、不可使用及無法判定國家的情況。PanModal 在 iOS 26 出現問題後，也將相關畫面改用 iOS 原生的 sheet。",
+        },
+      },
+    ],
   },
 ]
 
@@ -525,29 +547,96 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
             <h3 class="about-entry-title" lang={entry.titleLang}>
               <T text={entry.title} />
             </h3>
-            <p class="about-entry-org" lang={entry.orgLang}>
-              <T text={entry.org} />
-              {entry.orgPlus && (
-                <span class="about-entry-plus" role="button">
-                  +{entry.orgPlus.length}
-                  <span class="about-entry-plus-tip">{entry.orgPlus.join(", ")}</span>
-                </span>
-              )}
-              {entry.detail && (
-                <>
-                  <span class="about-entry-sep" aria-hidden="true">
-                    ·
+            {(entry.org || entry.detail) && (
+              <p class="about-entry-org" lang={entry.orgLang}>
+                <T text={entry.org} />
+                {entry.orgPlus && (
+                  <span class="about-entry-plus" role="button">
+                    +{entry.orgPlus.length}
+                    <span class="about-entry-plus-tip">{entry.orgPlus.join(", ")}</span>
                   </span>
-                  <span class="about-entry-detail">
-                    <T text={entry.detail} />
-                  </span>
-                </>
-              )}
-            </p>
+                )}
+                {entry.detail && (
+                  <>
+                    {entry.org && (
+                      <span class="about-entry-sep" aria-hidden="true">
+                        ·
+                      </span>
+                    )}
+                    <span class="about-entry-detail">
+                      <T text={entry.detail} />
+                    </span>
+                  </>
+                )}
+              </p>
+            )}
             {entry.description && (
               <p class="about-entry-desc">
                 <T text={entry.description} />
               </p>
+            )}
+            {entry.roles && (
+              <ol class="about-entry-roles">
+                {entry.roles.map((role) => (
+                  <li class="about-entry-role">
+                    <p class="about-entry-when about-entry-role-when">
+                      <span>
+                        <T text={role.date} />
+                      </span>
+                      {role.place && (
+                        <span>
+                          <T text={role.place} />
+                        </span>
+                      )}
+                    </p>
+                    <div class="about-entry-role-main">
+                      <h4 class="about-entry-role-title">
+                        <T text={role.title} />
+                      </h4>
+                      {(role.org || role.detail) && (
+                        <p class="about-entry-role-meta">
+                          {role.org && (
+                            <span class="about-entry-role-company">
+                              <T text={role.org} />
+                            </span>
+                          )}
+                          {role.org && role.detail && (
+                            <span class="about-entry-sep" aria-hidden="true">
+                              ·
+                            </span>
+                          )}
+                          {role.detail && <T text={role.detail} />}
+                        </p>
+                      )}
+                      <p class="about-entry-role-when-inline">
+                        <T text={role.date} />
+                        {role.place && (
+                          <>
+                            <span class="about-entry-sep" aria-hidden="true">
+                              ·
+                            </span>
+                            <T text={role.place} />
+                          </>
+                        )}
+                      </p>
+                      <p class="about-entry-desc">
+                        <T text={role.description} />
+                      </p>
+                      {role.articleUrl && (
+                        <a class="about-entry-link" href={role.articleUrl}>
+                          <span class="about-entry-link-label">
+                            <T text={{ en: "Write-up", zh: "文章" }} />
+                          </span>
+                          <T text={articleTitle(role.articleUrl)} />
+                          <span class="about-arrow" aria-hidden="true">
+                            {"⁠ →"}
+                          </span>
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
             )}
             {entry.articleUrl && (
               <a class="about-entry-link" href={entry.articleUrl}>
