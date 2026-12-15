@@ -52,19 +52,6 @@ const seoul: Localized = { en: "Seoul", zh: "首爾" }
 
 const experience: Entry[] = [
   {
-    title: "Ken",
-    org: "BaseMe",
-    place: tokyo,
-    date: {
-      en: "May 2026 – Dec 2026",
-      zh: "2026 年 5 月至 12 月",
-    },
-    description: {
-      en: "Built features for an AI-powered career platform for university students, including personal notes in career conversations, easier ways to explore employers from the chat, profile view counts, and native iOS settings for profile visibility and notification permissions. Also managed AWS database replicas through Terraform, coordinated database and operating system upgrades within a single maintenance window, and built automated Slack alerts so the team can spot outages.",
-      zh: "為面向大學生的 AI 職涯平台開發新功能，包括讓學生在職涯對話中使用個人筆記、能直接透過聊天室深入了解企業、個人檔案瀏覽次數，以及原生 iOS App 的個人檔案公開設定與通知權限管理。同時使用 Terraform 管理 AWS 資料庫的唯讀副本，在同一次維護時段完成資料庫與作業系統更新，並建立 Slack 自動告警機制，讓團隊能及時發現服務異常。",
-    },
-  },
-  {
     title: "LINE",
     org: "LY Corporation",
     place: { en: "Fukuoka", zh: "福岡" },
