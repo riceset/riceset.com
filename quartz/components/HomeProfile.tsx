@@ -143,22 +143,6 @@ const community: Entry[] = [
       zh: "2026 年 11 月",
     }),
     title: {
-      en: "Core Team Member",
-      zh: "核心團隊成員",
-    },
-    org: "Japan's Venture Academy",
-    place: tokyo,
-    description: {
-      en: "Member of the Lab department at Japan's Venture Academy, a student-led startup community supported by Shibuya Startup Support, focused on experimenting with new ideas and building entrepreneurial initiatives.",
-      zh: "在 Shibuya Startup Support 支持、由學生主導的新創社群 Japan's Venture Academy 中，參與 Lab 部門。嘗試新的點子，推動創業相關的計畫。",
-    },
-  },
-  {
-    date: ongoingSince({
-      en: "Nov 2026",
-      zh: "2026 年 11 月",
-    }),
-    title: {
       en: "Frontend Team Member",
       zh: "前端團隊成員",
     },
@@ -167,22 +151,6 @@ const community: Entry[] = [
     description: {
       en: "Member of the frontend team at Waseda University's Google-supported student developer community.",
       zh: "在 Google 支持的早稻田大學學生開發者社群中，擔任前端團隊成員。",
-    },
-  },
-  {
-    date: ongoingSince({
-      en: "Nov 2026",
-      zh: "2026 年 11 月",
-    }),
-    title: {
-      en: "Case Department Member",
-      zh: "案例部門成員",
-    },
-    org: "OVAL JAPAN",
-    place: tokyo,
-    description: {
-      en: "At OVAL JAPAN, which organizes business contests for students, I’m on the team that develops contest topics and materials for participants.",
-      zh: "OVAL JAPAN 舉辦面向學生的商業企劃競賽。我在案例部門，參與規劃競賽題目和準備參賽資料。",
     },
   },
   {
