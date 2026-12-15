@@ -208,7 +208,7 @@ const hackathons: Entry[] = [
   },
   {
     date: { en: "Sep 2024", zh: "2024 年 9 月" },
-    title: "42 Asia Hackathon",
+    title: "42 Asia 24-Hour",
     org: "SUTD",
     result: { en: "2nd Place", zh: "第二名" },
     place: seoul,
