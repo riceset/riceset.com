@@ -341,15 +341,6 @@ const talks: Entry[] = [
       en: "Spoke at a Consulate-General of Japan in São Paulo webinar, sharing my MEXT scholarship experience with prospective students.",
       zh: "在日本駐聖保羅總領事館舉辦的線上講座中，向有意申請 MEXT 獎學金的學生分享留學經驗。",
     },
-    links: [
-      {
-        label: {
-          en: "Watch the webinar on YouTube",
-          zh: "在 YouTube 看講座",
-        },
-        url: "https://www.youtube.com/watch?v=3_t0S7yOug0",
-      },
-    ],
   },
   {
     date: { en: "Jan 2024", zh: "2024 年 1 月" },
@@ -374,15 +365,6 @@ const talks: Entry[] = [
       en: "Produced and presented a Brazilian Portuguese introduction to Vim for Fora da Norma, 42 São Paulo’s podcast.",
       zh: "為 42 São Paulo 的 podcast 節目《Fora da Norma》製作 Vim 入門影片，並以葡萄牙語講解。",
     },
-    links: [
-      {
-        label: {
-          en: "Watch the tutorial on YouTube",
-          zh: "在 YouTube 看教學影片",
-        },
-        url: "https://www.youtube.com/watch?v=10BSs7UGBtY",
-      },
-    ],
   },
 ]
 
