@@ -177,14 +177,14 @@ const community: Entry[] = [
 const hackathons: Entry[] = [
   {
     date: { en: "Dec 2026", zh: "2026 年 12 月" },
-    title: "NextGen Hackacase Hackathon",
+    title: "NextGen Hackacase",
     org: "Deloitte",
     result: { en: "1st Place", zh: "第一名" },
     place: tokyo,
   },
   {
     date: { en: "Jun 2026", zh: "2026 年 6 月" },
-    title: "Build with OpenAI Hackathon",
+    title: "Build with OpenAI",
     org: "OpenAI",
     result: {
       en: "Finalist",
@@ -194,29 +194,29 @@ const hackathons: Entry[] = [
   },
   {
     date: { en: "Jun 2026", zh: "2026 年 6 月" },
-    title: "SDGs to Startups Hackathon",
+    title: "SDGs to Startups",
     org: "Tokyo AI",
     result: { en: "1st Place", zh: "第一名" },
     place: tokyo,
   },
   {
     date: { en: "Apr 2026", zh: "2026 年 4 月" },
-    title: "try! Swift Tokyo Hackathon",
+    title: "try! Swift Tokyo",
     org: { en: "Mercari", zh: "Mercari" },
     result: { en: "Winner", zh: "得獎" },
     place: tokyo,
   },
   {
     date: { en: "Sep 2024", zh: "2024 年 9 月" },
-    title: "24-Hour Hackathon by 42 Asia",
+    title: "42 Asia Hackathon",
     org: "SUTD",
     result: { en: "2nd Place", zh: "第二名" },
     place: seoul,
     links: [
       {
         label: {
-          en: "Covered by the 42 Network blog",
-          zh: "42 Network 部落格報導",
+          en: "Featured by 42 Network",
+          zh: "42 Network 報導",
         },
         url: "https://www.42network.org/blog/42-in-asia-bridging-innovation-and-collaboration-across-borders/",
       },
@@ -463,7 +463,7 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
     <div class="home-profile" data-nosnippet>
       <link rel="stylesheet" href={cjkFontHref("Noto+Serif+TC", "zh-Hant")} />
       <link rel="stylesheet" href={cjkFontHref("Noto+Sans+KR", "ko")} />
-      <Section id="experience" title={{ en: "Experience", zh: "經歷" }}>
+      <Section id="experience" title={{ en: "Selected Experience", zh: "精選經歷" }}>
         <EntryList entries={experience} />
       </Section>
       <Section
@@ -475,14 +475,8 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
       >
         <EntryList entries={awards} />
       </Section>
-      <Section
-        id="community"
-        title={{
-          en: "Community",
-          zh: "社群",
-        }}
-      >
-        <EntryList entries={community} />
+      <Section id="talks" title={{ en: "Talks & Media", zh: "演講與媒體" }}>
+        <EntryList entries={talks} />
       </Section>
       <Section
         id="hackathons"
@@ -493,8 +487,14 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
       >
         <EntryList entries={hackathons} />
       </Section>
-      <Section id="talks" title={{ en: "Talks", zh: "演講" }}>
-        <EntryList entries={talks} />
+      <Section
+        id="community"
+        title={{
+          en: "Community",
+          zh: "社群",
+        }}
+      >
+        <EntryList entries={community} />
       </Section>
       <Section id="education" title={{ en: "Education", zh: "學歷" }}>
         <EntryList entries={education} />
