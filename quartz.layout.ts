@@ -27,6 +27,10 @@ export const defaultContentPageLayout: PageLayout = {
       condition: (props) => props.fileData.slug === "about",
     }),
     Component.ConditionalRender({
+      component: Component.HomeProjects(),
+      condition: (props) => props.fileData.slug === "projects",
+    }),
+    Component.ConditionalRender({
       component: Component.HomeArticles(),
       condition: (props) => ["articles", "archive"].includes(props.fileData.slug!),
     }),
@@ -34,7 +38,7 @@ export const defaultContentPageLayout: PageLayout = {
       component: Component.Graph({
         modalOnly: true,
         globalGraph: {
-          removeSlugs: ["index", "about", "articles", "archive"],
+          removeSlugs: ["index", "about", "projects", "articles", "archive"],
           repelForce: 0.65,
           centerForce: 0.45,
           linkDistance: 38,

@@ -7,6 +7,7 @@ import HomeHero from "./HomeHero"
 import HomeProfile from "./HomeProfile"
 import HomeArticles from "./HomeArticles"
 import HomeAbout from "./HomeAbout"
+import HomeProjects from "./HomeProjects"
 import HomeSplash from "./HomeSplash"
 import Darkmode from "./Darkmode"
 import LanguagePicker from "./LanguagePicker"
@@ -39,6 +40,7 @@ export {
   HomeProfile,
   HomeArticles,
   HomeAbout,
+  HomeProjects,
   HomeSplash,
   Content,
   TagContent,
