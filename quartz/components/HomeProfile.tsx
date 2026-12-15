@@ -133,7 +133,7 @@ const community: Entry[] = [
       en: "Frontend Team Member",
       zh: "前端團隊成員",
     },
-    org: "GDGoC Waseda University",
+    org: "GDG on Campus — Waseda University",
     place: tokyo,
     description: {
       en: "Member of the frontend team at Waseda University's Google-supported student developer community.",
@@ -152,8 +152,8 @@ const community: Entry[] = [
     org: "Google Japan",
     place: tokyo,
     description: {
-      en: "Part of the program’s first cohort, sharing everyday AI use cases with more than 1,000 followers. Helped fellow university students learn to use AI safely and effectively.",
-      zh: "作為 Google 學生大使計畫的首屆成員，向超過 1,000 名追蹤者分享日常生活中如何使用 AI，也協助大學生更安全、有效地使用 AI。",
+      en: "Selected for the program’s first cohort, sharing Google’s AI use cases with my Instagram community of over 1,000 followers.",
+      zh: "入選為計畫的首屆成員，在我超過 1,000 名追蹤者的 Instagram 社群中分享 Google 的 AI 使用案例。",
     },
     links: [
       {
