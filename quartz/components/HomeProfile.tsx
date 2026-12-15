@@ -38,7 +38,7 @@ interface Role {
   detail?: Localized
   place?: Localized
   date: Localized
-  description: Localized
+  description?: Localized
   articleUrl?: string
 }
 
@@ -80,21 +80,7 @@ const experience: Entry[] = [
     org: "",
     roles: [
       {
-        title: { en: "Infrastructure Engineer", zh: "基礎架構工程師" },
-        org: "BaseMe",
-        detail: { en: "Part-time", zh: "兼職" },
-        place: tokyo,
-        date: {
-          en: "Sep 2026 – Dec 2026",
-          zh: "2026 年 9 月至 12 月",
-        },
-        description: {
-          en: "Managed AWS database replicas through Terraform and coordinated database and operating system upgrades within a single maintenance window. Built automated Slack alerts to help the team detect service outages before users reported them. Identified unnecessary audit logging that accounted for 78% of a 30-million-row database table and stopped recording those changes.",
-          zh: "使用 Terraform 管理 AWS 資料庫的唯讀副本，並在同一次維護時段完成資料庫與作業系統更新。建立 Slack 自動告警機制，協助團隊在使用者回報前發現服務異常。找出不必要的稽核紀錄，這類紀錄占一個三千萬筆資料表的 78%，並停止記錄相關異動。",
-        },
-      },
-      {
-        title: { en: "Full-Stack Engineer", zh: "全端工程師" },
+        title: "Ken",
         org: "BaseMe",
         detail: { en: "Part-time", zh: "兼職" },
         place: tokyo,
@@ -103,8 +89,8 @@ const experience: Entry[] = [
           zh: "2026 年 5 月至 12 月",
         },
         description: {
-          en: "Built features for an AI-powered career platform for university students, allowing students to use their personal notes in career conversations. Improved company recommendations by making it easier to explore employers directly from the chat. Added profile view counts and built native iOS features for managing profile visibility and notification permissions.",
-          zh: "為面向大學生的 AI 職涯平台開發新功能，讓學生能在職涯對話中使用個人筆記。改善企業推薦功能，讓學生能直接透過聊天室深入了解企業。新增個人檔案瀏覽次數，並在原生 iOS App 中開發個人檔案公開設定及通知權限管理功能。",
+          en: "Built features for an AI-powered career platform for university students, including personal notes in career conversations, easier ways to explore employers from the chat, profile view counts, and native iOS settings for profile visibility and notification permissions. Also managed AWS database replicas through Terraform, coordinated database and operating system upgrades within a single maintenance window, and built automated Slack alerts so the team can spot outages.",
+          zh: "為面向大學生的 AI 職涯平台開發新功能，包括讓學生在職涯對話中使用個人筆記、能直接透過聊天室深入了解企業、個人檔案瀏覽次數，以及原生 iOS App 的個人檔案公開設定與通知權限管理。同時使用 Terraform 管理 AWS 資料庫的唯讀副本，在同一次維護時段完成資料庫與作業系統更新，並建立 Slack 自動告警機制，讓團隊能及時發現服務異常。",
         },
       },
     ],
@@ -619,9 +605,11 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
                           </>
                         )}
                       </p>
-                      <p class="about-entry-desc">
-                        <T text={role.description} />
-                      </p>
+                      {role.description && (
+                        <p class="about-entry-desc">
+                          <T text={role.description} />
+                        </p>
+                      )}
                       {role.articleUrl && (
                         <a class="about-entry-link" href={role.articleUrl}>
                           <span class="about-entry-link-label">
