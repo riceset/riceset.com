@@ -71,7 +71,7 @@ const undated: Localized = {
   zh: "未標日期",
 }
 // Section pages reached from the home splash; they host components, not writing.
-const sectionSlugs = new Set(["index", "about", "articles", archiveSlug])
+const sectionSlugs = new Set(["index", "about", "projects", "articles", archiveSlug])
 const summaryProcessor = unified()
   .use(remarkParse)
   .use(remarkMath)

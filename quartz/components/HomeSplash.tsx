@@ -26,6 +26,10 @@ const HomeSplash: QuartzComponent = (props: QuartzComponentProps) => {
       label: { en: "About", zh: "關於我" },
     },
     {
+      href: section("projects"),
+      label: { en: "Projects", zh: "作品" },
+    },
+    {
       href: section("articles"),
       label: { en: "Articles", zh: "文章" },
     },
