@@ -1,6 +1,8 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { Localized, SiteLang, T } from "./localized"
 import style from "./styles/homeProfile.scss"
+// @ts-ignore: inline scripts are bundled by Quartz
+import script from "./scripts/orgPlus.inline"
 
 // ── Data ───────────────────────────────────────────────────────────────────
 
@@ -14,6 +16,8 @@ interface Entry {
   // BCP 47 tags for a title or org not written in English, so CJK picks up its webfont.
   titleLang?: string
   orgLang?: string
+  // Co-organizers, shown as a plain "+N" after the org; hover, focus or tap reveals their names.
+  orgPlus?: string[]
   detail?: Localized
   place?: Localized
   description?: Localized
@@ -265,6 +269,14 @@ const community: Entry[] = [
 
 const hackathons: Entry[] = [
   {
+    date: { en: "Dec 2026", zh: "2026 年 12 月" },
+    title: "NextGen Hackacase Hackathon",
+    org: "Deloitte",
+    orgPlus: ["Tokyo Student Network"],
+    detail: { en: "1st Place", zh: "第一名" },
+    place: tokyo,
+  },
+  {
     date: { en: "Jun 2026", zh: "2026 年 6 月" },
     title: "Build with OpenAI Hackathon",
     org: "OpenAI",
@@ -278,6 +290,7 @@ const hackathons: Entry[] = [
     date: { en: "Jun 2026", zh: "2026 年 6 月" },
     title: "SDGs to Startups Hackathon",
     org: "Tokyo AI",
+    orgPlus: ["Tokyo Student Network"],
     detail: { en: "1st Place", zh: "第一名" },
     place: tokyo,
     links: [
@@ -294,6 +307,7 @@ const hackathons: Entry[] = [
     date: { en: "Apr 2026", zh: "2026 年 4 月" },
     title: "try! Swift Tokyo Hackathon",
     org: { en: "Mercari", zh: "Mercari" },
+    orgPlus: ["Cybozu", "MIXI", "pixiv"],
     detail: { en: "Winner", zh: "得獎" },
     place: tokyo,
     links: [
@@ -309,7 +323,8 @@ const hackathons: Entry[] = [
   {
     date: { en: "Sep 2024", zh: "2024 年 9 月" },
     title: "24-Hour Hackathon by 42 Asia",
-    org: "SUTD & 42 Asia",
+    org: "SUTD",
+    orgPlus: ["École 42", "foodpanda"],
     detail: { en: "2nd Place", zh: "第二名" },
     place: seoul,
     links: [
@@ -512,6 +527,12 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
             </h3>
             <p class="about-entry-org" lang={entry.orgLang}>
               <T text={entry.org} />
+              {entry.orgPlus && (
+                <span class="about-entry-plus" role="button">
+                  +{entry.orgPlus.length}
+                  <span class="about-entry-plus-tip">{entry.orgPlus.join(", ")}</span>
+                </span>
+              )}
               {entry.detail && (
                 <>
                   <span class="about-entry-sep" aria-hidden="true">
@@ -614,4 +635,5 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
 }
 
 HomeProfile.css = style
+HomeProfile.afterDOMLoaded = script
 export default (() => HomeProfile) satisfies QuartzComponentConstructor
