@@ -112,13 +112,16 @@ $about-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
     margin-top: 0.3rem;
     padding: 0.4rem 0.8rem;
     border-radius: 999px;
-    // Same liquid-glass recipe as the nav rail and the language menu.
+    // The top "riceset" bar's glass (styles/base.scss), made even on every side: the same
+    // border all round, an inner ring instead of a top-only highlight, and a glow with no
+    // offset instead of a drop shadow.
     border: 1px solid rgba(255, 255, 255, 0.6);
     background-color: rgba(255, 255, 255, 0.72);
     backdrop-filter: saturate(180%) blur(20px);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.7),
-      0 8px 32px rgba(27, 33, 48, 0.12);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.5),
+      0 0 0 1px rgba(27, 33, 48, 0.05),
+      0 0 24px rgba(27, 33, 48, 0.12);
     color: var(--dark);
     font-size: 0.75rem;
     white-space: nowrap;
@@ -128,8 +131,9 @@ $about-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
     border-color: rgba(255, 255, 255, 0.08);
     background-color: rgba(22, 22, 23, 0.72);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.06),
-      0 8px 32px rgba(0, 0, 0, 0.45);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+      0 0 0 1px rgba(0, 0, 0, 0.3),
+      0 0 24px rgba(0, 0, 0, 0.45);
   }
 
   // Mouse and trackpad: hover. Touch: orgPlus.inline.ts toggles .open on tap.
