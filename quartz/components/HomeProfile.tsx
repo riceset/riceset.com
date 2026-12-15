@@ -70,7 +70,7 @@ const experience: Entry[] = [
     articleUrl: "/Sansan-Internship",
     description: {
       en: "Built a proof of concept for on-device business card search in Japanese with Apple’s Foundation Models and MeCab, matching natural-language queries to names and companies. At Eight, also revised when its TipKit tips for Eight Premium appear and removed an unneeded toolbar from the Premium screen to give its web page more room, writing the specs for both.",
-      zh: "使用 Apple 的 Foundation Models 和 MeCab，開發了在裝置端執行的概念驗證，讓使用者能用日文句子搜尋名片。在 Eight，調整了以 TipKit 呈現的 Eight Premium 方案提示規則，也移除 Premium 介紹畫面中不必要的工具列，讓網頁有更多顯示空間。負責兩項修改的實作與規格書。",
+      zh: "使用蘋果的 Foundation Models 和 MeCab，開發了在裝置端執行的概念驗證，讓使用者能用日文句子搜尋名片。在 Eight，調整了以 TipKit 呈現的 Eight Premium 方案提示規則，也移除 Premium 介紹畫面中不必要的工具列，讓網頁有更多顯示空間。負責兩項修改的實作與規格書。",
     },
   },
   {
@@ -98,10 +98,10 @@ const awards: Entry[] = [
       en: "Swift Student Challenge Winner",
       zh: "Swift Student Challenge 得獎者",
     },
-    org: "Apple",
+    org: { en: "Apple", zh: "美商蘋果" },
     description: {
       en: "Selected for an app that impressed and inspired Apple with its creativity, technical skill, and thoughtful design.",
-      zh: "從 0 到 1 自己構想並開發的 app，獲 Apple 選為 Swift Student Challenge 得獎者。從技術實作到設計細節都用心琢磨，打造完整流暢的使用者體驗。",
+      zh: "從 0 到 1 自己構想並開發的 app，獲蘋果選為 Swift Student Challenge 得獎者。從技術實作到設計細節都用心琢磨，打造完整流暢的使用者體驗。",
     },
     articleUrl: "/Swift-Student-Challenge-2026",
     articleLabel: "Swift Student Challenge",
@@ -133,11 +133,11 @@ const community: Entry[] = [
       en: "Frontend Team Member",
       zh: "前端團隊成員",
     },
-    org: "GDGoC Waseda University",
+    org: { en: "GDGoC Waseda University", zh: "早稻田大學 GDGoC" },
     place: tokyo,
     description: {
       en: "Member of the frontend team at Waseda University's Google-supported student developer community.",
-      zh: "在 Google 支持的早稻田大學學生開發者社群中，擔任前端團隊成員。",
+      zh: "在谷歌支持的早稻田大學學生開發者社群中，擔任前端團隊成員。",
     },
   },
   {
@@ -149,11 +149,11 @@ const community: Entry[] = [
       en: "Google Student Ambassador",
       zh: "谷歌學生大使",
     },
-    org: "Google Japan",
+    org: { en: "Google Japan", zh: "谷歌日本" },
     place: tokyo,
     description: {
       en: "Selected for the program’s first cohort, sharing Google’s AI use cases with my Instagram community of over 1,000 followers.",
-      zh: "入選為計畫的首屆成員，在我超過 1,000 名追蹤者的 Instagram 社群中分享 Google 的 AI 使用案例。",
+      zh: "入選為計畫的首屆成員，在我超過 1,000 名追蹤者的 Instagram 社群中分享谷歌的 AI 使用案例。",
     },
     links: [
       {
@@ -178,7 +178,7 @@ const hackathons: Entry[] = [
   {
     date: { en: "Dec 2026", zh: "2026 年 12 月" },
     title: "NextGen Hackacase",
-    org: "Deloitte",
+    org: { en: "Deloitte", zh: "德勤" },
     result: { en: "1st Place", zh: "第一名" },
     place: tokyo,
   },
@@ -333,7 +333,7 @@ const languages: Language[] = [
   { name: { en: "English", zh: "英文" }, level: "C2" },
   {
     name: { en: "Spanish", zh: "西班牙文" },
-    level: "C1",
+    level: "B2",
   },
   {
     name: { en: "Mandarin", zh: "中文" },
