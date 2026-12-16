@@ -63,6 +63,15 @@ export default (() => {
       height: 630,
       caption: ogImageAlt,
     }
+    const searchPortraitUrl = new URL("static/portrait-search.png", url).href
+    const searchPortraitImage = {
+      "@type": "ImageObject",
+      url: searchPortraitUrl,
+      contentUrl: searchPortraitUrl,
+      width: 900,
+      height: 900,
+      caption: "Portrait of Thiago Komeno",
+    }
     const websiteSchema = {
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -76,7 +85,7 @@ export default (() => {
       name: title,
       url: `https://${cfg.baseUrl}/`,
       description,
-      primaryImageOfPage: ogImageObject,
+      primaryImageOfPage: isHomePage ? searchPortraitImage : ogImageObject,
       publisher: { "@id": organizationId },
     }
     const organizationSchema = {
@@ -101,7 +110,7 @@ export default (() => {
       "@type": "Person",
       name: "Thiago Komeno",
       url: `https://${cfg.baseUrl}/`,
-      image: `https://${cfg.baseUrl}/media/index/face.jpg`,
+      image: searchPortraitUrl,
       jobTitle: "Software Developer",
       sameAs: socialProfiles,
     }
