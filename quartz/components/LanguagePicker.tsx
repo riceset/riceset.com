@@ -7,11 +7,11 @@ import { classNames } from "../util/lang"
 // The button is named for what it does next, in the reader's chosen language.
 // languagePicker.inline.ts picks the label on load and whenever the language changes.
 const toggleLabels = {
-  en: "切換至中文 / Switch to Mandarin",
-  zh: "Switch to English / 切換至英文",
+  en: "切換成中文 / Switch to Traditional Chinese",
+  zh: "切換成英文",
   englishOnly: {
     en: "Only Home and About are translated",
-    zh: "僅首頁與關於頁面提供中文",
+    zh: "目前只有首頁和「關於我」提供中文版",
   },
 }
 
