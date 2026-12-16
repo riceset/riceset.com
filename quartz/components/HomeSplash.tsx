@@ -31,7 +31,7 @@ const HomeSplash: QuartzComponent = (props: QuartzComponentProps) => {
     },
     {
       href: "mailto:komeno@riceset.com",
-      label: { en: "Contact", zh: "聯絡我" },
+      label: { en: "Contact", zh: "聯絡" },
     },
   ]
 

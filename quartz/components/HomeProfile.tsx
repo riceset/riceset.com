@@ -59,7 +59,7 @@ const experience: Entry[] = [
     articleUrl: "/LINE-Internship",
     description: {
       en: "Updated LINE’s sticker and emoji settings screens in UIKit for the Liquid Glass redesign and fixed layout issues that appeared in iOS 26, refining the details with designers in English and Japanese. Also prototyped migrating the coin history screen footer from UIKit to SwiftUI.",
-      zh: "為了配合 Liquid Glass 改版，我用 UIKit 更新 LINE 的貼圖與表情貼設定畫面，修正 iOS 26 上出現的版面問題，並和設計師用日文及英文討論介面細節。我也做了個原型，試著把代幣紀錄畫面底部的區塊從 UIKit 改寫成 SwiftUI。",
+      zh: "配合 Liquid Glass 的設計，以 UIKit 更新 LINE 的貼圖與表情貼設定畫面，並修正 iOS 26 的版面問題。與設計師以日文和英文討論畫面細節，依討論結果調整 UI。另外，也製作了將代幣紀錄畫面的底部區塊由 UIKit 改用 SwiftUI 的原型。",
     },
   },
   {
@@ -70,7 +70,7 @@ const experience: Entry[] = [
     articleUrl: "/Sansan-Internship",
     description: {
       en: "Built a proof of concept for on-device business card search in Japanese with Apple’s Foundation Models and MeCab, matching natural-language queries to names and companies. At Eight, also revised when its TipKit tips for Eight Premium appear and removed an unneeded toolbar from the Premium screen to give its web page more room, writing the specs for both.",
-      zh: "我用 Apple 的 Foundation Models 和 MeCab 做了個概念驗證，測試能否直接在裝置上用日文句子搜尋名片，找出對應的人名和公司。我也調整了 Eight Premium 的 TipKit 提示出現時機，並移除方案介紹頁上多餘的工具列，讓網頁有更多顯示空間。這兩項改動的規格和實作都由我負責。",
+      zh: "使用蘋果的 Foundation Models 和 MeCab，開發了在裝置端執行的概念驗證，讓使用者能用日文句子搜尋名片。在 Eight，調整了以 TipKit 呈現的 Eight Premium 方案提示規則，也移除 Premium 介紹畫面中不必要的工具列，讓網頁有更多顯示空間。負責兩項修改的實作與規格書。",
     },
   },
   {
@@ -81,7 +81,7 @@ const experience: Entry[] = [
     articleUrl: "/MIXI-Internship",
     description: {
       en: "For FamilyAlbum, I restricted an AI feature that identifies family members in photos and suggests photos for albums to countries where it could legally be offered. I cached country lookup results to avoid repeated API calls and used Swift Testing to cover allowed, blocked, and unknown-country cases. I also replaced PanModal with native iOS sheets after it ran into issues on iOS 26.",
-      zh: "我替家家相簿的 AI 照片推薦功能加上了使用限制。這項功能會辨識照片中的家人，再推薦適合放進相簿的照片，只在當地法規允許的國家開放。我把國家查詢結果存到快取，減少重複呼叫 API，並用 Swift Testing 測試三種情況：允許使用、不允許使用，以及無法判定所在國家。PanModal 在 iOS 26 上出現問題後，我也把相關畫面改用 iOS 原生的 sheet。",
+      zh: "在「家家相簿」（FamilyAlbum），為 AI 照片推薦功能加入國別使用限制。這項功能會辨識照片中的家人，推薦適合放進相簿的照片；加入限制後，只會在法規允許的國家提供。將國家判定結果存入快取，以減少重複呼叫 API，並用 Swift Testing 測試可使用、不可使用及無法判定國家的情況。PanModal 在 iOS 26 出現問題後，也將相關畫面改用 iOS 原生的 sheet。",
     },
   },
 ]
@@ -96,12 +96,12 @@ const awards: Entry[] = [
     date: years(2026),
     title: {
       en: "Swift Student Challenge Winner",
-      zh: "Swift Student Challenge 獲獎",
+      zh: "Swift Student Challenge 得獎者",
     },
-    org: { en: "Apple", zh: "Apple" },
+    org: { en: "Apple", zh: "美商蘋果" },
     description: {
       en: "Selected for an app that impressed and inspired Apple with its creativity, technical skill, and thoughtful design.",
-      zh: "我以祖父的日記為靈感，獨立設計並開發了一款 SwiftUI app，獲選為 2026 年 Swift Student Challenge 的得獎作品。",
+      zh: "從 0 到 1 自己構想並開發的 app，獲蘋果選為 Swift Student Challenge 得獎者。從技術實作到設計細節都用心琢磨，打造完整流暢的使用者體驗。",
     },
     articleUrl: "/Swift-Student-Challenge-2026",
     articleLabel: "Swift Student Challenge",
@@ -118,7 +118,7 @@ const awards: Entry[] = [
     },
     description: {
       en: "Awarded through embassy recommendation, covering full tuition, living expenses, and travel for undergraduate studies in Japan.",
-      zh: "經日本大使館推薦獲選。獎學金涵蓋赴日就讀大學部期間的全額學費、生活費及往返機票。",
+      zh: "2023 年透過日本大使館推薦，獲得 MEXT 大學部獎學金，並赴日留學。",
     },
   },
 ]
@@ -137,7 +137,7 @@ const community: Entry[] = [
     place: tokyo,
     description: {
       en: "Member of the frontend team at Waseda University's Google-supported student developer community.",
-      zh: "我是早稻田大學 Google 開發者學生社群（GDGoC）的前端團隊成員。",
+      zh: "在谷歌支持的早稻田大學學生開發者社群中，擔任前端團隊成員。",
     },
   },
   {
@@ -147,13 +147,13 @@ const community: Entry[] = [
     },
     title: {
       en: "Google Student Ambassador",
-      zh: "Google 學生大使",
+      zh: "谷歌學生大使",
     },
-    org: { en: "Google Japan", zh: "Google Japan" },
+    org: { en: "Google Japan", zh: "谷歌日本" },
     place: tokyo,
     description: {
       en: "Selected for the program’s first cohort, sharing Google’s AI use cases with my Instagram community of over 1,000 followers.",
-      zh: "我入選 Google Japan 首屆學生大使計畫，在 Instagram 上和一千多位追蹤者分享 Google 的 AI 工具可以怎麼用。",
+      zh: "入選為計畫的首屆成員，在我超過 1,000 名追蹤者的 Instagram 社群中分享谷歌的 AI 使用案例。",
     },
     links: [
       {
@@ -203,7 +203,7 @@ const hackathons: Entry[] = [
     date: { en: "Apr 2026", zh: "2026 年 4 月" },
     title: "try! Swift Tokyo",
     org: { en: "Mercari", zh: "Mercari" },
-    result: { en: "Winner", zh: "獲獎" },
+    result: { en: "Winner", zh: "得獎" },
     place: tokyo,
   },
   {
@@ -216,7 +216,7 @@ const hackathons: Entry[] = [
       {
         label: {
           en: "Featured by 42 Network",
-          zh: "42 Network 的報導",
+          zh: "42 Network 報導",
         },
         url: "https://www.42network.org/blog/42-in-asia-bridging-innovation-and-collaboration-across-borders/",
       },
@@ -229,27 +229,27 @@ const talks: Entry[] = [
     date: { en: "Jul 2026", zh: "2026 年 7 月" },
     title: {
       en: "How to Win the Swift Student Challenge",
-      zh: "如何在 Swift Student Challenge 獲獎",
+      zh: "如何贏得 Swift Student Challenge",
     },
     titleLang: "en",
     org: "iPlayground Taiwan",
     place: { en: "Taipei", zh: "臺北" },
     description: {
       en: "A talk on turning a personal story into a winning Swift Playground, covering how to find an idea only you could build, grow SwiftUI skills under real project constraints, and use attention to detail to raise a submission from good to winning.",
-      zh: "我分享了如何從自己的故事找到靈感，把它做成在 Swift Student Challenge 獲獎的作品，也談到如何在專案限制下磨練 SwiftUI 技巧，以及如何反覆打磨細節。",
+      zh: "我分享了如何從自己的經歷找到靈感，做出在 Swift Student Challenge 得獎的 Swift Playground，也談了用 SwiftUI 開發時的嘗試，以及反覆調整作品細節的過程。",
     },
     links: [
       {
         label: {
           en: "Watch the talk on YouTube",
-          zh: "在 YouTube 觀看演講",
+          zh: "在 YouTube 看演講",
         },
         url: "https://www.youtube.com/watch?v=t9sC0nL-uTA",
       },
       {
         label: {
           en: "Covered by the LY Corporation Tech Blog",
-          zh: "LY Corporation 技術部落格的報導",
+          zh: "LY Corporation 技術部落格報導",
         },
         url: "https://techblog.lycorp.co.jp/zh-hant/TWC-2026-iPlayground-Apple-Developer-Conference",
       },
@@ -259,7 +259,7 @@ const talks: Entry[] = [
     date: { en: "Apr 2026", zh: "2026 年 4 月" },
     title: {
       en: "My MEXT Scholarship Experience",
-      zh: "我的 MEXT 獎學金與留學經驗",
+      zh: "我的 MEXT 留學經驗",
     },
     org: {
       en: "Ministry of Foreign Affairs of Japan",
@@ -268,7 +268,7 @@ const talks: Entry[] = [
     place: { en: "São Paulo", zh: "聖保羅" },
     description: {
       en: "Spoke at a Consulate-General of Japan in São Paulo webinar, sharing my MEXT scholarship experience with prospective students.",
-      zh: "我受邀在日本駐聖保羅總領事館的線上講座中，和有意申請 MEXT 獎學金的學生分享赴日留學的經驗。",
+      zh: "在日本駐聖保羅總領事館舉辦的線上講座中，向有意申請 MEXT 獎學金的學生分享留學經驗。",
     },
   },
   {
@@ -279,7 +279,7 @@ const talks: Entry[] = [
     place: seoul,
     description: {
       en: "Joined a cross-campus podcast between Innovation Academy and 42 Tokyo, exchanging perspectives on the 42 Network with Korean students.",
-      zh: "我參與了由 Innovation Academy 與 42 Tokyo 合作推出的 Podcast，和韓國學生聊各自對 42 Network 的看法。",
+      zh: "參與 Innovation Academy 與 42 Tokyo 合作的 podcast 節目，和韓國學生交流對 42 Network 的看法。",
     },
   },
   {
@@ -292,7 +292,7 @@ const talks: Entry[] = [
     place: { en: "São Paulo", zh: "聖保羅" },
     description: {
       en: "Produced and presented a Brazilian Portuguese introduction to Vim for Fora da Norma, 42 São Paulo’s podcast.",
-      zh: "我為 42 São Paulo 的 Podcast《Fora da Norma》製作了一集 Vim 入門節目，並以巴西葡萄牙語講解。",
+      zh: "為 42 São Paulo 的 podcast 節目《Fora da Norma》製作 Vim 入門影片，並以葡萄牙語講解。",
     },
   },
 ]
@@ -435,7 +435,7 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
             {entry.articleUrl && (
               <a class="about-entry-link" href={entry.articleUrl}>
                 <span class="about-entry-link-label">
-                  <T text={{ en: "Write-up", zh: "閱讀文章" }} />
+                  <T text={{ en: "Write-up", zh: "文章" }} />
                 </span>
                 <T text={entry.articleLabel ?? articleTitle(entry.articleUrl)} />
                 <span class="about-arrow" aria-hidden="true">
@@ -463,14 +463,14 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
     <div class="home-profile" data-nosnippet>
       <link rel="stylesheet" href={cjkFontHref("Noto+Serif+TC", "zh-Hant")} />
       <link rel="stylesheet" href={cjkFontHref("Noto+Sans+KR", "ko")} />
-      <Section id="experience" title={{ en: "Selected Experience", zh: "實習經歷" }}>
+      <Section id="experience" title={{ en: "Selected Experience", zh: "精選經歷" }}>
         <EntryList entries={experience} />
       </Section>
       <Section
         id="awards"
         title={{
           en: "Awards & Scholarships",
-          zh: "獎項與獎學金",
+          zh: "獎項",
         }}
       >
         <EntryList entries={awards} />

@@ -9,11 +9,11 @@ import { classNames } from "../util/lang"
 const themeLabels = {
   light: {
     en: "Switch to dark mode",
-    zh: "切換成深色模式",
+    zh: "切換至深色模式",
   },
   dark: {
     en: "Switch to light mode",
-    zh: "切換成淺色模式",
+    zh: "切換至淺色模式",
   },
 }
 

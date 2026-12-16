@@ -27,7 +27,7 @@ const HomeAbout: QuartzComponent = () => (
             {...localizedAttrs({
               alt: {
                 en: "Portrait of Thiago Komeno",
-                zh: "米野雅各的照片",
+                zh: "米野雅各的肖像",
               },
             })}
             loading="eager"
@@ -43,7 +43,7 @@ const HomeAbout: QuartzComponent = () => (
           <T
             text={{
               en: "I like building things that feel native.",
-              zh: "我喜歡做出貼合平台、用起來順手的作品。",
+              zh: "打造產品原生體驗，是我喜歡做的事。",
             }}
           />
         </h2>
@@ -51,7 +51,7 @@ const HomeAbout: QuartzComponent = () => (
           <T
             text={{
               en: "My projects often begin with something close to me: a family story, a language I’m learning, or a tool I kept wishing existed. From there, I build experiences that feel natural to both the platform and the person using them.",
-              zh: "我的作品常從身邊的事開始：家人的故事、我正在學的語言，或是我一直想用、卻找不到的工具。我就從這些想法出發，把自己想用的東西做出來。",
+              zh: "我的作品常常從身邊的事開始：家人的故事、正在學的語言，或是一個一直希望有人做出來的工具。從這些想法出發，我致力做出符合平台使用習慣、也讓人用起來自然順手的東西。",
             }}
           />
         </p>
@@ -59,7 +59,7 @@ const HomeAbout: QuartzComponent = () => (
           <T
             text={{
               en: "I work mainly on iOS. Lately, I’ve been exploring on-device AI and the ways software can connect people across languages.",
-              zh: "我主要做 iOS 開發。最近在研究怎麼讓 AI 直接在裝置上執行，也在想怎麼用軟體讓說不同語言的人更容易交流。",
+              zh: "我主要做 iOS 開發。最近也在探索裝置端 AI，以及如何透過軟體，讓說不同語言的人更容易交流。",
             }}
           />
         </p>

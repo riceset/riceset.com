@@ -499,7 +499,7 @@ func searchByStrokeCount(_ strokeCount: Int) async {
 }
 ```
 
-1. `isLoading`: Sets the loading flag before starting the query. It triggers the UI thanks to `@Observable` that makes the view update automatically to show the ProgressView with the text `"搜尋中…"`
+1. `isLoading`: Sets the loading flag before starting the query. It triggers the UI thanks to `@Observable` that makes the view update automatically to show the ProgressView with the text `"搜尋中..."`
 2. `errorMessage = nil` means there are no error messages.
 
 ```swift
@@ -698,7 +698,7 @@ struct EmptySearchStateView: View {
         ContentUnavailableView(
             "開始搜尋",
             systemImage: "magnifyingglass",
-            description: Text("輸入筆畫數，就能查找漢字")
+            description: Text("輸入筆畫數以搜尋字詞")
         )
     }
 }
@@ -720,7 +720,7 @@ else if model.isLoading {
 ```swift
 struct LoadingStateView: View {
     var body: some View {
-        ProgressView("搜尋中…")
+        ProgressView("搜尋中...")
     }
 }
 ```
@@ -744,7 +744,7 @@ struct ErrorStateView: View {
 
     var body: some View {
         ContentUnavailableView {
-            Label("搜尋失敗", systemImage: "exclamationmark.triangle")
+            Label("搜尋錯誤", systemImage: "exclamationmark.triangle")
         } description: {
             Text(errorMessage)
         }
@@ -768,7 +768,7 @@ struct NoResultsStateView: View {
 
     var body: some View {
         ContentUnavailableView(
-            "沒有搜尋結果",
+            "無搜尋結果",
             systemImage: "magnifyingglass",
             description: Text("找不到 \(searchText) 畫的字")
         )
@@ -817,7 +817,7 @@ struct CharacterListRow: View {
             Spacer()
 
             VStack(alignment: .trailing) {
-                Text("部首：\(entry.radical)")
+                Text("部首: \(entry.radical)")
                     .font(.caption)
                     .foregroundColor(.secondary)
                 Text("\(entry.strokeCount) 畫")
@@ -862,7 +862,7 @@ struct CharacterDetailView: View {
             }
             .padding()
         }
-        .navigationTitle("漢字詳情")
+        .navigationTitle("字詞詳情")
         .navigationBarTitleDisplayMode(.inline)
     }
 }
