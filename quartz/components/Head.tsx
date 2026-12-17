@@ -55,23 +55,6 @@ export default (() => {
     const ogImageAlt = usesCustomOgImage
       ? description
       : "The riceset boy mark and wordmark centered on a warm gray background"
-    const ogImageObject = {
-      "@type": "ImageObject",
-      url: ogImageDefaultPath,
-      contentUrl: ogImageDefaultPath,
-      width: 1200,
-      height: 630,
-      caption: ogImageAlt,
-    }
-    const searchPortraitUrl = new URL("static/portrait-search.png", url).href
-    const searchPortraitImage = {
-      "@type": "ImageObject",
-      url: searchPortraitUrl,
-      contentUrl: searchPortraitUrl,
-      width: 900,
-      height: 900,
-      caption: "Portrait of Thiago Komeno",
-    }
     const websiteSchema = {
       "@context": "https://schema.org",
       "@type": "WebSite",
@@ -85,7 +68,6 @@ export default (() => {
       name: title,
       url: `https://${cfg.baseUrl}/`,
       description,
-      primaryImageOfPage: isHomePage ? searchPortraitImage : ogImageObject,
       publisher: { "@id": organizationId },
     }
     const organizationSchema = {
@@ -110,7 +92,6 @@ export default (() => {
       "@type": "Person",
       name: "Thiago Komeno",
       url: `https://${cfg.baseUrl}/`,
-      image: searchPortraitUrl,
       jobTitle: "Software Developer",
       sameAs: socialProfiles,
     }
