@@ -68,6 +68,13 @@ export default (() => {
       name: title,
       url: `https://${cfg.baseUrl}/`,
       description,
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        contentUrl: new URL("static/search-illustration.jpg", url).href,
+        width: 1024,
+        height: 1024,
+        caption: "Illustrated portrait of Thiago Komeno",
+      },
       publisher: { "@id": organizationId },
     }
     const organizationSchema = {
