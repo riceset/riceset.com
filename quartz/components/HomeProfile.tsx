@@ -148,6 +148,22 @@ const talks: Entry[] = [
       },
     ],
   },
+  {
+    date: { en: "Apr 2026", zh: "2026 年 4 月" },
+    title: {
+      en: "My MEXT Scholarship Experience",
+      zh: "我的 MEXT 留學經驗",
+    },
+    org: {
+      en: "Ministry of Foreign Affairs of Japan",
+      zh: "日本外務省",
+    },
+    place: { en: "São Paulo", zh: "聖保羅" },
+    description: {
+      en: "Spoke at a Consulate-General of Japan in São Paulo webinar, sharing my MEXT scholarship experience with prospective students.",
+      zh: "在日本駐聖保羅總領事館舉辦的線上講座中，向有意申請 MEXT 獎學金的學生分享留學經驗。",
+    },
+  },
 ]
 
 const education: Entry[] = [
