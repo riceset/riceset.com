@@ -315,19 +315,19 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
     <div class="home-profile" data-nosnippet>
       <link rel="stylesheet" href={cjkFontHref("Noto+Serif+TC", "zh-Hant")} />
       <link rel="stylesheet" href={cjkFontHref("Noto+Sans+KR", "ko")} />
-      <Section id="experience" title={{ en: "Selected Experience", zh: "精選經歷" }}>
+      <Section id="experience" title={{ en: "Experience", zh: "經歷" }}>
         <EntryList entries={experience} />
       </Section>
       <Section
         id="awards"
         title={{
-          en: "Awards & Scholarships",
+          en: "Awards",
           zh: "獎項",
         }}
       >
         <EntryList entries={awards} />
       </Section>
-      <Section id="talks" title={{ en: "Talks & Media", zh: "演講與媒體" }}>
+      <Section id="talks" title={{ en: "Talks", zh: "演講" }}>
         <EntryList entries={talks} />
       </Section>
       <Section id="education" title={{ en: "Education", zh: "學歷" }}>
