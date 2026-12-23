@@ -125,20 +125,6 @@ const hackathons: Entry[] = [
     result: { en: "1st Place", zh: "第一名" },
     place: tokyo,
   },
-  {
-    date: { en: "Jun 2026", zh: "2026 年 6 月" },
-    title: "SDGs to Startups",
-    org: "Tokyo AI",
-    result: { en: "1st Place", zh: "第一名" },
-    place: tokyo,
-  },
-  {
-    date: { en: "Apr 2026", zh: "2026 年 4 月" },
-    title: "try! Swift Tokyo",
-    org: { en: "Mercari", zh: "Mercari" },
-    result: { en: "Winner", zh: "得獎" },
-    place: tokyo,
-  },
 ]
 
 const talks: Entry[] = [
@@ -226,7 +212,7 @@ const languages: Language[] = [
   { name: { en: "English", zh: "英文" }, level: "C2" },
   {
     name: { en: "Spanish", zh: "西班牙文" },
-    level: "B2",
+    level: "B1",
   },
   {
     name: { en: "Mandarin", zh: "中文" },
