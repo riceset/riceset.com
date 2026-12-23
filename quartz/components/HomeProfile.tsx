@@ -117,16 +117,6 @@ const awards: Entry[] = [
   },
 ]
 
-const hackathons: Entry[] = [
-  {
-    date: { en: "Dec 2026", zh: "2026 年 12 月" },
-    title: "NextGen Hackacase",
-    org: { en: "Deloitte", zh: "德勤" },
-    result: { en: "1st Place", zh: "第一名" },
-    place: tokyo,
-  },
-]
-
 const talks: Entry[] = [
   {
     date: { en: "Jul 2026", zh: "2026 年 7 月" },
@@ -157,22 +147,6 @@ const talks: Entry[] = [
         url: "https://techblog.lycorp.co.jp/zh-hant/TWC-2026-iPlayground-Apple-Developer-Conference",
       },
     ],
-  },
-  {
-    date: { en: "Apr 2026", zh: "2026 年 4 月" },
-    title: {
-      en: "My MEXT Scholarship Experience",
-      zh: "我的 MEXT 留學經驗",
-    },
-    org: {
-      en: "Ministry of Foreign Affairs of Japan",
-      zh: "日本外務省",
-    },
-    place: { en: "São Paulo", zh: "聖保羅" },
-    description: {
-      en: "Spoke at a Consulate-General of Japan in São Paulo webinar, sharing my MEXT scholarship experience with prospective students.",
-      zh: "在日本駐聖保羅總領事館舉辦的線上講座中，向有意申請 MEXT 獎學金的學生分享留學經驗。",
-    },
   },
 ]
 
@@ -222,7 +196,7 @@ const languages: Language[] = [
 
 // Request only the glyphs these entries use: a full CJK family is several megabytes.
 // Only untranslated strings carry titleLang/orgLang, so .en is the original text.
-const allEntries = [...experience, ...awards, ...hackathons, ...talks, ...education]
+const allEntries = [...experience, ...awards, ...talks, ...education]
 const original = (text: Localized) => (typeof text === "string" ? text : text.en)
 const cjkFontHref = (family: string, lang: "zh-Hant" | "ko") => {
   const text = allEntries
@@ -355,15 +329,6 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
       </Section>
       <Section id="talks" title={{ en: "Talks & Media", zh: "演講與媒體" }}>
         <EntryList entries={talks} />
-      </Section>
-      <Section
-        id="hackathons"
-        title={{
-          en: "Hackathons",
-          zh: "黑客松",
-        }}
-      >
-        <EntryList entries={hackathons} />
       </Section>
       <Section id="education" title={{ en: "Education", zh: "學歷" }}>
         <EntryList entries={education} />
