@@ -1,5 +1,5 @@
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
-import { Localized, SiteLang, T } from "./localized"
+import { Localized, T } from "./localized"
 import style from "./styles/homeProfile.scss"
 // @ts-ignore: inline scripts are bundled by Quartz
 import script from "./scripts/orgPlus.inline"
@@ -42,13 +42,7 @@ const years = (...ys: number[]): Localized => {
   return { en: plain, zh: chinese }
 }
 
-const ongoingSince = (start: Record<SiteLang, string>): Localized => ({
-  en: `${start.en} – Present`,
-  zh: `${start.zh}至今`,
-})
-
 const tokyo: Localized = { en: "Tokyo", zh: "東京" }
-const seoul: Localized = { en: "Seoul", zh: "首爾" }
 
 const experience: Entry[] = [
   {
@@ -123,73 +117,12 @@ const awards: Entry[] = [
   },
 ]
 
-const community: Entry[] = [
-  {
-    date: ongoingSince({
-      en: "Nov 2026",
-      zh: "2026 年 11 月",
-    }),
-    title: {
-      en: "Frontend Team Member",
-      zh: "前端團隊成員",
-    },
-    org: { en: "GDGoC Waseda University", zh: "早稻田大學 GDGoC" },
-    place: tokyo,
-    description: {
-      en: "Member of the frontend team at Waseda University's Google-supported student developer community.",
-      zh: "在谷歌支持的早稻田大學學生開發者社群中，擔任前端團隊成員。",
-    },
-  },
-  {
-    date: {
-      en: "Aug 2025 – Feb 2026",
-      zh: "2025 年 8 月至 2026 年 2 月",
-    },
-    title: {
-      en: "Google Student Ambassador",
-      zh: "谷歌學生大使",
-    },
-    org: { en: "Google Japan", zh: "谷歌日本" },
-    place: tokyo,
-    description: {
-      en: "Selected for the program’s first cohort, sharing Google’s AI use cases with my Instagram community of over 1,000 followers.",
-      zh: "入選為計畫的首屆成員，在我超過 1,000 名追蹤者的 Instagram 社群中分享谷歌的 AI 使用案例。",
-    },
-    links: [
-      {
-        label: {
-          en: "Article by Google Gemini",
-          zh: "Google Gemini 的介紹文章",
-        },
-        url: "https://note.com/google_gemini/n/nae4c7e7952f7",
-      },
-      {
-        label: {
-          en: "TV news coverage on YouTube",
-          zh: "觀看電視新聞報導（YouTube）",
-        },
-        url: "https://www.youtube.com/watch?v=1IyzO2LOErc",
-      },
-    ],
-  },
-]
-
 const hackathons: Entry[] = [
   {
     date: { en: "Dec 2026", zh: "2026 年 12 月" },
     title: "NextGen Hackacase",
     org: { en: "Deloitte", zh: "德勤" },
     result: { en: "1st Place", zh: "第一名" },
-    place: tokyo,
-  },
-  {
-    date: { en: "Jun 2026", zh: "2026 年 6 月" },
-    title: "Build with OpenAI",
-    org: "OpenAI",
-    result: {
-      en: "Finalist",
-      zh: "入圍決賽",
-    },
     place: tokyo,
   },
   {
@@ -205,22 +138,6 @@ const hackathons: Entry[] = [
     org: { en: "Mercari", zh: "Mercari" },
     result: { en: "Winner", zh: "得獎" },
     place: tokyo,
-  },
-  {
-    date: { en: "Sep 2024", zh: "2024 年 9 月" },
-    title: "42 Asia 24-Hour",
-    org: "SUTD",
-    result: { en: "2nd Place", zh: "第二名" },
-    place: seoul,
-    links: [
-      {
-        label: {
-          en: "Featured by 42 Network",
-          zh: "42 Network 報導",
-        },
-        url: "https://www.42network.org/blog/42-in-asia-bridging-innovation-and-collaboration-across-borders/",
-      },
-    ],
   },
 ]
 
@@ -271,30 +188,6 @@ const talks: Entry[] = [
       zh: "在日本駐聖保羅總領事館舉辦的線上講座中，向有意申請 MEXT 獎學金的學生分享留學經驗。",
     },
   },
-  {
-    date: { en: "Jan 2024", zh: "2024 年 1 月" },
-    title: "The 42 Live Radio Show",
-    org: "Innovation Academy",
-    orgLang: "en",
-    place: seoul,
-    description: {
-      en: "Joined a cross-campus podcast between Innovation Academy and 42 Tokyo, exchanging perspectives on the 42 Network with Korean students.",
-      zh: "參與 Innovation Academy 與 42 Tokyo 合作的 podcast 節目，和韓國學生交流對 42 Network 的看法。",
-    },
-  },
-  {
-    date: { en: "Apr 2023", zh: "2023 年 4 月" },
-    title: {
-      en: "Vim in Practice",
-      zh: "Vim 實戰",
-    },
-    org: "Fora da Norma Podcast",
-    place: { en: "São Paulo", zh: "聖保羅" },
-    description: {
-      en: "Produced and presented a Brazilian Portuguese introduction to Vim for Fora da Norma, 42 São Paulo’s podcast.",
-      zh: "為 42 São Paulo 的 podcast 節目《Fora da Norma》製作 Vim 入門影片，並以葡萄牙語講解。",
-    },
-  },
 ]
 
 const education: Entry[] = [
@@ -339,12 +232,11 @@ const languages: Language[] = [
     name: { en: "Mandarin", zh: "中文" },
     level: "B1",
   },
-  { name: { en: "French", zh: "法文" }, level: "A1" },
 ]
 
 // Request only the glyphs these entries use: a full CJK family is several megabytes.
 // Only untranslated strings carry titleLang/orgLang, so .en is the original text.
-const allEntries = [...experience, ...awards, ...community, ...hackathons, ...talks, ...education]
+const allEntries = [...experience, ...awards, ...hackathons, ...talks, ...education]
 const original = (text: Localized) => (typeof text === "string" ? text : text.en)
 const cjkFontHref = (family: string, lang: "zh-Hant" | "ko") => {
   const text = allEntries
@@ -486,15 +378,6 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
         }}
       >
         <EntryList entries={hackathons} />
-      </Section>
-      <Section
-        id="community"
-        title={{
-          en: "Community",
-          zh: "社群",
-        }}
-      >
-        <EntryList entries={community} />
       </Section>
       <Section id="education" title={{ en: "Education", zh: "學歷" }}>
         <EntryList entries={education} />
