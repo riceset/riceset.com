@@ -1,17 +1,75 @@
-code[data-theme*=" "] {
-  color: var(--shiki-light);
-  background-color: var(--shiki-light-bg);
+// One Dark Darker, light and dark: the same colors as dot_config/ghostty/themes in
+// riceset/dotfiles. Which piece of code gets which color is in quartz/treesitter/theme.ts.
+:root {
+  --syntaxFont: "Maple Mono", var(--codeFont);
+  --ts-text: #31353d;
+  --ts-red: #d94c40;
+  --ts-green: #479846;
+  --ts-yellow: #8f5f00;
+  --ts-blue: #376ee8;
+  --ts-purple: #9c189a;
+  --ts-cyan: #007bb2;
+  --ts-orange: #b77b00;
+  --ts-comment: #7a7d82;
 }
 
-code[data-theme*=" "] span {
-  color: var(--shiki-light);
+:root[saved-theme="dark"] {
+  --ts-text: #a0a8b7;
+  --ts-red: #e55561;
+  --ts-green: #8ebd6b;
+  --ts-yellow: #e2b86b;
+  --ts-blue: #4fa6ed;
+  --ts-purple: #bf68d9;
+  --ts-cyan: #48b0bd;
+  --ts-orange: #cc9057;
+  --ts-comment: #7a818e;
 }
 
-[saved-theme="dark"] code[data-theme*=" "] {
+pre > code[data-theme] {
+  color: var(--ts-text);
+
+  // Languages without a Tree-sitter parser keep Shiki's colors
+  & span[style*="--shiki"] {
+    color: var(--shiki-light);
+  }
+}
+
+[saved-theme="dark"] pre > code[data-theme] span[style*="--shiki"] {
   color: var(--shiki-dark);
-  background-color: var(--shiki-dark-bg);
 }
 
-[saved-theme="dark"] code[data-theme*=" "] span {
-  color: var(--shiki-dark);
+@each $color in red, green, yellow, blue, purple, cyan, orange, comment {
+  .ts-#{$color} {
+    color: var(--ts-#{$color});
+  }
+}
+
+.ts-strong {
+  color: var(--dark);
+}
+
+.ts-italic {
+  font-style: italic;
+}
+
+.ts-bold {
+  font-weight: 700;
+}
+
+.ts-underline {
+  text-decoration: underline;
+}
+
+// Maple Mono, the terminal's font. Its ligatures (-> != >=) and cursive italics are on by default.
+@each $weight in 400, 700 {
+  @each $style in normal, italic {
+    @font-face {
+      font-family: "Maple Mono";
+      font-style: $style;
+      font-weight: $weight;
+      font-display: swap;
+      src: url("/static/fonts/maple-mono/maple-mono-latin-#{$weight}-#{$style}.woff2")
+        format("woff2");
+    }
+  }
 }

@@ -105,7 +105,7 @@ other.cpp
 
 We want to name our executable file as `program`:
 
-```makefile
+```sh
 c++ -Wall -Wextra -Werror -std=c++98 main.o other.o -o program
 ```
 

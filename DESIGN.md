@@ -55,7 +55,7 @@ typography:
     lineHeight: 1.4
     letterSpacing: "normal"
   code:
-    fontFamily: "JetBrains Mono, ui-monospace, monospace"
+    fontFamily: "Maple Mono, JetBrains Mono, ui-monospace, monospace"
     fontSize: "0.9em"
     fontWeight: 400
     lineHeight: 1.6
@@ -201,7 +201,7 @@ The palette resembles warm paper, charcoal drawing ink, blue-gray annotations, a
 - **Heading Font:** Poppins at 600/700 (with the system sans-serif stack)
 - **Item Title Font:** Bricolage Grotesque, used only for home-page item titles; it is narrower than Poppins, so long roles fit on phones
 - **Label/Mono Font:** JetBrains Mono
-- **Code Font:** JetBrains Mono (with the system monospace stack)
+- **Code Font:** Maple Mono, with ligatures and cursive italics (then JetBrains Mono and the system monospace stack)
 - **Japanese Support:** LINE Seed JP and Noto Sans JP, followed by native Japanese system fonts
 - **Signature Font:** La Belle Aurore, used only for the handwritten sign-off
 
@@ -318,8 +318,14 @@ The system is flat by default. Depth appears only where a surface must remain sp
 - **Title:** Instrument Serif at 2rem. Section headings return to Poppins.
 - **Body:** Poppins with 1.6rem line height and Graphite Copy or Night Copy.
 - **Media:** Images fill the available article width, use 5px corners, and retain useful alternative text.
-- **Code:** JetBrains Mono on a theme-aware rule-colored surface with 5px corners.
+- **Code:** Maple Mono between two hairlines, with no box or fill. The language and a plain `copy` note sit on the first line as mono labels. Colors are One Dark Darker, from Tree-sitter (`quartz/treesitter`). Inline code is Maple Mono in the strongest ink, with no background.
+- **Diagrams:** The same plain `copy` and `expand` notes, without hairlines.
 - **Links:** Muted Navy by default, Sage Response on hover, with subtle internal-link highlighting.
+
+### Graph View
+
+- **Surface:** A full page of Rice Paper or Night Paper, not a floating box.
+- **Header:** "Graph" in Instrument Serif on a hairline, with a plain mono `close` note at the far end. Escape also closes it.
 
 ### About Portrait and Signature
 
