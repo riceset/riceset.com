@@ -54,7 +54,7 @@ $about-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
   line-height: 1.4;
-  color: var(--gray);
+  color: var(--muted);
 }
 
 .about-entry-body {
@@ -100,7 +100,7 @@ $about-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 .about-entry-plus {
   position: relative;
   margin-left: 0.35em;
-  color: var(--gray);
+  color: var(--muted);
   cursor: default;
 
   &-tip {
@@ -150,12 +150,12 @@ $about-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 
 .about-entry-sep {
   margin: 0 0.5em;
-  color: var(--gray);
+  color: var(--muted);
   font-weight: 700;
 }
 
 .about-entry-detail {
-  color: var(--gray);
+  color: var(--muted);
 }
 
 // A result like "1st Place" leads the org line in the primary text color, so it is the first
@@ -248,12 +248,12 @@ $about-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
   font-weight: 400;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--gray);
+  color: var(--muted);
 }
 
 .about-arrow {
   display: inline-block;
-  color: var(--gray);
+  color: var(--muted);
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -285,7 +285,7 @@ $about-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 .about-language-level {
   font-family: var(--codeFont);
   font-size: 0.72rem;
-  color: var(--gray);
+  color: var(--muted);
 }
 
 @media all and (max-width: 620px) {
@@ -322,7 +322,7 @@ $about-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
     & > span + span::before {
       content: "·";
       margin: 0 0.5em;
-      color: var(--gray);
+      color: var(--muted);
       font-weight: 700;
     }
   }

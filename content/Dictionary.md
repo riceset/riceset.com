@@ -517,7 +517,7 @@ errorMessage = nil
 6. `try Entry` starts building a query on the `Entry` table
 7. `.where` adds a filter condition like SQL’s `WHERE` clause
 8. Here, `$0` represents an entry object.
-9. `.order` is similar to SQL `ORDER BY`. Here, we are accessing the `.\title` key path to the title property.
+9. `.order` is similar to SQL `ORDER BY`. Here, we are accessing the `\.title` key path to the title property.
 10. `.fetchAll` actually runs the query.
 11. We catch all possible errors and display a localized error message.
 

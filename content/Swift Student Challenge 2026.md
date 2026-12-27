@@ -84,8 +84,8 @@ I also added narration boxes so that the user could see my emotions and what I w
 I wanted to create an authentic story for the diary entries, so I decided to visit the [Japanese Overseas Migration Museum](https://www.jica.go.jp/english/domestic/jomm/outline/index.html) in Yokohama, run by [JICA](https://www.jica.go.jp/english/). The museum contains several documents related to Japanese immigration to other countries, such as the USA, Peru, and Brazil.
 
 <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-  <img src="/media/SSC/JICA_building.webp" alt="The JICA Japanese Overseas Migration Museum in Yokohama" style="flex: 1 1 0; width: 0; min-width: 12rem; height: 18rem; object-fit: cover; border-radius: 8px;" />
-  <img src="/media/SSC/JICA_documents.webp" alt="Immigration documents I read at the museum library" style="flex: 1 1 0; width: 0; min-width: 12rem; height: 18rem; object-fit: cover; border-radius: 8px;" />
+  <img src="/media/SSC/JICA_building.webp" alt="The JICA Japanese Overseas Migration Museum in Yokohama" style="flex: 1 1 0; width: 0; min-width: 12rem; height: 18rem; object-fit: cover;" />
+  <img src="/media/SSC/JICA_documents.webp" alt="Immigration documents I read at the museum library" style="flex: 1 1 0; width: 0; min-width: 12rem; height: 18rem; object-fit: cover;" />
 </div>
 
 I asked for diaries, books, and collections, and spent the whole day in the library reading the documents. At that moment, while reading the letters and documents, I thought that even if I did not win this challenge, I had already gained something really important: the chance to know the feelings of the people from Japan who came to Brazil.

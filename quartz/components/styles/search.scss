@@ -55,7 +55,7 @@
 
     & > p {
       display: inline;
-      color: var(--gray);
+      color: var(--muted);
       text-wrap: unset;
     }
 
@@ -154,7 +154,7 @@
           line-height: 1.5;
 
           &::placeholder {
-            color: var(--gray);
+            color: var(--muted);
           }
 
           &:focus {
@@ -437,7 +437,7 @@
           line-height: 1.5;
 
           &::placeholder {
-            color: var(--gray);
+            color: var(--muted);
           }
 
           &:focus {
@@ -548,7 +548,7 @@
             & > p.card-description {
               display: block;
               margin-top: 0.3rem;
-              color: var(--gray);
+              color: var(--muted);
               font-size: 0.82rem;
               line-height: 1.55;
             }

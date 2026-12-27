@@ -175,12 +175,13 @@ The palette resembles warm paper, charcoal drawing ink, blue-gray annotations, a
 - **Rice Paper** (`rice-paper`): Primary light-theme canvas. It is warm enough to avoid a clinical white page.
 - **Card Paper** (`card-paper`): Near-white article-card surface, just distinct from Rice Paper.
 - **Mist Rule** (`mist-rule`): Dividers, outlines, quiet borders, and image rings.
-- **Quiet Gray** (`quiet-gray`): Timestamps, locations, inactive controls, and supporting labels.
+- **Quiet Gray** (`quiet-gray`): Lines, icons, and inactive controls. Too faint for text.
+- **Muted Text** (`#707070`, `#8e8e93` in the dark theme): Timestamps, locations, tags, captions, and supporting labels.
 - **Graphite Copy** (`graphite-copy`): Default light-theme body copy.
 - **Charcoal Ink** (`charcoal-ink`): Light-theme titles, icons, and strongest text.
 - **Night Paper** (`night-paper`): Primary dark-theme canvas.
 - **Night Rule** (`night-rule`): Dark-theme dividers and borders.
-- **Night Muted** (`night-muted`): Dark-theme low-emphasis text.
+- **Night Muted** (`night-muted`): Dark-theme lines, icons, and inactive controls.
 - **Night Copy** (`night-copy`): Default dark-theme body copy.
 - **Night Ink** (`night-ink`): Dark-theme headings and strongest icons.
 - **Media White** (`media-white`): A controlled white field used only behind organization logos that require their original light artwork.
@@ -318,7 +319,8 @@ The system is flat by default. Depth appears only where a surface must remain sp
 - **Title:** Instrument Serif at 2rem. Section headings return to Poppins.
 - **Spacing:** 1.5rem between paragraphs, 0.65rem between list items, 2.25rem around code and images, and 3.5rem above section headings.
 - **Body:** Poppins with a line height of 1.8 and Graphite Copy or Night Copy.
-- **Media:** Images fill the available article width, use 5px corners, and retain useful alternative text.
+- **Tables:** Aligned with the text on both sides, with hairlines between rows.
+- **Media:** Images fill the available article width, use 8px corners, and retain useful alternative text.
 - **Code:** Maple Mono between two hairlines, with no box or fill. The language sits on the first line as a mono label. Long lines wrap, continuing where the code starts, and never scroll sideways. Colors are One Dark Darker, from Tree-sitter (`quartz/treesitter`). Inline code is Maple Mono in the strongest ink, with no background.
 - **Diagrams:** A plain mono `expand` note in the corner, without hairlines.
 - **Links:** Muted Navy by default, Sage Response on hover, with subtle internal-link highlighting.

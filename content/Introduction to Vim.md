@@ -31,9 +31,9 @@ There is also `o` that allows you to insert text on the next line.
 
 ### Uppercased Versions
 
-`I` (Shift-i) will put you on insert mode on the beginning of the line.
-`A` (Shift-a) will put you on insert mode on the end of the line.
-`O` (Shift-o) will put on insert mode on the previous line.
+- `I` (Shift-i) will put you on insert mode on the beginning of the line.
+- `A` (Shift-a) will put you on insert mode on the end of the line.
+- `O` (Shift-o) will put you on insert mode on the previous line.
 
 ## Visual Mode
 
@@ -46,7 +46,7 @@ Visual Mode is used for selecting text.
 ## Exiting Vim
 The most known way of exiting Vim is using `:wq` (write and quit) or `:q!` (quit without saving).
 
-But, there is a more efficient ways of exiting Vim. You type `ZZ` (shift-zz) to exit Vim saving or `ZQ` (shift-zq) to exit it without saving.
+But there is a more efficient way of exiting Vim. You type `ZZ` (shift-zz) to exit Vim saving or `ZQ` (shift-zq) to exit it without saving.
 
 ---
 
@@ -54,10 +54,10 @@ But, there is a more efficient ways of exiting Vim. You type `ZZ` (shift-zz) to 
 
 ### Basic Movement (HJKL)
 
-- `H` Move to the left.
-- `J` Move down.
-- `K` Move up.
-- `L` Move to the right.
+- `h` Move to the left.
+- `j` Move down.
+- `k` Move up.
+- `l` Move to the right.
 
 ### Movement Word per Word
 
@@ -88,23 +88,23 @@ You can use all of these commands with a count. e.g. `5w` to move the cursor 5 w
 
 ### Including Whitespace
 
-`0` Go to the beginning of the line.
-`$` Go to the end of the line.
+- `0` Go to the beginning of the line.
+- `$` Go to the end of the line.
 
 ### Not Including Whitespace
 
-`^` Go to the beginning of the line.
-`g_` Go to the end of the line.
+- `^` Go to the beginning of the line.
+- `g_` Go to the end of the line.
 
 ## G and gg
 
-Use `G` Go to the bottom of the file.
-Use `gg` Go to the top of the file.
+- `G` Go to the bottom of the file.
+- `gg` Go to the top of the file.
 
 ## f and t
 
-- `f` followed by a word `a` moves the cursor to the next occurrence of the word `a` on a line.
-- `t` followed by a word `a` moves your cursor a word before the next occurrence of the word `a` word on a line.
+- `f` followed by a character `a` moves the cursor to the next occurrence of `a` on a line.
+- `t` followed by a character `a` moves the cursor to the character before the next occurrence of `a` on a line.
 
 ### Example
 
@@ -139,15 +139,15 @@ In Vim you can specify the number of times to execute a command. For example, yo
 - `diw` Delete a word.
 - `daw` Delete a word w/ surrounding whitespace.
 - `di(` Delete inside a ().
-- `da(` Delete a () w/ surrounding whitespace.
+- `da(` Delete a (), including the parentheses.
 - `di[` Delete inside a [].
-- `da[` Delete a [] w/ surrounding whitespace.
+- `da[` Delete a [], including the brackets.
 - `di{` Delete inside a {}.
-- `da{` Delete a {} w/ surrounding whitespace.
+- `da{` Delete a {}, including the braces.
 - `dip` Delete inside a paragraph.
 - `dap` Delete a paragraph w/ surrounding whitespace.
 - `dit` Delete inside an HTML tag.
-- `dat` Delete an HTML tag w/ surrounding whitespace.
+- `dat` Delete an HTML tag and what is inside it.
 - `dw` Delete word, only works if the cursor is positioned on the beginning of the word.
 - `D` Delete from the cursor to the end of the line.
 - `dd` Delete the current line.
@@ -196,7 +196,7 @@ In Vim you can specify the number of times to execute a command. For example, yo
 - `:tabmove (num)` Move the current tab to the specified `num`.
 
 ## Editing
-`edit` or `e` open a file in Vim. (On a new tab for example.)
+`:edit` or `:e` open a file in Vim. (On a new tab for example.)
 
 ## Macros
 Start / Stop recording a macro with `q` on one of Vim’s 26 registers (a-z).
@@ -211,7 +211,7 @@ Record your current position in a register.
 - `:marks` List all the current marks.
 - `:delmarks b` Delete a mark.
 - `:delmarks a-c` Delete a range of marks.
-- `:demarks!` Delete all the marks.
+- `:delmarks!` Delete all the marks.
 
 ## . command
 Rerun the last executed command on Normal Mode.
@@ -224,7 +224,7 @@ Rerun the last executed command on Normal Mode.
 - `gi` Continue inserting text to where you were before.
 
 ## Indentation
-Indent the current line using `<` and `>`.
+Indent the current line with `>>`, or unindent it with `<<`.
 
 ## Running a Shell Command
 Use `:!` to run a Shell command.
