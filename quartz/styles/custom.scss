@@ -17,6 +17,98 @@ body[data-slug="LINE-Internship"] article {
   }
 }
 
+// Room to breathe in articles. The proportions follow Tailwind Typography, which many tech blogs
+// use, a little wider because Poppins has large letters. The other pages have their own layouts.
+body:not([data-slug="index"], [data-slug="about"], [data-slug="articles"], [data-slug="archive"])
+  article {
+  line-height: 1.8;
+
+  & :is(p, li) {
+    line-height: 1.8;
+  }
+
+  & p {
+    margin-block: 1.5rem;
+  }
+
+  & > h2 {
+    margin-block: 3.5rem 1.25rem;
+  }
+
+  & > h3 {
+    margin-block: 2.75rem 1rem;
+  }
+
+  & > :is(h4, h5, h6) {
+    margin-block: 2.25rem 0.75rem;
+  }
+
+  & > :is(h2, h3, h4, h5, h6) + * {
+    margin-top: 0;
+  }
+
+  & :is(ul, ol) {
+    margin-block: 1.5rem;
+  }
+
+  & li {
+    margin-block: 0.65rem;
+
+    & > :is(ul, ol) {
+      margin-block: 0.65rem;
+    }
+  }
+
+  // :where, so that the rule above still wins right after a heading
+  & :where(figure, blockquote, .table-container, .katex-display) {
+    margin-block: 2.25rem;
+  }
+
+  & > hr {
+    margin-block: 3.5rem;
+  }
+
+  & p:has(> img:only-child) {
+    margin-block: 2.25rem;
+
+    & > img {
+      margin-block: 0;
+    }
+  }
+
+  & .callout {
+    // 1.5rem on every side, counting the title's own padding
+    padding: 0.5rem 1.5rem 0;
+
+    & .callout-content > :first-child {
+      margin-top: 0;
+    }
+
+    & .callout-content > :last-child {
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  & pre {
+    margin: 0;
+    // Tuned so that the letters are 24px from the lines and from each other
+    padding: 2.78rem 0 0.7rem;
+
+    &[data-language="text"],
+    &:not([data-language], :has(> code.mermaid)) {
+      padding-top: 0.7rem;
+    }
+
+    &[data-language]:not([data-language="text"])::before {
+      top: 1.33rem;
+    }
+
+    & [data-line] {
+      line-height: 1.75rem;
+    }
+  }
+}
+
 // Language picker: translated copy renders once per language (see components/localized.tsx);
 // show only the chosen one. English is the default, including before scripts run.
 :root:not([data-lang="zh"]) [data-text-lang]:not([data-text-lang="en"]),

@@ -1,4 +1,5 @@
-import { Element, Root } from "hast"
+import { Element, ElementContent, Root } from "hast"
+import { toString } from "hast-util-to-string"
 import { styleText } from "node:util"
 import rehypePrettyCode, { Options as CodeOptions, Theme as CodeTheme } from "rehype-pretty-code"
 import { visit } from "unist-util-visit"
@@ -82,8 +83,61 @@ const treesitter: Transformer = {
   },
 }
 
+// Good places to break a long line: after an opening bracket, and before .method, -> and ::
+const BREAK = /(?<=[([{])(?=[^\s)\]}])|(?<=[\w)\]}?!])(?=\.[a-zA-Z_]|->|::)/
+// Pairs that a browser would otherwise split
+const KEEP = /(->|\\\()/
+
+const keepTogether = (value: string): Element => ({
+  type: "element",
+  tagName: "span",
+  properties: { className: ["ts-keep"] },
+  children: [{ type: "text", value }],
+})
+
+const breakable = (text: string): ElementContent[] =>
+  text.split(BREAK).flatMap((part, i): ElementContent[] => [
+    ...(i > 0
+      ? [{ type: "element", tagName: "wbr", properties: {}, children: [] } as Element]
+      : []),
+    ...part
+      .split(KEEP)
+      .filter((piece) => piece !== "")
+      .map((piece) =>
+        KEEP.test(piece) ? keepTogether(piece) : ({ type: "text", value: piece } as const),
+      ),
+  ])
+
+/** Marks where a line can break when it doesn't fit. */
+const prepareLine = (line: Element) => {
+  const visitChildren = (parent: Element) => {
+    parent.children = parent.children.flatMap((child): ElementContent[] => {
+      if (child.type === "element") visitChildren(child)
+      return child.type === "text" ? breakable(child.value) : [child]
+    })
+  }
+  visitChildren(line)
+
+  // Pieces of one color are separate elements, so look for breaks between them too
+  line.children = line.children.flatMap((child, i, all) => {
+    const before = all[i - 1] ? toString(all[i - 1]) : ""
+    const joint = before.slice(-2) + toString(child).slice(0, 2)
+    const at = [...joint.matchAll(new RegExp(BREAK, "g"))].some(
+      (match) => match.index === before.slice(-2).length,
+    )
+    return at
+      ? [{ type: "element", tagName: "wbr", properties: {}, children: [] } as Element, child]
+      : [child]
+  })
+}
+
 export const SyntaxHighlighting: QuartzTransformerPlugin<Partial<Options>> = (userOpts) => {
-  const opts: CodeOptions = { ...defaultOptions, ...userOpts, transformers: [treesitter] }
+  const opts: CodeOptions = {
+    ...defaultOptions,
+    ...userOpts,
+    transformers: [treesitter],
+    onVisitLine: prepareLine,
+  }
 
   return {
     name: "SyntaxHighlighting",
