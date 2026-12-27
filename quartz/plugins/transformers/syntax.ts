@@ -53,6 +53,17 @@ const loadParsers = () => async (tree: Root) => {
   )
 }
 
+const CJK = /[\u3040-\u30ff\u3400-\u9fff]/
+
+/** Marks inline code that is a word in Japanese or Chinese rather than code. */
+const markCjk = () => (tree: Root) => {
+  visit(tree, "element", (node: Element, _index, parent) => {
+    if (node.tagName !== "code" || (parent as Element | undefined)?.tagName === "pre") return
+    const text = toString(node)
+    if (CJK.test(text) && !/[a-z]/i.test(text)) node.properties.className = ["cjk"]
+  })
+}
+
 type Transformer = NonNullable<CodeOptions["transformers"]>[number]
 
 // rehype-pretty-code still builds the block (lines, titles, highlighted lines); this replaces the
@@ -142,7 +153,7 @@ export const SyntaxHighlighting: QuartzTransformerPlugin<Partial<Options>> = (us
   return {
     name: "SyntaxHighlighting",
     htmlPlugins() {
-      return [loadParsers, [rehypePrettyCode, opts]]
+      return [markCjk, loadParsers, [rehypePrettyCode, opts]]
     },
   }
 }

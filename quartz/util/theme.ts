@@ -21,6 +21,8 @@ export type FontSpecification =
       name: string
       weights?: number[]
       includeItalic?: boolean
+      /** The families to use in the CSS, in order, if more than the one above. */
+      stack?: string[]
     }
 
 export interface Theme {
@@ -47,6 +49,11 @@ export function getFontSpecificationName(spec: FontSpecification): string {
   }
 
   return spec.name
+}
+
+function fontStack(spec: FontSpecification): string {
+  const stack = typeof spec === "string" ? undefined : spec.stack
+  return (stack ?? [getFontSpecificationName(spec)]).map((name) => `"${name}"`).join(", ")
 }
 
 function formatFontSpecification(
@@ -156,9 +163,9 @@ ${stylesheet.join("\n\n")}
   --highlight: ${theme.colors.lightMode.highlight};
   --textHighlight: ${theme.colors.lightMode.textHighlight};
 
-  --titleFont: "${getFontSpecificationName(theme.typography.title || theme.typography.header)}", ${DEFAULT_SANS_SERIF};
-  --headerFont: "${getFontSpecificationName(theme.typography.header)}", ${DEFAULT_SANS_SERIF};
-  --bodyFont: "${getFontSpecificationName(theme.typography.body)}", ${DEFAULT_SANS_SERIF};
+  --titleFont: ${fontStack(theme.typography.title || theme.typography.header)}, ${DEFAULT_SANS_SERIF};
+  --headerFont: ${fontStack(theme.typography.header)}, ${DEFAULT_SANS_SERIF};
+  --bodyFont: ${fontStack(theme.typography.body)}, ${DEFAULT_SANS_SERIF};
   --codeFont: "${getFontSpecificationName(theme.typography.code)}", ${DEFAULT_MONO};
 }
 

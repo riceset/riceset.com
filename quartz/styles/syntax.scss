@@ -1,7 +1,9 @@
 // One Dark Darker, light and dark: the same colors as dot_config/ghostty/themes in
 // riceset/dotfiles. Which piece of code gets which color is in quartz/treesitter/theme.ts.
 :root {
-  --syntaxFont: "Maple Mono", var(--codeFont);
+  --syntaxFont:
+    "Maple Mono", "JetBrains Mono", "LINE Seed JP", "Riceset TC", "LINE Seed Sans KR",
+    var(--codeFont);
   --ts-text: #31353d;
   --ts-red: #cc3529;
   --ts-green: #3a7c39;
