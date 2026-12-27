@@ -317,7 +317,7 @@ The system is flat by default. Depth appears only where a surface must remain sp
 
 - **Measure:** 720px maximum on desktop, centered independently from the tool rail.
 - **Title:** Instrument Serif at 2rem. Section headings return to LINE Seed JP.
-- **Spacing:** 1.5rem between paragraphs, 0.65rem between list items, 2rem around code and 2.25rem around images, and 3rem above section headings.
+- **Spacing:** 1.5rem between paragraphs, 0.65rem between list items, 2rem around code and 2.25rem around images, and 2.5rem above section headings with 0.75rem below: about twice as much above as below, measured between letters.
 - **Body:** LINE Seed JP with a line height of 1.8 and Graphite Copy or Night Copy.
 - **Tables:** Aligned with the text on both sides, with hairlines between rows.
 - **Media:** Images fill the available article width, use 8px corners, and retain useful alternative text.
