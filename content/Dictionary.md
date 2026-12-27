@@ -671,15 +671,15 @@ Group {
 
 ```mermaid
 graph TD
-    A[SearchView] --> B{searchText empty?}
-    B -->|Yes| C[EmptySearchStateView]
-    B -->|No| D{model.isLoading?}
-    D -->|Yes| E[LoadingStateView]
-    D -->|No| F{model.errorMessage exists?}
-    F -->|Yes| G[ErrorStateView]
-    F -->|No| H{model.entries empty?}
-    H -->|Yes| I[NoResultsStateView]
-    H -->|No| J[SearchResultsListView]
+    A[SearchView] --> B{searchText<br/>empty?}
+    B -->|Yes| C[EmptySearch<br/>StateView]
+    B -->|No| D{model<br/>.isLoading?}
+    D -->|No| F{model<br/>.errorMessage<br/>exists?}
+    D -->|Yes| E[Loading<br/>StateView]
+    F -->|Yes| G[Error<br/>StateView]
+    F -->|No| H{model.entries<br/>empty?}
+    H -->|Yes| I[NoResults<br/>StateView]
+    H -->|No| J[SearchResults<br/>ListView]
 ```
 
 ### State 1: No Search Input

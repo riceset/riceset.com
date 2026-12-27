@@ -108,22 +108,15 @@ Use `gg` Go to the top of the file.
 
 ### Example
 
-```
-The quick brown fox jumps over the lazy dog.
-^
-```
+<pre><code><mark class="vim-cursor">T</mark>he quick brown fox jumps over the lazy dog.</code></pre>
 
 Using `fb`
-```
-The quick brown fox jumps over the lazy dog.
-          ^
-```
+
+<pre><code>The quick <mark class="vim-cursor">b</mark>rown fox jumps over the lazy dog.</code></pre>
 
 Using `tb`
-```
-The quick brown fox jumps over the lazy dog.
-         ^
-```
+
+<pre><code>The quick<mark class="vim-cursor"> </mark>brown fox jumps over the lazy dog.</code></pre>
 
 ## Moving the Screen
 - `zt` Put the current line on the top of the screen.

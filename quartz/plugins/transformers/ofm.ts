@@ -148,6 +148,13 @@ const wikilinkImageEmbedRegex = new RegExp(
   /^(?<alt>(?!^\d*x?\d*$).*?)?(\|?\s*?(?<width>\d+)(x(?<height>\d+))?)?$/,
 )
 
+const mermaidButton = (className: string, value: string, ariaLabel: string): Element => ({
+  type: "element",
+  tagName: "button",
+  properties: { type: "button", className: [className], ariaLabel },
+  children: [{ type: "text", value }],
+})
+
 export const ObsidianFlavoredMarkdown: QuartzTransformerPlugin<Partial<Options>> = (userOpts) => {
   const opts = { ...defaultOptions, ...userOpts }
 
@@ -687,7 +694,7 @@ export const ObsidianFlavoredMarkdown: QuartzTransformerPlugin<Partial<Options>>
                     tagName: "button",
                     properties: {
                       className: ["expand-button"],
-                      "aria-label": "Expand mermaid diagram",
+                      "aria-label": "Expand diagram",
                       "data-view-component": true,
                     },
                     children: [{ type: "text", value: "expand" }],
@@ -696,8 +703,37 @@ export const ObsidianFlavoredMarkdown: QuartzTransformerPlugin<Partial<Options>>
                   {
                     type: "element",
                     tagName: "div",
-                    properties: { id: "mermaid-container", role: "dialog" },
+                    properties: {
+                      id: "mermaid-container",
+                      role: "dialog",
+                      ariaModal: "true",
+                      ariaLabel: "Diagram",
+                    },
                     children: [
+                      {
+                        type: "element",
+                        tagName: "div",
+                        properties: { className: ["mermaid-header"] },
+                        children: [
+                          {
+                            type: "element",
+                            tagName: "div",
+                            properties: { className: ["mermaid-title"] },
+                            children: [{ type: "text", value: "Diagram" }],
+                          },
+                          {
+                            type: "element",
+                            tagName: "div",
+                            properties: { className: ["mermaid-controls"] },
+                            children: [
+                              mermaidButton("mermaid-zoom-out", "−", "Zoom out"),
+                              mermaidButton("mermaid-reset", "reset", "Reset zoom"),
+                              mermaidButton("mermaid-zoom-in", "+", "Zoom in"),
+                              mermaidButton("mermaid-close", "close", "Close diagram"),
+                            ],
+                          },
+                        ],
+                      },
                       {
                         type: "element",
                         tagName: "div",

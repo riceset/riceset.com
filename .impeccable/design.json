@@ -172,7 +172,7 @@
       "night-rule": {
         "role": "neutral",
         "displayName": "Night Rule",
-        "canonical": "#393639",
+        "canonical": "#2a2a2e",
         "tonalRamp": [
           "#272427",
           "#464346",
