@@ -109,16 +109,17 @@ body:not([data-slug="index"], [data-slug="about"], [data-slug="articles"], [data
   }
 }
 
+// Vim's block cursor, for examples that show where it lands
+.vim-cursor {
+  color: var(--light);
+  background: var(--ts-text);
+}
+
 // Language picker: translated copy renders once per language (see components/localized.tsx);
 // show only the chosen one. English is the default, including before scripts run.
 :root:not([data-lang="zh"]) [data-text-lang]:not([data-text-lang="en"]),
 :root[data-lang="zh"] [data-text-lang]:not([data-text-lang="zh"]) {
   display: none !important;
-}
-
-body[data-slug="LINE-Internship"] article code.mermaid > svg,
-body[data-slug="Sansan-Internship"] article code.mermaid > svg {
-  justify-self: center;
 }
 
 // Display equations use a consistent editorial scale and alignment across
@@ -310,7 +311,6 @@ article .katex-display {
         width: auto;
       }
 
-
       & .darkmode {
         width: 1.75rem;
         height: 1.75rem;
@@ -356,8 +356,7 @@ article .katex-display {
           display: block;
           width: 1.75rem;
           height: 1px;
-          background-color: var(--dark);
-          opacity: 0.15;
+          background-color: var(--lightgray);
         }
       }
 
@@ -432,32 +431,64 @@ article .katex-display {
 // Keep Instrument Serif first for Latin glyphs in mixed-script headings.
 // It lacks CJK glyphs, so only Japanese/Chinese characters fall back to
 // the matching Noto Serif family. Cover translated spans and direct lang tags.
-:is(.splash-name, .splash-nav-link, .home-name, .home-about-title,
-  .home-about-copy > h2, .home-articles-title, .article-card-title,
-  .about-section-title, .about-entry-title, .about-language-name)
+:is(
+    .splash-name,
+    .splash-nav-link,
+    .home-name,
+    .home-about-title,
+    .home-about-copy > h2,
+    .home-articles-title,
+    .article-card-title,
+    .about-section-title,
+    .about-entry-title,
+    .about-language-name
+  )
   :lang(ja) {
   font-family: "Instrument Serif", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
   font-style: normal;
 }
 
-:is(.splash-name, .splash-nav-link, .home-name, .home-about-title,
-  .home-about-copy > h2, .home-articles-title, .article-card-title,
-  .about-section-title, .about-entry-title, .about-language-name)
+:is(
+    .splash-name,
+    .splash-nav-link,
+    .home-name,
+    .home-about-title,
+    .home-about-copy > h2,
+    .home-articles-title,
+    .article-card-title,
+    .about-section-title,
+    .about-entry-title,
+    .about-language-name
+  )
   :lang(zh-Hant) {
   font-family: "Instrument Serif", "Noto Serif TC", "Songti TC", "Songti SC", serif;
   font-style: normal;
 }
 
-:is(.home-name, .home-about-title, .home-about-copy > h2,
-  .home-articles-title, .article-card-title, .about-section-title,
-  .about-entry-title, .about-language-name):lang(ja) {
+:is(
+  .home-name,
+  .home-about-title,
+  .home-about-copy > h2,
+  .home-articles-title,
+  .article-card-title,
+  .about-section-title,
+  .about-entry-title,
+  .about-language-name
+):lang(ja) {
   font-family: "Instrument Serif", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
   font-style: normal;
 }
 
-:is(.home-name, .home-about-title, .home-about-copy > h2,
-  .home-articles-title, .article-card-title, .about-section-title,
-  .about-entry-title, .about-language-name):lang(zh-Hant) {
+:is(
+  .home-name,
+  .home-about-title,
+  .home-about-copy > h2,
+  .home-articles-title,
+  .article-card-title,
+  .about-section-title,
+  .about-entry-title,
+  .about-language-name
+):lang(zh-Hant) {
   font-family: "Instrument Serif", "Noto Serif TC", "Songti TC", "Songti SC", serif;
   font-style: normal;
 }

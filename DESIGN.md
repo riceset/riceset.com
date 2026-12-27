@@ -13,7 +13,7 @@ colors:
   soft-highlight: "#8f9fa926"
   marker-yellow: "#fff23688"
   night-paper: "#161618"
-  night-rule: "#393639"
+  night-rule: "#2a2a2e"
   night-muted: "#646464"
   night-copy: "#d4d4d4"
   night-ink: "#ebebec"
@@ -323,10 +323,10 @@ The system is flat by default. Depth appears only where a surface must remain sp
 - **Diagrams:** A plain mono `expand` note in the corner, without hairlines.
 - **Links:** Muted Navy by default, Sage Response on hover, with subtle internal-link highlighting.
 
-### Graph View
+### Graph and Diagram Views
 
 - **Surface:** A full page of Rice Paper or Night Paper, not a floating box.
-- **Header:** "Graph" in Instrument Serif on a hairline, with a plain mono `close` note at the far end. Escape also closes it.
+- **Header:** "Graph" or "Diagram" in Instrument Serif on a hairline, with a plain mono `close` note at the far end. Diagrams add `−`, `reset` and `+` beside it. Escape also closes it.
 
 ### About Portrait and Signature
 

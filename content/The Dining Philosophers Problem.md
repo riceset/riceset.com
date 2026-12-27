@@ -22,39 +22,33 @@ There are one or more philosophers sitting around a table, with a large bowl of 
 ## Organizing Data
 
 ```mermaid
-flowchart TB
+flowchart LR
     A("Dinner")
     B(("Forks"))
     C("Supervisor")
     D{"Stop"}
     E("Exit Status")
 
-    A --- B
+    A --- Rules
     A --- C
     A --- D
     A --- E
-
-    subgraph Rules
-		R0("Start Time")
-        R1("Philosopher Count")
-        R2("Philosopher Lifespan")
-        R3("Dining Duration")
-        R4("Rest Duration")
-        R5("Minimal Meals Count")
-    end
-
-    A --- Rules
-
-    subgraph Philosopher
-        D0("ID")
-        D1("Thread")
-        D2("Left Fork")
-        D3("Right Fork")
-        D4{"Times Eaten"}
-        D5{"Last Meal Time"}
-    end
-
     A --- Philosopher
+    A --- B
+
+    Rules --- R0("Start Time")
+    Rules --- R1("Philosopher Count")
+    Rules --- R2("Philosopher Lifespan")
+    Rules --- R3("Dining Duration")
+    Rules --- R4("Rest Duration")
+    Rules --- R5("Minimal Meals Count")
+
+    Philosopher --- D0("ID")
+    Philosopher --- D1("Thread")
+    Philosopher --- D2("Left Fork")
+    Philosopher --- D3("Right Fork")
+    Philosopher --- D4{"Times Eaten"}
+    Philosopher --- D5{"Last Meal Time"}
 
     %% Clarifying relationships
     Philosopher -->|accesses| B
