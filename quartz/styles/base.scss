@@ -646,7 +646,7 @@ pre {
         width: var(--numbers);
         text-align: right;
         white-space: nowrap;
-        color: rgba(115, 138, 148, 0.6);
+        color: var(--ts-line-number);
       }
     }
 
