@@ -16,6 +16,15 @@
 	<br>🌏 Available in English and Traditional Chinese
 </p>
 
+## A look around
+
+<p align="center">
+  <img width="760" src="docs/assets/home.jpg" alt="riceset.com homepage with animated ASCII portrait and navigation">
+  <img width="760" src="docs/assets/articles.jpg" alt="Article collection with the featured Swift Student Challenge story and recent iOS internship posts">
+</p>
+
+The homepage and article index above are captured from the live site.
+
 ## 🗺️ What's on the site
 
 - 🏠 **[Home](https://riceset.com)**<br>
@@ -26,6 +35,21 @@
   Older posts on C, C++, algorithms and Linux
 - 🙋 **[About](https://riceset.com/about)**<br>
   Experience, awards, hackathons, education and languages
+
+## Run locally
+
+Built on [Quartz](https://github.com/jackyzha0/quartz), with my own layout, typography, themes and content. Home and About have English and Traditional Chinese views; articles are written in English.
+
+Use Node.js 22 or newer and npm 10.9.2 or newer.
+
+```sh
+git clone https://github.com/riceset/riceset.com.git
+cd riceset.com
+npm ci
+npx quartz build --serve
+```
+
+The site's Markdown content is in `content/`; configuration and layouts are in `quartz.config.ts` and `quartz.layout.ts`.
 
 ## 📬 Say hi
 
