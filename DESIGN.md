@@ -217,7 +217,7 @@ The palette resembles warm paper, charcoal drawing ink, blue-gray annotations, a
 - **Body** (400, 1rem, 1.8 in articles and 1.6rem elsewhere): Long-form prose. Articles must stay within a 720px measure, approximately 65 to 75 characters for typical paragraphs.
 - **Compact Body** (400, 0.85rem to 0.95rem, 1.4 to 1.75): Portfolio descriptions, organizations, summaries, and supporting narrative.
 - **Label** (400, 0.74rem, 1.4): Uppercase section numbers and metadata. Keep it short and structural.
-- **Card Metadata** (600, 0.68rem, 1.4): Uppercase article tags and dates with `0.065em` letter spacing.
+- **Article Metadata** (400, 0.72rem, 1.4): Dates and tags in mono, capitalized, like the dates on About.
 - **Code** (400, 0.9em, 1.6): Inline code and fenced examples only.
 - **Japanese Name Detail** (400, 0.5em of the surrounding name): A compact bilingual annotation aligned optically with the Latin display name.
 
@@ -295,7 +295,7 @@ The system is flat by default. Depth appears only where a surface must remain sp
 - **Character:** Compact editorial previews with enough image presence to make each piece specific.
 - **Shape:** 12px corners, Card Paper surface, and a 1px low-contrast border. Dark mode uses a tonal mix of Night Rule and Night Paper.
 - **Grid:** Standard cards form two columns and collapse to one below 620px. The featured card uses a 1.12fr to 0.88fr text-image split and stacks text before image on small screens.
-- **Content:** Standard padding is 1rem; featured padding is 2rem. Metadata is compact uppercase. Titles use Instrument Serif. Excerpts use 0.8rem LINE Seed JP with 1.62 line height.
+- **Content:** Standard padding is 1rem; featured padding is 2rem. Metadata is mono, like the dates on About. Titles use Instrument Serif. Excerpts use 0.8rem LINE Seed JP with 1.62 line height.
 - **State:** Rotate only `-0.6deg` on fine-pointer hover. Use a Muted Navy border for `focus-within`. The full card is clickable through the title link.
 - **Placeholder:** Empty grid slots use a dashed, translucent rule and must not react to pointer input.
 

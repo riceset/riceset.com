@@ -52,6 +52,7 @@ const localizedDate =
       string
     >
 const archiveDate = localizedDate(dateFormats({ month: "short", day: "numeric" }))
+const fullDate = localizedDate(dateFormats({ month: "short", day: "numeric", year: "numeric" }))
 
 const tagLabels: Record<string, Localized> = {
   algorithms: {
@@ -237,19 +238,67 @@ const ArchiveGate = ({ href }: { href: string }) => (
   </section>
 )
 
-// Articles grouped under a heading per year, newest first. Used by both the Articles page and
-// the Archive page.
-const ArticlesByYear = ({
+// The rows of every article list. Under a heading per year the date leaves the year out.
+export const ArticleList = ({
   articles,
   props,
+  showYear = false,
+  showTag = true,
 }: {
   articles: QuartzPluginData[]
   props: QuartzComponentProps
+  showYear?: boolean
+  showTag?: boolean
+}) => (
+  <ol class="article-index">
+    {articles.map((page) => {
+      const title = page.frontmatter?.title ?? "Untitled"
+      const date = page.dates ? getDate(props.cfg, page) : null
+      const tag = showTag && page.frontmatter?.tags?.[0]
+      const summary = getSummary(page, title)
+      const href = resolveRelative(props.fileData.slug!, page.slug!)
+      return (
+        <li class="article-index-item">
+          <article class="article-entry">
+            <p class="article-entry-meta">
+              {date && (
+                <time datetime={date.toISOString()}>
+                  <T text={(showYear ? fullDate : archiveDate)(date)} />
+                </time>
+              )}
+              {tag && (
+                <span class="article-entry-tag">
+                  <Tag tag={tag} />
+                </span>
+              )}
+            </p>
+            <div class="article-entry-body">
+              <h3 class="article-entry-title">
+                <a href={href}>{title}</a>
+              </h3>
+              {summary && <Excerpt summary={summary} />}
+            </div>
+          </article>
+        </li>
+      )
+    })}
+  </ol>
+)
+
+// Articles grouped under a heading per year, newest first. Used by the Articles page, the Archive
+// page and the page of each tag.
+export const ArticlesByYear = ({
+  articles,
+  props,
+  showTag,
+}: {
+  articles: QuartzPluginData[]
+  props: QuartzComponentProps
+  showTag?: boolean
 }) => {
-  const { cfg, fileData } = props
   const byYear = new Map<string, QuartzPluginData[]>()
   for (const page of articles) {
-    const year = getDate(cfg, page)?.getFullYear().toString() ?? ""
+    const year = getDate(props.cfg, page)?.getFullYear().toString() ?? ""
     const group = byYear.get(year)
     if (group) group.push(page)
     else byYear.set(year, [page])
@@ -259,39 +308,7 @@ const ArticlesByYear = ({
       {Array.from(byYear, ([year, pages]) => (
         <section class="article-year" key={year}>
           <h2 class="article-year-heading">{year ? year : <T text={undated} />}</h2>
-          <ol class="article-index">
-            {pages.map((page) => {
-              const title = page.frontmatter?.title ?? "Untitled"
-              const date = page.dates ? getDate(cfg, page) : null
-              const tag = page.frontmatter?.tags?.[0]
-              const summary = getSummary(page, title)
-              const href = resolveRelative(fileData.slug!, page.slug!)
-              return (
-                <li class="article-index-item">
-                  <article class="article-entry">
-                    <p class="article-entry-meta">
-                      {date && (
-                        <time datetime={date.toISOString()}>
-                          <T text={archiveDate(date)} />
-                        </time>
-                      )}
-                      {tag && (
-                        <span class="article-entry-tag">
-                          <Tag tag={tag} />
-                        </span>
-                      )}
-                    </p>
-                    <div class="article-entry-body">
-                      <h3 class="article-entry-title">
-                        <a href={href}>{title}</a>
-                      </h3>
-                      {summary && <Excerpt summary={summary} />}
-                    </div>
-                  </article>
-                </li>
-              )
-            })}
-          </ol>
+          <ArticleList articles={pages} props={props} showTag={showTag} />
         </section>
       ))}
     </>
