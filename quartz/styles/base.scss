@@ -573,8 +573,8 @@ figure[data-rehype-pretty-code-figure] {
   }
 }
 
-// A ruled notebook entry: hairlines above and below, with the language and the copy button as
-// small notes on the first line
+// A ruled notebook entry: hairlines above and below, with the language as a small
+// note on the first line
 pre {
   font-family: var(--syntaxFont);
   tab-size: 4;
@@ -595,6 +595,12 @@ pre {
     color: var(--ts-comment);
   }
 
+  // No language to show
+  &[data-language="text"],
+  &:not([data-language], :has(> code.mermaid)) {
+    padding-top: 0.35rem;
+  }
+
   &:has(> code.mermaid) {
     border: none;
 
@@ -604,12 +610,13 @@ pre {
   }
 
   & > code {
+    --numbers: 2ch;
     background: none;
-    padding: 0;
     font-size: 0.85rem;
     counter-reset: line;
     counter-increment: line 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     padding: 0.25rem 0;
     overflow-x: auto;
 
@@ -618,8 +625,10 @@ pre {
       border-radius: 5px;
     }
 
+    // Long lines wrap, and continue where the code starts, under the first row
     & > [data-line] {
-      padding: 0 0.25rem;
+      position: relative;
+      padding: 0 0.25rem 0 calc(var(--numbers) + 1.25rem);
       box-sizing: border-box;
       border-left: 3px solid transparent;
 
@@ -631,20 +640,26 @@ pre {
       &::before {
         content: counter(line);
         counter-increment: line;
-        width: 1rem;
-        margin-right: 1rem;
-        display: inline-block;
+        position: absolute;
+        left: 0.25rem;
+        width: var(--numbers);
         text-align: right;
+        white-space: nowrap;
         color: rgba(115, 138, 148, 0.6);
       }
     }
 
-    &[data-line-numbers-max-digits="2"] > [data-line]::before {
-      width: 2rem;
+    &:has(> [data-line]:nth-child(100)) {
+      --numbers: 3ch;
     }
 
-    &[data-line-numbers-max-digits="3"] > [data-line]::before {
-      width: 3rem;
+    &:not(.mermaid) {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    & .ts-keep {
+      white-space: nowrap;
     }
   }
 }

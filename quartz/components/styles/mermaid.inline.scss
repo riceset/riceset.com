@@ -1,3 +1,29 @@
+// A small mono note in the corner of a diagram
+.expand-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  // The padding makes the small label easier to hit
+  padding: 0.5rem 0 0.5rem 0.75rem;
+  color: var(--darkgray);
+  background: none;
+  border: none;
+  font-family: var(--codeFont);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--tertiary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: -2px;
+  }
+}
+
 #mermaid-container {
   position: fixed;
   contain: layout;

@@ -213,7 +213,7 @@ The palette resembles warm paper, charcoal drawing ink, blue-gray annotations, a
 - **Headline** (400, 2rem, 1.12): Article titles and reflective home-page statements. Featured-card titles may scale fluidly from 1.6rem to 2.05rem. Italic is reserved for personal, reflective copy such as the About statement.
 - **Section Title** (700, 1.4rem, 1.4): Technical and article section hierarchy in Poppins.
 - **Item Title** (600, 1.05rem, 1.4): Experience roles, schools, awards, talks, and similarly compact records, in Bricolage Grotesque.
-- **Body** (400, 1rem, 1.6rem): Long-form prose. Articles must stay within a 720px measure, approximately 65 to 75 characters for typical paragraphs.
+- **Body** (400, 1rem, 1.8 in articles and 1.6rem elsewhere): Long-form prose. Articles must stay within a 720px measure, approximately 65 to 75 characters for typical paragraphs.
 - **Compact Body** (400, 0.85rem to 0.95rem, 1.4 to 1.75): Portfolio descriptions, organizations, summaries, and supporting narrative.
 - **Label** (400, 0.74rem, 1.4): Uppercase section numbers and metadata. Keep it short and structural.
 - **Card Metadata** (600, 0.68rem, 1.4): Uppercase article tags and dates with `0.065em` letter spacing.
@@ -316,10 +316,11 @@ The system is flat by default. Depth appears only where a surface must remain sp
 
 - **Measure:** 720px maximum on desktop, centered independently from the tool rail.
 - **Title:** Instrument Serif at 2rem. Section headings return to Poppins.
-- **Body:** Poppins with 1.6rem line height and Graphite Copy or Night Copy.
+- **Spacing:** 1.5rem between paragraphs, 0.65rem between list items, 2.25rem around code and images, and 3.5rem above section headings.
+- **Body:** Poppins with a line height of 1.8 and Graphite Copy or Night Copy.
 - **Media:** Images fill the available article width, use 5px corners, and retain useful alternative text.
-- **Code:** Maple Mono between two hairlines, with no box or fill. The language and a plain `copy` note sit on the first line as mono labels. Colors are One Dark Darker, from Tree-sitter (`quartz/treesitter`). Inline code is Maple Mono in the strongest ink, with no background.
-- **Diagrams:** The same plain `copy` and `expand` notes, without hairlines.
+- **Code:** Maple Mono between two hairlines, with no box or fill. The language sits on the first line as a mono label. Long lines wrap, continuing where the code starts, and never scroll sideways. Colors are One Dark Darker, from Tree-sitter (`quartz/treesitter`). Inline code is Maple Mono in the strongest ink, with no background.
+- **Diagrams:** A plain mono `expand` note in the corner, without hairlines.
 - **Links:** Muted Navy by default, Sage Response on hover, with subtle internal-link highlighting.
 
 ### Graph View
