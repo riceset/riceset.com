@@ -295,7 +295,7 @@ Consider this entry:
 
 Python will run this query:
 
-```python
+```sql
 INSERT INTO entry (title, radical, stroke_count, non_radical_stroke_count)
 VALUES ('行', '行', 6, 0);
 ```
@@ -529,9 +529,9 @@ do {
 			.order(by: \.title)
 			.fetchAll(db)
 	}
-catch {
+} catch {
 	errorMessage = "搜尋失敗: \(error.localizedDescription)"
-entries = []
+	entries = []
 }
 ```
 
