@@ -574,51 +574,22 @@ figure[data-rehype-pretty-code-figure] {
   }
 }
 
-// A ruled notebook entry: hairlines above and below, with the language as a small
-// note on the first line
+// Code sits directly on the page, set apart by space alone
 pre {
   font-family: var(--syntaxFont);
   tab-size: 4;
-  padding: 2rem 0 0.35rem;
   overflow-x: auto;
-  border-top: 1px solid var(--lightgray);
-  border-bottom: 1px solid var(--lightgray);
   position: relative;
 
-  &[data-language]:not([data-language="text"])::before {
-    content: attr(data-language);
-    position: absolute;
-    top: 0.5rem;
-    left: 0;
-    font-family: var(--codeFont);
-    font-size: 0.74rem;
-    line-height: 1.4;
-    color: var(--ts-comment);
-  }
-
-  // No language to show
-  &[data-language="text"],
-  &:not([data-language], :has(> code.mermaid)) {
-    padding-top: 0.35rem;
-  }
-
-  &:has(> code.mermaid) {
-    border: none;
-
-    &::before {
-      content: none;
-    }
-  }
-
   & > code {
-    --numbers: 2ch;
+    --numbers: 1ch;
     background: none;
     font-size: 0.85rem;
     counter-reset: line;
     counter-increment: line 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    padding: 0.25rem 0;
+    padding: 0;
     overflow-x: auto;
 
     & [data-highlighted-chars] {
@@ -629,25 +600,27 @@ pre {
     // Long lines wrap, and continue where the code starts, under the first row
     & > [data-line] {
       position: relative;
-      padding: 0 0.25rem 0 calc(var(--numbers) + 1.25rem);
+      padding-left: calc(var(--numbers) + 1.25rem);
       box-sizing: border-box;
-      border-left: 3px solid transparent;
 
       &[data-highlighted-line] {
         background-color: var(--highlight);
-        border-left: 3px solid var(--secondary);
       }
 
       &::before {
         content: counter(line);
         counter-increment: line;
         position: absolute;
-        left: 0.25rem;
+        left: 0;
         width: var(--numbers);
         text-align: right;
         white-space: nowrap;
         color: var(--ts-line-number);
       }
+    }
+
+    &:has(> [data-line]:nth-child(10)) {
+      --numbers: 2ch;
     }
 
     &:has(> [data-line]:nth-child(100)) {
@@ -674,6 +647,14 @@ code {
   font-size: 0.9em;
   color: var(--dark);
   font-family: var(--syntaxFont);
+
+  // Words in Japanese or Chinese (marked in syntax.ts) are as big as the text around them, and stay
+  // in one piece
+  &.cjk {
+    font-size: 1em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
 }
 
 tbody,

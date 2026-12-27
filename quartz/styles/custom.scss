@@ -1,22 +1,6 @@
 @use "./base.scss";
 @use "./variables.scss" as *;
 
-// LINE article easter egg: use LINE's own typeface for body copy while
-// preserving the site's normal title, heading, table, and code typography.
-body[data-slug="LINE-Internship"] article {
-  font-family:
-    "LINE Seed JP", "Noto Sans JP", "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", Poppins,
-    sans-serif;
-
-  & > h1 {
-    font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
-  }
-
-  & :where(pre, code, kbd, samp) {
-    font-family: var(--syntaxFont);
-  }
-}
-
 // Small text such as dates, tags and captions. --gray is for lines and icons: as text it is too
 // faint to read.
 :root {
@@ -27,8 +11,14 @@ body[data-slug="LINE-Internship"] article {
   --muted: #8e8e93;
 }
 
+// In Chinese, characters take their Taiwanese shapes before the Japanese ones
+:root[data-lang="zh"] body,
+.about-entry-org:lang(zh-Hant) {
+  font-family: "LINE Seed Sans", "Riceset TC", "LINE Seed JP", var(--bodyFont);
+}
+
 // Room to breathe in articles. The proportions follow Tailwind Typography, which many tech blogs
-// use, a little wider because Poppins has large letters. The other pages have their own layouts.
+// use, a little wider because the font has large letters. The other pages have their own layouts.
 body:not([data-slug="index"], [data-slug="about"], [data-slug="articles"], [data-slug="archive"])
   article {
   line-height: 1.8;
@@ -42,11 +32,11 @@ body:not([data-slug="index"], [data-slug="about"], [data-slug="articles"], [data
   }
 
   & > h2 {
-    margin-block: 3.5rem 1.25rem;
+    margin-block: 3rem 1.25rem;
   }
 
   & > h3 {
-    margin-block: 2.75rem 1rem;
+    margin-block: 2.5rem 1rem;
   }
 
   & > :is(h4, h5, h6) {
@@ -110,7 +100,7 @@ body:not([data-slug="index"], [data-slug="about"], [data-slug="articles"], [data
     }
 
     & th {
-      border-bottom: 1px solid var(--gray);
+      border-bottom: 1px solid var(--lightgray);
     }
 
     @media all and ($mobile) {
@@ -121,6 +111,15 @@ body:not([data-slug="index"], [data-slug="about"], [data-slug="articles"], [data
         padding-right: 0.75rem;
       }
     }
+  }
+
+  // Diagrams and plain text come without a figure
+  & > :where(figure[data-rehype-pretty-code-figure], pre) {
+    margin-block: 2rem;
+  }
+
+  & figure > :where(pre) {
+    margin: -0.15rem 0 0; // so that the letters, not just the boxes, are evenly spaced
   }
 
   & > hr {
@@ -149,19 +148,6 @@ body:not([data-slug="index"], [data-slug="about"], [data-slug="articles"], [data
   }
 
   & pre {
-    margin: 0;
-    // Tuned so that the letters are 24px from the lines and from each other
-    padding: 2.78rem 0 0.7rem;
-
-    &[data-language="text"],
-    &:not([data-language], :has(> code.mermaid)) {
-      padding-top: 0.7rem;
-    }
-
-    &[data-language]:not([data-language="text"])::before {
-      top: 1.33rem;
-    }
-
     & > code {
       line-height: 1.75rem;
     }
@@ -169,7 +155,6 @@ body:not([data-slug="index"], [data-slug="about"], [data-slug="articles"], [data
     // Output is not code, so its lines have no numbers
     &[data-language="text"] [data-line] {
       padding-left: 0;
-      border-left: none;
 
       &::before {
         content: none;

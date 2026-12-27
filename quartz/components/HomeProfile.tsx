@@ -198,7 +198,7 @@ const languages: Language[] = [
 // Only untranslated strings carry titleLang/orgLang, so .en is the original text.
 const allEntries = [...experience, ...awards, ...talks, ...education]
 const original = (text: Localized) => (typeof text === "string" ? text : text.en)
-const cjkFontHref = (family: string, lang: "zh-Hant" | "ko") => {
+const cjkFontHref = (family: string, lang: "zh-Hant") => {
   const text = allEntries
     .flatMap((entry) => [
       entry.titleLang === lang ? original(entry.title) : "",
@@ -314,7 +314,6 @@ const HomeProfile: QuartzComponent = ({ allFiles }: QuartzComponentProps) => {
     // snippet falls back to the meta description instead of stitching fragments.
     <div class="home-profile" data-nosnippet>
       <link rel="stylesheet" href={cjkFontHref("Noto+Serif+TC", "zh-Hant")} />
-      <link rel="stylesheet" href={cjkFontHref("Noto+Sans+KR", "ko")} />
       <Section id="experience" title={{ en: "Experience", zh: "經歷" }}>
         <EntryList entries={experience} />
       </Section>

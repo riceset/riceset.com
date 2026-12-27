@@ -37,13 +37,13 @@ typography:
     lineHeight: 1.12
     letterSpacing: "normal"
   title:
-    fontFamily: "Poppins, system-ui, sans-serif"
+    fontFamily: "LINE Seed JP, system-ui, sans-serif"
     fontSize: "1.4rem"
     fontWeight: 700
     lineHeight: 1.4
     letterSpacing: "normal"
   body:
-    fontFamily: "Poppins, system-ui, sans-serif"
+    fontFamily: "LINE Seed JP, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: "1.6rem"
@@ -131,7 +131,7 @@ components:
 
 riceset should feel like a field notebook kept by a thoughtful engineer: orderly enough to scan quickly, personal enough to reward a slower read, and specific enough that the author is always present. Its visual voice is precise, warm, and quietly personal. Editorial type, real project imagery, compact metadata, hand-drawn marks, and restrained technical details carry the Japanese-Brazilian and software-craft story without turning it into decoration.
 
-The system is calm but not anonymous. Instrument Serif provides a literary surface for names, article titles, and reflective statements. Poppins keeps explanations approachable and, in heavier weights, gives technical headings a firm shape, while mono labels organize dates, locations, and section numbers like annotations in a working notebook. Muted navy and sage are used sparingly so photographs, organization marks, and writing remain the visual focus.
+The system is calm but not anonymous. Instrument Serif provides a literary surface for names, article titles, and reflective statements. LINE Seed JP keeps explanations approachable and, in heavier weights, gives technical headings a firm shape, while mono labels organize dates, locations, and section numbers like annotations in a working notebook. Muted navy and sage are used sparingly so photographs, organization marks, and writing remain the visual focus.
 
 The home page is a broad, image-supported portfolio canvas. Long-form articles are narrow reading surfaces with a persistent tool rail. Desktop pages use fluid outer gutters and keep the rail anchored near the viewport edge; article prose stays capped at 720px. At widths below 1200px the desktop rail becomes a compact floating toolbar, and composed two-column sections collapse when their content needs a single reading order.
 
@@ -198,21 +198,21 @@ The palette resembles warm paper, charcoal drawing ink, blue-gray annotations, a
 ## Typography
 
 - **Display Font:** Instrument Serif (with Georgia and Times New Roman fallbacks)
-- **Body Font:** Poppins (with the system sans-serif stack)
-- **Heading Font:** Poppins at 600/700 (with the system sans-serif stack)
-- **Item Title Font:** Bricolage Grotesque, used only for home-page item titles; it is narrower than Poppins, so long roles fit on phones
+- **Body Font:** LINE Seed in every language: Sans for English, JP, TW and KR (then the system sans-serif stack)
+- **Heading Font:** LINE Seed JP at 700 (with the system sans-serif stack)
+- **Item Title Font:** Bricolage Grotesque, used only for home-page item titles; it is narrower than LINE Seed JP, so long roles fit on phones
 - **Label/Mono Font:** JetBrains Mono
 - **Code Font:** Maple Mono, with ligatures and cursive italics (then JetBrains Mono and the system monospace stack)
 - **Japanese Support:** LINE Seed JP and Noto Sans JP, followed by native Japanese system fonts
 - **Signature Font:** La Belle Aurore, used only for the handwritten sign-off
 
-**Character:** Instrument Serif makes the site feel reflective and human without weakening its technical confidence. Poppins keeps dense information clear, while mono labels behave like precise marginal notes. The families are not interchangeable; each one carries a specific layer of the voice.
+**Character:** Instrument Serif makes the site feel reflective and human without weakening its technical confidence. LINE Seed JP keeps dense information clear, while mono labels behave like precise marginal notes. The families are not interchangeable; each one carries a specific layer of the voice.
 
 ### Hierarchy
 
 - **Display** (400, 2.25rem, 1): Home wordmark and the largest identity moment. Use tight tracking at `-0.02em`.
 - **Headline** (400, 2rem, 1.12): Article titles and reflective home-page statements. Featured-card titles may scale fluidly from 1.6rem to 2.05rem. Italic is reserved for personal, reflective copy such as the About statement.
-- **Section Title** (700, 1.4rem, 1.4): Technical and article section hierarchy in Poppins.
+- **Section Title** (700, 1.4rem, 1.4): Technical and article section hierarchy in LINE Seed JP.
 - **Item Title** (600, 1.05rem, 1.4): Experience roles, schools, awards, talks, and similarly compact records, in Bricolage Grotesque.
 - **Body** (400, 1rem, 1.8 in articles and 1.6rem elsewhere): Long-form prose. Articles must stay within a 720px measure, approximately 65 to 75 characters for typical paragraphs.
 - **Compact Body** (400, 0.85rem to 0.95rem, 1.4 to 1.75): Portfolio descriptions, organizations, summaries, and supporting narrative.
@@ -223,7 +223,7 @@ The palette resembles warm paper, charcoal drawing ink, blue-gray annotations, a
 
 ### Named Rules
 
-**The Assigned-Family Rule.** Instrument Serif tells the story, Poppins explains and structures it, and mono type annotates it. Do not substitute one role for another without a specific reason.
+**The Assigned-Family Rule.** Instrument Serif tells the story, LINE Seed JP explains and structures it, and mono type annotates it. Do not substitute one role for another without a specific reason.
 
 **The Short-Label Rule.** Uppercase mono styling is permitted only for short section chrome, dates, tags, and status text. Never set body copy in uppercase.
 
@@ -295,14 +295,14 @@ The system is flat by default. Depth appears only where a surface must remain sp
 - **Character:** Compact editorial previews with enough image presence to make each piece specific.
 - **Shape:** 12px corners, Card Paper surface, and a 1px low-contrast border. Dark mode uses a tonal mix of Night Rule and Night Paper.
 - **Grid:** Standard cards form two columns and collapse to one below 620px. The featured card uses a 1.12fr to 0.88fr text-image split and stacks text before image on small screens.
-- **Content:** Standard padding is 1rem; featured padding is 2rem. Metadata is compact uppercase. Titles use Instrument Serif. Excerpts use 0.8rem Poppins with 1.62 line height.
+- **Content:** Standard padding is 1rem; featured padding is 2rem. Metadata is compact uppercase. Titles use Instrument Serif. Excerpts use 0.8rem LINE Seed JP with 1.62 line height.
 - **State:** Rotate only `-0.6deg` on fine-pointer hover. Use a Muted Navy border for `focus-within`. The full card is clickable through the title link.
 - **Placeholder:** Empty grid slots use a dashed, translucent rule and must not react to pointer input.
 
 ### Search
 
 - **Inline Field:** Pill shell, 2.9rem minimum height, `0.72rem 0.95rem` padding, 1px Mist Rule border, and Search Rest shadow.
-- **Input:** Poppins at no less than 16px on mobile to prevent browser zoom. Placeholder text uses Quiet Gray.
+- **Input:** LINE Seed JP at no less than 16px on mobile to prevent browser zoom. Placeholder text uses Quiet Gray.
 - **Results:** The panel shares the field's rounded geometry, expands beneath it, and uses Search Panel elevation. Result rows are separated by hairlines and use a tinted highlight on hover or keyboard focus.
 - **Full Overlay:** Use the stronger Search Modal elevation only for the viewport-level search experience.
 - **Focus:** The input itself remains visually clean; `focus-within` lifts the containing shell. Standalone search buttons use a 2px Sage Response outline.
@@ -316,19 +316,19 @@ The system is flat by default. Depth appears only where a surface must remain sp
 ### Long-Form Article
 
 - **Measure:** 720px maximum on desktop, centered independently from the tool rail.
-- **Title:** Instrument Serif at 2rem. Section headings return to Poppins.
-- **Spacing:** 1.5rem between paragraphs, 0.65rem between list items, 2.25rem around code and images, and 3.5rem above section headings.
-- **Body:** Poppins with a line height of 1.8 and Graphite Copy or Night Copy.
+- **Title:** Instrument Serif at 2rem. Section headings return to LINE Seed JP.
+- **Spacing:** 1.5rem between paragraphs, 0.65rem between list items, 2rem around code and 2.25rem around images, and 3rem above section headings.
+- **Body:** LINE Seed JP with a line height of 1.8 and Graphite Copy or Night Copy.
 - **Tables:** Aligned with the text on both sides, with hairlines between rows.
 - **Media:** Images fill the available article width, use 8px corners, and retain useful alternative text.
-- **Code:** Maple Mono between two hairlines, with no box or fill. The language sits on the first line as a mono label. Long lines wrap, continuing where the code starts, and never scroll sideways. Colors are One Dark Darker, from Tree-sitter (`quartz/treesitter`). Inline code is Maple Mono in the strongest ink, with no background.
-- **Diagrams:** A plain mono `expand` note in the corner, without hairlines.
+- **Code:** Maple Mono directly on the page, with no lines, box or fill: equal space above and below sets it apart. It lines up with the text, and the language is not named. Long lines wrap, continuing where the code starts, and never scroll sideways. Colors are One Dark Darker, from Tree-sitter (`quartz/treesitter`). Inline code is Maple Mono in the strongest ink, with no background.
+- **Diagrams:** Centered on the page, with nothing around them. They are laid out again on narrow screens so that their text stays readable.
 - **Links:** Muted Navy by default, Sage Response on hover, with subtle internal-link highlighting.
 
-### Graph and Diagram Views
+### Graph View
 
 - **Surface:** A full page of Rice Paper or Night Paper, not a floating box.
-- **Header:** "Graph" or "Diagram" in Instrument Serif on a hairline, with a plain mono `close` note at the far end. Diagrams add `−`, `reset` and `+` beside it. Escape also closes it.
+- **Header:** "Graph" in Instrument Serif on a hairline, with a plain mono `close` note at the far end. Escape also closes it.
 
 ### About Portrait and Signature
 
@@ -346,7 +346,7 @@ The system is flat by default. Depth appears only where a surface must remain sp
 - **Do** keep long-form articles at a maximum width of 720px and body copy near 65 to 75 characters per line.
 - **Do** keep the desktop tool rail near the viewport edge by leaving article and tag page shells uncapped above the 1200px breakpoint.
 - **Do** use the 0.25rem to 2.5rem spacing vocabulary, with 2rem as the standard section boundary.
-- **Do** preserve the distinct jobs of Instrument Serif, Poppins, and mono labels.
+- **Do** preserve the distinct jobs of Instrument Serif, LINE Seed JP, and mono labels.
 - **Do** preserve meaningful image crops and provide descriptive alternative text.
 - **Do** use visible 2px focus outlines and verify keyboard operation for links, theme controls, pagination, search, and graph triggers.
 - **Do** preserve light and dark theme parity, including logos, borders, muted text, overlays, and focus states.

@@ -121,13 +121,14 @@ export default (() => {
               rel="stylesheet"
               href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700&display=block"
             />
+            <link rel="stylesheet" href="/static/fonts/line-seed/line-seed.css" />
             <link
               rel="stylesheet"
               href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400&family=Noto+Serif+TC:wght@400&display=block"
             />
             <link
               rel="stylesheet"
-              href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:wght@400;700&family=La+Belle+Aurore&family=LINE+Seed+JP:wght@400;700&display=block"
+              href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:wght@400;700&family=La+Belle+Aurore&display=block"
             />
             {cfg.theme.typography.title && (
               <link rel="stylesheet" href={googleFontSubsetHref(cfg.theme, cfg.pageTitle)} />

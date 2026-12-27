@@ -1,6 +1,10 @@
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 
+// One design for every language: English, then Japanese (and accents), Traditional Chinese and
+// Korean. Only the Japanese one is on Google Fonts; quartz/util/line-seed.py makes the others.
+const lineSeed = ["LINE Seed Sans", "LINE Seed JP", "Riceset TC", "LINE Seed Sans KR"]
+
 /**
  * Quartz 4.0 Configuration
  *
@@ -23,8 +27,13 @@ const config: QuartzConfig = {
       fontOrigin: "googleFonts",
       cdnCaching: true,
       typography: {
-        header: { name: "Poppins", weights: [600, 700] },
-        body: "Poppins",
+        header: { name: "LINE Seed JP", weights: [400, 700], stack: lineSeed },
+        body: {
+          name: "LINE Seed JP",
+          weights: [400, 700],
+          includeItalic: false,
+          stack: lineSeed,
+        },
         code: "JetBrains Mono",
       },
       colors: {
