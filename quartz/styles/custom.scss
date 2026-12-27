@@ -13,7 +13,7 @@ body[data-slug="LINE-Internship"] article {
   }
 
   & :where(pre, code, kbd, samp) {
-    font-family: var(--codeFont);
+    font-family: var(--syntaxFont);
   }
 }
 

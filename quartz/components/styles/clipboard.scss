@@ -1,36 +1,32 @@
-.clipboard-button {
+// Small mono notes in the corner of a code block or diagram: "copy", "expand"
+.clipboard-button,
+.expand-button {
   position: absolute;
-  display: flex;
-  float: right;
+  top: 0;
   right: 0;
-  padding: 0.4rem;
-  margin: 0.3rem;
-  color: var(--gray);
-  border-color: var(--dark);
-  background-color: var(--light);
-  border: 1px solid;
-  border-radius: 5px;
-  opacity: 0;
-  transition: 0.2s;
+  // The padding makes the small label easier to hit
+  padding: 0.5rem 0 0.5rem 0.75rem;
+  color: var(--darkgray);
+  background: none;
+  border: none;
+  font-family: var(--codeFont);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.2s ease;
 
-  & > svg {
-    fill: var(--light);
-    filter: contrast(0.3);
+  &:hover,
+  &.copied {
+    color: var(--tertiary);
   }
 
-  &:hover {
-    cursor: pointer;
-    border-color: var(--secondary);
-  }
-
-  &:focus {
-    outline: 0;
+  &:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: -2px;
   }
 }
 
-pre {
-  &:hover > .clipboard-button {
-    opacity: 1;
-    transition: 0.2s;
-  }
+// Beside "copy" from the start; mermaid.inline.ts measures the exact place once diagrams load
+.expand-button {
+  right: calc(4ch + 0.75rem + 0.3rem);
 }

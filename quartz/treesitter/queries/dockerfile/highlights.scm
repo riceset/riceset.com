@@ -1,0 +1,90 @@
+[
+  "FROM"
+  "AS"
+  "RUN"
+  "CMD"
+  "LABEL"
+  "EXPOSE"
+  "ENV"
+  "ADD"
+  "COPY"
+  "ENTRYPOINT"
+  "VOLUME"
+  "USER"
+  "WORKDIR"
+  "ARG"
+  "ONBUILD"
+  "STOPSIGNAL"
+  "HEALTHCHECK"
+  "SHELL"
+  "MAINTAINER"
+  "CROSS_BUILD"
+] @keyword
+
+[
+  ":"
+  "@"
+] @operator
+
+(comment) @comment @spell
+
+(image_spec
+  (image_tag
+    ":" @punctuation.special)
+  (image_digest
+    "@" @punctuation.special))
+
+(double_quoted_string) @string
+
+[
+  (heredoc_marker)
+  (heredoc_end)
+] @label
+
+((heredoc_block
+  (heredoc_line) @string)
+  (#set! priority 90))
+
+(expansion
+  [
+    "$"
+    "{"
+    "}"
+  ] @punctuation.special)
+
+((variable) @constant
+  (#lua-match? @constant "^_*[A-Z][A-Z%d_]+$"))
+
+(arg_instruction
+  .
+  (unquoted_string) @property)
+
+(env_instruction
+  (env_pair
+    .
+    (unquoted_string) @property))
+
+(expose_instruction
+  (expose_port) @number)
+
+; extends
+
+; Images, paths and commands that no other rule colors
+((image_name) @type
+  (#set! priority 90))
+
+((image_alias) @variable
+  (#set! priority 90))
+
+([
+  (image_tag)
+  (param)
+] @constant
+  (#set! priority 90))
+
+([
+  (path)
+  (unquoted_string)
+  (json_string)
+] @string
+  (#set! priority 90))

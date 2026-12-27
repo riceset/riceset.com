@@ -571,22 +571,36 @@ figure[data-rehype-pretty-code-figure] {
     margin-bottom: -0.5rem;
     color: var(--darkgray);
   }
-
-  & > pre {
-    padding: 0;
-  }
 }
 
+// A ruled notebook entry: hairlines above and below, with the language and the copy button as
+// small notes on the first line
 pre {
-  font-family: var(--codeFont);
-  padding: 0 0.5rem;
-  border-radius: 5px;
+  font-family: var(--syntaxFont);
+  tab-size: 4;
+  padding: 2rem 0 0.35rem;
   overflow-x: auto;
-  border: 1px solid var(--lightgray);
+  border-top: 1px solid var(--lightgray);
+  border-bottom: 1px solid var(--lightgray);
   position: relative;
+
+  &[data-language]:not([data-language="text"])::before {
+    content: attr(data-language);
+    position: absolute;
+    top: 0.5rem;
+    left: 0;
+    font-family: var(--codeFont);
+    font-size: 0.74rem;
+    line-height: 1.4;
+    color: var(--ts-comment);
+  }
 
   &:has(> code.mermaid) {
     border: none;
+
+    &::before {
+      content: none;
+    }
   }
 
   & > code {
@@ -596,7 +610,7 @@ pre {
     counter-reset: line;
     counter-increment: line 0;
     display: grid;
-    padding: 0.5rem 0;
+    padding: 0.25rem 0;
     overflow-x: auto;
 
     & [data-highlighted-chars] {
@@ -638,10 +652,7 @@ pre {
 code {
   font-size: 0.9em;
   color: var(--dark);
-  font-family: var(--codeFont);
-  border-radius: 5px;
-  padding: 0.1rem 0.2rem;
-  background: var(--lightgray);
+  font-family: var(--syntaxFont);
 }
 
 tbody,

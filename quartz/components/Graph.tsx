@@ -4,6 +4,7 @@ import script from "./scripts/graph.inline"
 import style from "./styles/graph.scss"
 import { i18n } from "../i18n"
 import { classNames } from "../util/lang"
+import { T, localizedAttrs } from "./localized"
 
 export interface D3Config {
   drag: boolean
@@ -93,26 +94,26 @@ const GraphIcon = () => (
   </svg>
 )
 
-const GraphCloseIcon = () => (
-  <svg
-    viewBox="0 0 16 16"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="1.5"
-    stroke-linecap="round"
-    aria-hidden="true"
-    focusable="false"
-  >
-    <path d="m4 4 8 8M12 4l-8 8" />
-  </svg>
-)
-
 const GlobalGraphOverlay = ({ config }: { config: Partial<D3Config> }) => (
-  <div class="global-graph-outer" role="dialog" aria-modal="true" aria-label="Graph view">
+  <div
+    class="global-graph-outer"
+    role="dialog"
+    aria-modal="true"
+    {...localizedAttrs({ "aria-label": { en: "Graph view", zh: "關聯圖" } })}
+  >
     <div class="global-graph-panel">
-      <button type="button" class="global-graph-close" aria-label="Close graph view">
-        <GraphCloseIcon />
-      </button>
+      <header class="global-graph-header">
+        <h2>
+          <T text={{ en: "Graph", zh: "關聯圖" }} />
+        </h2>
+        <button
+          type="button"
+          class="global-graph-close"
+          {...localizedAttrs({ "aria-label": { en: "Close graph view", zh: "關閉關聯圖" } })}
+        >
+          <T text={{ en: "close", zh: "關閉" }} />
+        </button>
+      </header>
       <div class="global-graph-container" data-cfg={JSON.stringify(config)}></div>
     </div>
   </div>
