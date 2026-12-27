@@ -56,7 +56,6 @@ type Props = {
   limit?: number
   sort?: SortFn
   showTags?: boolean
-  variant?: "default" | "home"
 } & QuartzComponentProps
 
 export const PageList: QuartzComponent = ({
@@ -66,39 +65,11 @@ export const PageList: QuartzComponent = ({
   limit,
   sort,
   showTags = true,
-  variant = "default",
 }: Props) => {
   const sorter = sort ?? byDateAndAlphabeticalFolderFirst(cfg)
   let list = allFiles.sort(sorter)
   if (limit) {
     list = list.slice(0, limit)
-  }
-
-  if (variant === "home") {
-    return (
-      <ul class="page-list-home">
-        {list.map((page) => {
-          const title = page.frontmatter?.title ?? "Untitled"
-          const date = page.dates ? getDate(cfg, page) : null
-
-          return (
-            <li class="page-list-home-item">
-              <a
-                href={resolveRelative(fileData.slug!, page.slug!)}
-                class="page-list-home-title internal"
-              >
-                {title}
-              </a>
-              {date && (
-                <span class="page-list-home-date">
-                  <Date date={date} locale={cfg.locale} />
-                </span>
-              )}
-            </li>
-          )
-        })}
-      </ul>
-    )
   }
 
   return (
@@ -143,56 +114,6 @@ export const PageList: QuartzComponent = ({
 }
 
 PageList.css = `
-.page-list-home {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.page-list-home-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.4rem 0;
-}
-
-.page-list-home-title {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--dark);
-  text-decoration: none;
-  background-color: transparent !important;
-  transition: color 0.15s ease;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.page-list-home-title:hover {
-  color: var(--secondary);
-}
-
-.page-list-home-date {
-  font-size: 0.8rem;
-  color: var(--gray);
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-@media (max-width: 1199px) {
-  .page-list-home-item {
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-
-  .page-list-home-title {
-    white-space: normal;
-  }
-}
-
 .section h3 {
   margin: 0;
 }

@@ -19,7 +19,13 @@
 
 // Room to breathe in articles. The proportions follow Tailwind Typography, which many tech blogs
 // use, a little wider because the font has large letters. The other pages have their own layouts.
-body:not([data-slug="index"], [data-slug="about"], [data-slug="articles"], [data-slug="archive"])
+body:not(
+    [data-slug="index"],
+    [data-slug="about"],
+    [data-slug="articles"],
+    [data-slug="archive"],
+    [data-page-type="tag"]
+  )
   article {
   line-height: 1.8;
 
@@ -296,7 +302,7 @@ article .katex-display {
       height: calc(100vh - 2rem);
       width: 100%;
       max-width: 4.5rem;
-      margin: 0 0 0 1rem;
+      margin: 1rem 0 1rem 1rem; // above and below too, for pages too short to stick on
       padding: 1.75rem 0.75rem;
 
       flex-direction: column;
@@ -445,7 +451,7 @@ article .katex-display {
 
   // The about page sets a photo beside its intro, which the prose cap squeezes; give
   // it a wider column. Experience descriptions keep their own 36rem measure.
-  body[data-page-type="content"] .page > #quartz-body {
+  :is(body[data-page-type="content"], body[data-page-type="tag"]) .page > #quartz-body {
     & .center:has(.home-profile),
     & .center:has(.home-profile) ~ footer {
       max-width: 920px;
@@ -456,16 +462,6 @@ article .katex-display {
     & .center:has(.home-articles),
     & .center:has(.home-articles) ~ footer {
       max-width: 800px;
-    }
-  }
-
-  // Tag pages render a listing, not flowing prose — drop the 720px reading
-  // cap so the list fills the full content column instead of sitting
-  // squeezed in the middle of a wide screen.
-  body[data-page-type="tag"] .page > #quartz-body {
-    & .center,
-    & footer {
-      max-width: none;
     }
   }
 

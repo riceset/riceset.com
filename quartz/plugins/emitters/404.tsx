@@ -4,7 +4,7 @@ import BodyConstructor from "../../components/Body"
 import { pageResources, renderPage } from "../../components/renderPage"
 import { FullPageLayout } from "../../cfg"
 import { FullSlug } from "../../util/path"
-import { sharedPageComponents } from "../../../quartz.layout"
+import { defaultContentPageLayout, sharedPageComponents } from "../../../quartz.layout"
 import { NotFound } from "../../components"
 import { defaultProcessedContent } from "../vfile"
 import { write } from "./helpers"
@@ -15,17 +15,17 @@ export const NotFoundPage: QuartzEmitterPlugin = () => {
     ...sharedPageComponents,
     pageBody: NotFound(),
     beforeBody: [],
-    left: [],
+    left: defaultContentPageLayout.left,
     right: [],
   }
 
-  const { head: Head, pageBody, footer: Footer } = opts
+  const { head: Head, pageBody, left, footer: Footer } = opts
   const Body = BodyConstructor()
 
   return {
     name: "404Page",
     getQuartzComponents() {
-      return [Head, Body, pageBody, Footer]
+      return [Head, Body, pageBody, ...left, Footer]
     },
     async *emit(ctx, _content, resources) {
       const cfg = ctx.cfg.configuration
@@ -53,7 +53,7 @@ export const NotFoundPage: QuartzEmitterPlugin = () => {
 
       yield write({
         ctx,
-        content: renderPage(cfg, slug, componentData, opts, externalResources, "404"),
+        content: renderPage(cfg, slug, componentData, opts, externalResources),
         slug,
         ext: ".html",
       })
