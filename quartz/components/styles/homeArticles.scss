@@ -127,7 +127,7 @@
   margin: 0 0 0.8rem;
 }
 .article-featured-divider {
-  color: var(--gray);
+  color: var(--muted);
 }
 .article-featured-brand {
   display: inline-flex;
@@ -270,7 +270,7 @@
   margin: 0;
 }
 .article-entry-tag {
-  color: var(--gray);
+  color: var(--muted);
 }
 .article-entry-body {
   min-width: 0;
@@ -315,7 +315,7 @@
     & time + .article-entry-tag::before {
       content: "·";
       margin-right: 0.45rem;
-      color: var(--gray);
+      color: var(--muted);
     }
   }
 }

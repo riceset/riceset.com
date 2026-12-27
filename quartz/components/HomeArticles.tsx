@@ -169,6 +169,10 @@ const graphPreview = (pages: QuartzComponentProps["allFiles"]) => {
     })
   }
 
+  // Line the drawing up with the right edge of the page
+  const shift = GRAPH_W - GRAPH_PAD - Math.max(...nodes.map((node) => node.x))
+  nodes.forEach((node) => (node.x += shift))
+
   return { nodes, edges, isTag }
 }
 

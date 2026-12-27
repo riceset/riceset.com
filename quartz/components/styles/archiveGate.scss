@@ -107,7 +107,7 @@ body:has(.article-archive:not([data-revealed]):not(:target)) #quartz-body > foot
   -webkit-tap-highlight-color: transparent;
   &,
   &:visited {
-    color: var(--gray);
+    color: var(--muted);
     background: none;
   }
   // Touch screens keep :hover after a tap, so only pointers that can hover darken it there.
@@ -120,7 +120,7 @@ body:has(.article-archive:not([data-revealed]):not(:target)) #quartz-body > foot
   // :active lasts only while the finger is down, so a tap darkens it briefly without sticking.
   @media (hover: none) {
     &:hover {
-      color: var(--gray);
+      color: var(--muted);
       background: none;
     }
     &:active {

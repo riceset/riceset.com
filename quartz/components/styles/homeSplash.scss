@@ -76,7 +76,7 @@ body[data-slug="index"] {
   font-family: var(--codeFont);
   font-size: 0.74rem;
   font-variant-numeric: tabular-nums;
-  color: var(--gray);
+  color: var(--muted);
 }
 
 .splash-stage {
@@ -235,7 +235,7 @@ body[data-slug="index"] {
   place-items: center;
   width: 1.9rem;
   height: 1.9rem;
-  color: var(--gray);
+  color: var(--muted);
   background: none;
   transition: color 0.15s ease;
   -webkit-tap-highlight-color: transparent;
@@ -255,7 +255,7 @@ body[data-slug="index"] {
   // :active lasts only while the finger is down, so it gives tap feedback without sticking.
   @media (hover: none) {
     &:hover {
-      color: var(--gray);
+      color: var(--muted);
     }
     &:active {
       color: var(--dark);

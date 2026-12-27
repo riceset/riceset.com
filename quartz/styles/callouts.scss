@@ -4,8 +4,15 @@
 .callout {
   border: 1px solid var(--border);
   background-color: var(--bg);
-  border-radius: 5px;
+  // The hues are too light to read on white
+  --title: color-mix(in srgb, var(--color) 62%, black);
+  border-radius: 8px;
   padding: 0 1rem;
+
+  :root[saved-theme="dark"] & {
+    --title: var(--color);
+  }
+
   overflow-y: hidden;
   box-sizing: border-box;
 
@@ -148,7 +155,7 @@
   align-items: flex-start;
   gap: 5px;
   padding: 1rem 0;
-  color: var(--color);
+  color: var(--title);
 
   --icon-size: 18px;
 
@@ -160,7 +167,7 @@
   }
 
   & > .callout-title-inner > p {
-    color: var(--color);
+    color: inherit;
     margin: 0;
   }
 
@@ -173,7 +180,7 @@
     // icon support
     background-size: var(--icon-size) var(--icon-size);
     background-position: center;
-    background-color: var(--color);
+    background-color: var(--title);
     mask-image: var(--callout-icon);
     mask-size: var(--icon-size) var(--icon-size);
     mask-position: center;

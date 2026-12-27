@@ -17,6 +17,16 @@ body[data-slug="LINE-Internship"] article {
   }
 }
 
+// Small text such as dates, tags and captions. --gray is for lines and icons: as text it is too
+// faint to read.
+:root {
+  --muted: #707070;
+}
+
+:root[saved-theme="dark"] {
+  --muted: #8e8e93;
+}
+
 // Room to breathe in articles. The proportions follow Tailwind Typography, which many tech blogs
 // use, a little wider because Poppins has large letters. The other pages have their own layouts.
 body:not([data-slug="index"], [data-slug="about"], [data-slug="articles"], [data-slug="archive"])
@@ -64,6 +74,55 @@ body:not([data-slug="index"], [data-slug="about"], [data-slug="articles"], [data
     margin-block: 2.25rem;
   }
 
+  & figure {
+    margin-inline: 0; // the browser adds 40px
+
+    & img {
+      margin-block: 0;
+    }
+  }
+
+  & figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  // Tables line up with the text on both sides
+  & .table-container > table {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    & > * {
+      line-height: 1.6;
+    }
+
+    & :is(th, td) {
+      padding: 0.75rem 1.25rem 0.75rem 0;
+      vertical-align: top;
+
+      &:last-child {
+        padding-right: 0;
+      }
+    }
+
+    & th {
+      border-bottom: 1px solid var(--gray);
+    }
+
+    @media all and ($mobile) {
+      font-size: 0.85rem;
+
+      & :is(th, td) {
+        min-width: 0;
+        padding-right: 0.75rem;
+      }
+    }
+  }
+
   & > hr {
     margin-block: 3.5rem;
   }
@@ -103,8 +162,18 @@ body:not([data-slug="index"], [data-slug="about"], [data-slug="articles"], [data
       top: 1.33rem;
     }
 
-    & [data-line] {
+    & > code {
       line-height: 1.75rem;
+    }
+
+    // Output is not code, so its lines have no numbers
+    &[data-language="text"] [data-line] {
+      padding-left: 0;
+      border-left: none;
+
+      &::before {
+        content: none;
+      }
     }
   }
 }
