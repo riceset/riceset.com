@@ -94,8 +94,8 @@ const awards: Entry[] = [
     },
     org: { en: "Apple", zh: "美商蘋果" },
     description: {
-      en: "Selected for an app that impressed and inspired Apple with its creativity, technical skill, and thoughtful design.",
-      zh: "從 0 到 1 自己構想並開發的 app，獲蘋果選為 Swift Student Challenge 得獎者。從技術實作到設計細節都用心琢磨，打造完整流暢的使用者體驗。",
+      en: "Selected for an app that impressed Apple with its creativity, technical skill, and thoughtful design.",
+      zh: "這款 app 以創意、技術實力與周到的設計，打動並啟發了 Apple 而獲選。",
     },
     articleUrl: "/Swift-Student-Challenge-2026",
     articleLabel: "Swift Student Challenge",
@@ -111,8 +111,8 @@ const awards: Entry[] = [
       zh: "日本文部科學省",
     },
     description: {
-      en: "Awarded through embassy recommendation, covering full tuition, living expenses, and travel for undergraduate studies in Japan.",
-      zh: "2023 年透過日本大使館推薦，獲得 MEXT 大學部獎學金，並赴日留學。",
+      en: "Selected for a full-ride undergraduate scholarship by the Government of Japan through embassy recommendation.",
+      zh: "透過日本大使館推薦，獲日本政府選為大學部全額獎學金得主。",
     },
   },
 ]
