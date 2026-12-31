@@ -18,28 +18,20 @@ In August 2026, I joined LY Corporation through its six-week [SWE-6-55](https://
 
 My internship started with a trip from Tokyo to Fukuoka. I live in Tokyo, but the **iOS** team I joined was based in Fukuoka.
 
-<figure>
-  <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-    <div style="flex: 1 1 0; min-width: 12rem;">
-      <img src="/media/line-internship/plane-tokyo-to-fukuoka.webp" alt="An airplane on the runway beneath a warm evening sky before the trip from Tokyo to Fukuoka" style="display: block; width: 100%; height: 18rem; object-fit: cover;" />
-    </div>
-    <div style="flex: 1 1 0; min-width: 12rem;">
-      <img src="/media/line-internship/hakata-station.webp" alt="A train for Chikuzen-Maebaru waiting at a platform in Hakata Station" style="display: block; width: 100%; height: 18rem; object-fit: cover;" />
-    </div>
+<figure class="article-figure">
+  <div class="article-figure-grid article-figure-grid--crop">
+    <img src="/media/line-internship/plane-tokyo-to-fukuoka.webp" alt="An airplane on the runway beneath a warm evening sky before the trip from Tokyo to Fukuoka" />
+    <img src="/media/line-internship/hakata-station.webp" alt="A train for Chikuzen-Maebaru waiting at a platform in Hakata Station" />
   </div>
   <figcaption>Haneda to Hakata, one evening before my first day at LINE.</figcaption>
 </figure>
 
 I spent only one day in Fukuoka, at the very beginning. That day was focused on completing the onboarding and setting up my development environment so that I could continue working from Tokyo.
 
-<figure>
-  <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-    <div style="flex: 1 1 0; min-width: 12rem;">
-      <img src="/media/line-internship/walking-to-line-office.webp" alt="Coffee and a LINE visitor badge carried on the walk to the Fukuoka office" style="display: block; width: 100%; height: 24rem; object-fit: cover;" />
-    </div>
-    <div style="flex: 1 1 0; min-width: 12rem;">
-      <img src="/media/line-internship/line-office-fukuoka.webp" alt="LINE FRIENDS character Moon beside the reception entrance at LINE's Fukuoka office" style="display: block; width: 100%; height: 24rem; object-fit: cover;" />
-    </div>
+<figure class="article-figure">
+  <div class="article-figure-grid article-figure-grid--crop article-figure-grid--tall">
+    <img src="/media/line-internship/walking-to-line-office.webp" alt="Coffee and a LINE visitor badge carried on the walk to the Fukuoka office" />
+    <img src="/media/line-internship/line-office-fukuoka.webp" alt="LINE FRIENDS character Moon beside the reception entrance at LINE&#x27;s Fukuoka office" />
   </div>
   <figcaption>Coffee in hand and ready to head to the office for my first day.</figcaption>
 </figure>
@@ -60,11 +52,11 @@ I was working **14 hours a week**. As an international student in Japan, I neede
 
 ## Updating the Download All Button
 
-My first task was part of LINE’s update for **Liquid Glass**, the translucent, light-refracting material Apple introduced in iOS 26. I refer to the app’s Liquid Glass appearance as **the new design** throughout this post; it is only ever active on iOS 26 and above. In the sticker section of LINE’s settings there is a **My Stickers** screen where users can see what they own. It has two tabs, **Stickers** and **Emoji**, and each tab has a large **Download all** button at the bottom that downloads everything at once. The two tabs are built by two separate view controllers, which is why this task ended up touching _two_ files.
+My first task was part of LINE’s update for **Liquid Glass**, the translucent, light-refracting material Apple introduced in iOS 26. I refer to the app’s Liquid Glass appearance as the new design throughout this post; it is only ever active on iOS 26 and above. In the sticker section of LINE’s settings there is a My Stickers screen where users can see what they own. It has two tabs, Stickers and Emoji, and each tab has a large **Download all** button at the bottom that downloads everything at once. The two tabs are built by two separate view controllers, which is why this task ended up touching _two_ files.
 
-<figure>
-  <img src="/media/line-internship/download-button-before.webp" alt="The original Download all button on the Stickers and Emoji tabs" style="display: block; width: 100%; height: auto;" />
-  <figcaption>The original Download all button on the Stickers and Emoji tabs.</figcaption>
+<figure class="article-figure">
+  <img src="/media/line-internship/download-button-before.webp" alt="The original Download all button on the Stickers and Emoji tabs" />
+  <figcaption>The button before the Liquid Glass experiment.</figcaption>
 </figure>
 
 My mentor sent me a JIRA ticket containing a reference image from the designer. The image showed how the button should ideally look after the update, and my first step was to understand how to reproduce that appearance in **UIKit**.
@@ -93,8 +85,8 @@ buttonContainer.backgroundColor = .clear
 
 This removed the solid background behind the button while keeping the button’s own glass appearance. The result was a green button floating above the content:
 
-<figure>
-  <img src="/media/line-internship/liquid-glass-prototype.webp" alt="The first Liquid Glass prototype beside the version using LINE's colors and a clear surrounding background" style="display: block; width: 100%; height: auto;" />
+<figure class="article-figure">
+  <img src="/media/line-internship/liquid-glass-prototype.webp" alt="The first Liquid Glass prototype beside the version using LINE's colors and a clear surrounding background" />
   <figcaption>The first Liquid Glass prototype, followed by the version using LINE’s colors and a clear surrounding background.</figcaption>
 </figure>
 
@@ -168,9 +160,9 @@ Here `isNewDesignEnabled` stands in for the existing condition for the new desig
 
 I also carried one thing over from the prototype: the transparent container behind the button. The design files showed that area without a solid background, so I kept that part of the change and flagged it in the pull request. It came back as the second review comment.
 
-<figure>
-  <img src="/media/line-internship/download-button-final.webp" alt="The final capsule-shaped Download all button on the Stickers and Emoji tabs" style="display: block; width: 100%; height: auto;" />
-  <figcaption>The final capsule-shaped Download all button on the Stickers and Emoji tabs.</figcaption>
+<figure class="article-figure">
+  <img src="/media/line-internship/download-button-final.webp" alt="The final capsule-shaped Download all button on the Stickers and Emoji tabs" />
+  <figcaption>The capsule shape is the only change to the existing button.</figcaption>
 </figure>
 
 ### Preparing the Download All Pull Request
@@ -179,18 +171,14 @@ In the pull request, I explained both the implementation and _why_ it differed f
 
 Because the button exists on both tabs of the screen, and because it looks different again once there is nothing left to download, I included screenshots of all three appearances on each tab.
 
-**Stickers**
-
-<figure>
-  <img src="/media/line-internship/sticker-download-states.webp" alt="The Stickers tab in its available, downloading, and downloaded states" style="display: block; width: 100%; height: auto;" />
-  <figcaption>The Stickers tab in its available, downloading, and fully downloaded states.</figcaption>
+<figure class="article-figure">
+  <img src="/media/line-internship/sticker-download-states.webp" alt="The Stickers tab in its available, downloading, and downloaded states" />
+  <figcaption><strong>Stickers.</strong> The three download states I included in the pull request.</figcaption>
 </figure>
 
-**Emoji**
-
-<figure>
-  <img src="/media/line-internship/emoji-download-states.webp" alt="The Emoji tab in its available, downloading, and downloaded states" style="display: block; width: 100%; height: auto;" />
-  <figcaption>The Emoji tab in its available, downloading, and fully downloaded states.</figcaption>
+<figure class="article-figure">
+  <img src="/media/line-internship/emoji-download-states.webp" alt="The Emoji tab in its available, downloading, and downloaded states" />
+  <figcaption><strong>Emoji.</strong> The same three states on the other tab.</figcaption>
 </figure>
 
 I did not add new unit tests for this change. The pull request documented the visual states to check and made it clear that _both_ tabs needed to be verified.
@@ -217,8 +205,8 @@ The task also shaped how I wanted to use AI in an unfamiliar project. It helped 
 
 My second task stayed in the same corner of the app, but this time it was a bug fix. When the new design was enabled, the toggle switches in the sticker auto-suggestion language list sat noticeably closer to the right edge of the screen than the switches on other settings screens.
 
-<figure>
-  <img src="/media/line-internship/settings-alignment-bug.webp" alt="A correctly aligned settings screen beside the misaligned language settings screen" style="display: block; width: 100%; height: auto;" />
+<figure class="article-figure">
+  <img src="/media/line-internship/settings-alignment-bug.webp" alt="A correctly aligned settings screen beside the misaligned language settings screen" />
   <figcaption>A correctly aligned settings screen beside the language screen that exposed the right-edge bug.</figcaption>
 </figure>
 
@@ -238,8 +226,8 @@ All three live in **Auto Layout**, UIKit’s layout system. A constraint relates
 
 A control’s **intrinsic size** is the size it reports it would naturally like to be. In the builds I measured, the switch changed from **51 × 31** points in the previous design to **63 × 28** points with the iOS 26 design enabled.
 
-<figure>
-  <img src="/media/line-internship/language-settings-designs.webp" alt="The language settings screen with the new design disabled and enabled" style="display: block; width: 100%; height: auto;" />
+<figure class="article-figure">
+  <img src="/media/line-internship/language-settings-designs.webp" alt="The language settings screen with the new design disabled and enabled" />
   <figcaption>The same language screen with the new design disabled and enabled, revealing the wider iOS 26 switch.</figcaption>
 </figure>
 
@@ -264,7 +252,7 @@ Replacing the system-provided margin with the shared padding moved the whole row
 
 ### 3. Compensating for the Switch’s Transform
 
-One final difference remained. The switch component used by these rows is drawn with a **0.76 scale transform**. Auto Layout calculates its position using the full, untransformed size, so it still reserves 63 points even though the visible artwork is only $63 \times 0.76 = 47.88$ points wide. Because that artwork is centered, it leaves **7.56 points** of invisible space on each side:
+One final difference remained. The switch component used by these rows is drawn with a 0.76 scale transform. Auto Layout calculates its position using the full, untransformed size, so it still reserves 63 points even though the visible artwork is only $63 \times 0.76 = 47.88$ points wide. Because that artwork is centered, it leaves 7.56 points of invisible space on each side:
 
 $$
 \frac{63 - 47.88}{2} = 7.56 \text{ pt}
@@ -272,7 +260,7 @@ $$
 
 The switch is the last item in the row’s horizontal stack view, so its untransformed trailing edge lines up with the row’s trailing edge. Moving the row’s `trailingAnchor` therefore moves the entire switch without changing its width.
 
-Comparable switch rows already applied a **4-point** outward adjustment for this scaled component, so I reused the same value. The transform still leaves 7.56 points of empty space inside the switch’s layout rectangle. The adjustment simply moves that rectangle 4 points outward, leaving the visible artwork about **3.56 points inside the normal 16-point margin line**:
+Comparable switch rows already applied a 4-point outward adjustment for this scaled component, so I reused the same value. The transform still leaves 7.56 points of empty space inside the switch’s layout rectangle. The adjustment simply moves that rectangle 4 points outward, leaving the visible artwork about **3.56 points inside the normal 16-point margin line**:
 
 $$
 7.56 - 4 = 3.56 \text{ pt}
@@ -310,10 +298,10 @@ $0.trailingAnchor.constraint(
 ),
 ```
 
-Put differently, the three changes corrected three different things: the **44-point removal** fixed the switch’s layout size, the **16-point padding** aligned the row, and the **4-point adjustment** aligned the visible switch artwork.
+Put differently, the three changes corrected three different things: the 44-point removal fixed the switch’s layout size, the 16-point padding aligned the row, and the 4-point adjustment aligned the visible switch artwork.
 
-<figure>
-  <img src="/media/line-internship/language-settings-alignment-fix.webp" alt="The language settings screen before and after the alignment fix" style="display: block; width: 100%; height: auto;" />
+<figure class="article-figure">
+  <img src="/media/line-internship/language-settings-alignment-fix.webp" alt="The language settings screen before and after the alignment fix" />
   <figcaption>The language screen before and after the alignment fix.</figcaption>
 </figure>
 
@@ -627,15 +615,15 @@ I took that most seriously on my last task, where I slowed down and worked throu
 
 Looking back, the three tasks were useful in different ways:
 
-1. The **first** was eight lines that took a prototype and a design conversation to arrive at.
-2. The **second** was one reported symptom that turned out to have three causes, only one of which was the reported bug.
-3. The **third** was mostly reading, and it is the one I understand best.
+1. The first was eight lines that took a prototype and a design conversation to arrive at.
+2. The second was one reported symptom that turned out to have three causes, only one of which was the reported bug.
+3. The third was mostly reading, and it is the one I understand best.
 
 I am also glad I was able to work with engineers on my own team and with designers from a different one. Coordinating across that line, whether showing a prototype, explaining a trade-off, or asking which of two results was intended, taught me a lot.
 
 Two of the three tasks are merged. Thank you to my mentor, to my team, and to the designers involved!
 
-<figure>
-  <img src="/media/line-internship/brown-conclusion.webp" alt="Brown, the LINE FRIENDS bear, at LINE's Fukuoka office" style="display: block; width: 100%; aspect-ratio: 3795 / 2846; object-fit: cover; object-position: center 57%;" />
+<figure class="article-figure">
+  <img src="/media/line-internship/brown-conclusion.webp" alt="Brown, the LINE FRIENDS bear, at LINE's Fukuoka office" class="line-brown-photo" />
   <figcaption>And, of course, thanks to <a href="https://linefriends.com/en/characters-list/ip-linefriends">Brown</a> too!</figcaption>
 </figure>

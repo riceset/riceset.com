@@ -16,7 +16,7 @@ In August and September of 2026, I worked at [Sansan](https://jp.corp-sansan.com
 
 I was there two days a week. As an international student I am allowed to work 28 hours a week in total, and I was splitting those hours with a second internship at LINE, which I wrote about in [[LINE Internship|Six Weeks Building at LINE]].
 
-**The thread through my tasks is that the work was decided before the code: in two documents for the tickets, and in a list of things to stop asking the model to do for the proof of concept.** My first two tasks were tickets in the premium registration flow, the screens through which a user signs up for Eight Premium, the paid plan, and that is where I learned how the team builds things. My last task was a **proof of concept (PoC)** evaluating Apple’s on-device [Foundation Models](https://developer.apple.com/documentation/foundationmodels) framework, with Japanese search as the test case. For the two tickets, no code was written until two documents had been drafted and reviewed in Japanese, and that is where this story starts.
+The thread through my tasks is that **the work was decided before the code**: in two documents for the tickets, and in a list of things to stop asking the model to do for the proof of concept. My first two tasks were tickets in the premium registration flow, the screens through which a user signs up for Eight Premium, the paid plan, and that is where I learned how the team builds things. My last task was a **proof of concept (PoC)** evaluating Apple’s on-device [Foundation Models](https://developer.apple.com/documentation/foundationmodels) framework, with Japanese search as the test case. For the two tickets, no code was written until two documents had been drafted and reviewed in Japanese, and that is where this story starts.
 
 ## What I Worked On
 
@@ -217,7 +217,7 @@ override public func viewWillAppear(_ animated: Bool) {
 
 Deleting the toolbar satisfies the first statement of the specification, not the second. The **safe area** is the part of the screen not covered by the hardware, by the system, or by bars the app itself shows: at the top, the camera cutout (the notch, or the Dynamic Island on newer iPhones) and the status bar with the clock and battery; at the bottom, the **home indicator**, the thin bar you swipe up on; and any bars the app shows, here the navigation bar at the top and the toolbar at the bottom. Pinning a view to the safe area keeps its content clear of all of those. The web view was pinned to it at the top and at the bottom. With the toolbar gone, the safe area’s bottom edge moves down, but only as far as the home indicator, so a web view still pinned to it stops short of the bottom and leaves a blank strip there:
 
-| | Before | Toolbar deleted only | After |
+| Screen area | Before | Toolbar deleted only | After |
 | --- | --- | --- | --- |
 | Top | Navigation bar with the Close button | Navigation bar | Navigation bar |
 | Middle | Web view, pinned to the safe area | Web view, still pinned to the safe area | Web view, to the edge of the screen |
@@ -254,14 +254,13 @@ Eight’s profile screen has a diamond icon in the navigation bar. The icon lead
 | After a tap on the icon while the tip shows | Not recorded; shown again in 30 days | Never shown again                                          |
 | For premium users                           | Not shown                            | Unchanged                                                  |
 | Saved on the device                         | Last displayed date                  | Last displayed date **and** a flag that the tip was tapped |
-|                                             |                                      |                                                            |
 
 That table is my own summary of the first of the PBI’s two acceptance criteria, AC1. AC2 was a single sentence asking that the new rule still work as-is once the app adopts [Liquid Glass](https://developer.apple.com/documentation/technologyoverviews/liquid-glass), the design material Apple introduced in iOS 26. Nobody can verify a sentence like that, because "works as-is" names nothing to check, so the specification restated it as two lines that somebody can check:
 
 - The display rule produces the same result under the existing design and under Liquid Glass
 - The display rule does not consider which design is active
 
-The function in Making the Rule Testable is the check for both.
+The function in [Making the Rule Testable](#making-the-rule-testable) is the check for both.
 
 ### Where the Display Rule Lives
 
@@ -407,7 +406,7 @@ func dayBoundaryFollowsTheCalendarsZone() {
 
 The two instants are eight hours apart. Read in GMT they fall on the same day. Read in Tokyo, nine hours ahead (JST), midnight falls between them:
 
-|                      | GMT calendar | Tokyo calendar (JST, GMT+9) |
+| Time or result       | GMT calendar | Tokyo calendar (JST, GMT+9) |
 | -------------------- | ------------ | --------------------------- |
 | Last shown           | Mar 5, 10:00 | Mar 5, 19:00                |
 | Now                  | Mar 5, 18:00 | Mar 6, 03:00                |
@@ -456,7 +455,9 @@ private func recordTipTapIfNeeded() {
 
 Everything depends on how `isShowingTip` answers.
 
-**First version.** It checked whether the app was still holding the popover object:
+#### First Version
+
+It checked whether the app was still holding the popover object:
 
 ```swift
 // First version, and it is wrong
@@ -477,7 +478,9 @@ flowchart TD
 
 The consequence takes three steps. The tip shows, the user taps the background, UIKit closes it, and the reference stays. Later that day the user taps the diamond to look at premium; `isShowingTip` says `true`, and the tap is saved. The tip never shows again for that user, because the flag never goes back to `false`.
 
-**Second version.** It stopped asking about our own property and asked the view instead:
+#### Second Version
+
+It stopped asking about our own property and asked the view instead:
 
 ```swift
 // Second version. Correct, and replaced in review
@@ -488,7 +491,9 @@ private var isShowingTip: Bool {
 
 A view that is on screen belongs to a window, the root view that holds everything on screen, and a view that has been removed does not, no matter who removed it. (`viewIfLoaded` is `view` without the side effect of loading it.) This version is correct, and it was replaced in review by one that does not need to look into the view hierarchy at all.
 
-**Third version.** The one I kept goes back to the first version’s check and fixes the reference instead. The TipKit popover has a `presentationDelegate`, a **delegate** being an object it tells about presentation events. It is set to the profile screen’s view controller, and when UIKit closes the popover it calls the delegate’s `presentationControllerDidDismiss(_:)`. That is where the reference is cleared. UIKit does not make that call when the app closes the popover itself, so `closeTip()` still clears the reference on that path.
+#### Third Version
+
+The one I kept goes back to the first version’s check and fixes the reference instead. The TipKit popover has a `presentationDelegate`, a **delegate** being an object it tells about presentation events. It is set to the profile screen’s view controller, and when UIKit closes the popover it calls the delegate’s `presentationControllerDidDismiss(_:)`. That is where the reference is cleared. UIKit does not make that call when the app closes the popover itself, so `closeTip()` still clears the reference on that path.
 
 ```swift
 // Third version, the one I kept
@@ -638,7 +643,7 @@ Then, the app checks whether the value is a word that could be printed on a card
 
 Failing the second check does not mean being thrown away. A piece of a sentence can have a useful word inside it, so the app cuts it into its nouns and looks at each one. That is the subject of Keeping Only the Nouns.
 
-|           | The check                                | Fails when                                                                               | Then               |
+| Stage     | The check                                | Fails when                                                                               | Then               |
 | --------- | ---------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------ |
 | Check 1   | Is it in the text the model was given?   | `大阪の人` is not                                                                            | Thrown away        |
 | Check 2   | Is it a word, not a piece of a sentence? | `人` is on the list. `名刺を交換した` contains `名刺`, and MeCab finds a particle and a verb in it | Cut into its nouns |
@@ -650,12 +655,25 @@ For our query, `丸の内` passes both checks. `人` and `名刺を交換した`
 
 A **part of speech** is the grammatical class of a piece of text: noun, verb, particle and so on. I got to MeCab by way of three attempts that did not work:
 
-| What I tried                                                                                                                                                                        | How                                                                                                  | What happened                                                                                                                                                                         | What I concluded                                                               |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| A list of phrases to delete                                                                                                                                                         | A list of over a hundred phrases, deleted wherever they appeared in a value, longest first           | Almost every phrasing that was not on the list came out wrong                                                                                                                         | A list cannot keep up with how people phrase things                            |
-| A character rule for particles                                                                                                                                                      | Treat `の`, `が` and the like between kanji, katakana or Latin characters as a particle, and cut there | It cut the place names `丸の内`, `霞が関`, `井の頭` and `自由が丘` in two, so the app searched for `丸` ("circle") and `内` ("inside") instead, and it let the verb phrase `受け取ったネビュラ` through whole | A character is not a particle. I needed to know what each piece of the text is |
-| Apple’s [`NLTokenizer`](https://developer.apple.com/documentation/naturallanguage/nltokenizer) and [`NLTagger`](https://developer.apple.com/documentation/naturallanguage/nltagger) | Cut the value into tokens and ask for the part of speech of each                                     | `NLTokenizer` only cuts. `NLTagger` has no part-of-speech scheme for Japanese, and every token comes back `OtherWord`                                                                 | Not usable for Japanese, and even noun and verb would have been too coarse     |
-| [MeCab](https://taku910.github.io/mecab/) with IPADic                                                                                                                               | Analyze each value on its own; a particle, verb or auxiliary verb inside makes it a phrase           | All four place names stay whole. `受け取ったネビュラ` splits into a verb, an auxiliary verb and `ネビュラ`                                                                                         | This is what the PoC uses, with two gaps described below                       |
+- **A list of phrases to delete**
+  - **How.** A list of over a hundred phrases, deleted wherever they appeared in a value, longest first
+  - **What happened.** Almost every phrasing that was not on the list came out wrong
+  - **What I concluded.** A list cannot keep up with how people phrase things
+
+- **A character rule for particles**
+  - **How.** Treat `の`, `が` and the like between kanji, katakana or Latin characters as a particle, and cut there
+  - **What happened.** It cut the place names `丸の内`, `霞が関`, `井の頭` and `自由が丘` in two, so the app searched for `丸` ("circle") and `内` ("inside") instead, and it let the verb phrase `受け取ったネビュラ` through whole
+  - **What I concluded.** A character is not a particle. I needed to know what each piece of the text is
+
+- **Apple’s [`NLTokenizer`](https://developer.apple.com/documentation/naturallanguage/nltokenizer) and [`NLTagger`](https://developer.apple.com/documentation/naturallanguage/nltagger)**
+  - **How.** Cut the value into tokens and ask for the part of speech of each
+  - **What happened.** `NLTokenizer` only cuts. `NLTagger` has no part-of-speech scheme for Japanese, and every token comes back `OtherWord`
+  - **What I concluded.** Not usable for Japanese, and even noun and verb would have been too coarse
+
+- **[MeCab](https://taku910.github.io/mecab/) with IPADic**
+  - **How.** Analyze each value on its own; a particle, verb or auxiliary verb inside makes it a phrase
+  - **What happened.** All four place names stay whole. `受け取ったネビュラ` splits into a verb, an auxiliary verb and `ネビュラ`
+  - **What I concluded.** This is what the PoC uses, with two gaps described below
 
 MeCab is a **morphological analyzer** for Japanese: it splits text into its smallest meaningful units and labels each one with its part of speech (`品詞`) and a finer sub-category. Both the split and the labels come from the dictionary it runs with, here **IPADic**, the standard word list that tells MeCab which strings are words and what each one is. MeCab can only keep whole a word its dictionary lists, which is why `丸の内` stays one word and `桜が丘` does not.
 
@@ -680,10 +698,10 @@ The first label on each line is the part of speech, and the labels after it refi
 | --- | --- | --- |
 | `丸の内` | `丸の内` | proper noun, a place (`名詞,固有名詞,地域`) |
 | `名刺を交換した` | `名刺` | noun (`名詞`) |
-| | `を` | particle (`助詞`) |
-| | `交換` | noun that pairs with `する`, "to do" (`名詞,サ変接続`) |
-| | `し` | verb (`動詞`), a form of `する` |
-| | `た` | auxiliary verb (`助動詞`), the ending that marks past tense |
+| `名刺を交換した` | `を` | particle (`助詞`) |
+| `名刺を交換した` | `交換` | noun that pairs with `する`, "to do" (`名詞,サ変接続`) |
+| `名刺を交換した` | `し` | verb (`動詞`), a form of `する` |
+| `名刺を交換した` | `た` | auxiliary verb (`助動詞`), the ending that marks past tense |
 
 So `丸の内` is one word, because IPADic lists it as a single place name, and `名刺を交換した` is a phrase, because it has a particle, a verb and an auxiliary verb in it, and any one of the three would be enough.
 

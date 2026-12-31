@@ -93,6 +93,33 @@ body:not(
     color: var(--muted);
   }
 
+  & .article-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  & .article-figure-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem;
+  }
+
+  & .article-figure-grid--crop img {
+    height: 18rem;
+    object-fit: cover;
+  }
+
+  & .article-figure-grid--tall img {
+    height: 24rem;
+  }
+
+  & .article-figure .line-brown-photo {
+    aspect-ratio: 3795 / 2846;
+    object-fit: cover;
+    object-position: center 57%;
+  }
+
   // Tables line up with the text on both sides
   & .table-container > table {
     width: 100%;
@@ -336,7 +363,7 @@ article .katex-display {
         backdrop-filter: saturate(180%) blur(20px);
       }
 
-      // Show only the logo mark in the rail. `.page-title` IS the h2 — set
+      // Show only the logo mark in the rail. Set
       // its font-size to 0 to collapse the wordmark text node, and override
       // PageTitle's own `.sidebar.left > .page-title` padding + underline.
       & > .page-title {

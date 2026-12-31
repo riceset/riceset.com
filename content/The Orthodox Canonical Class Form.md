@@ -14,11 +14,11 @@ tags:
 
 The **Orthodox Canonical Form** in C++ involves defining 5 special member functions for a class.
 
-1. Default Constructor
-2. Parameterized Constructor
-3. Copy Constructor
-4. Assignment Operator
-5. Destructor
+- [Default Constructor](#default-constructor)
+- [Parameterized Constructor](#parameterized-constructor)
+- [Copy Constructor](#copy-constructor)
+- [Assignment Operator](#assignment-operator)
+- [Destructor](#destructor)
 
 Considering the following `Human` class, let’s talk about each of these member functions.
 
@@ -39,7 +39,7 @@ public:
 
 ## Default Constructor
 
-The **Default Constructor** is a special member function in a class that initializes an object with **default values** during the object’s instantiation.
+The default constructor is a special member function in a class that initializes an object with **default values** during the object’s instantiation.
 
 ```cpp
 class Human {
@@ -66,7 +66,7 @@ int main(void) {
 
 ## Parameterized Constructor
 
-The **Parameterized Constructor** initializes an object with **specific values** provided as arguments during the object’s instantiation.
+The parameterized constructor initializes an object with **specific values** provided as arguments during the object’s instantiation.
 
 ```cpp
 class Human {
@@ -93,7 +93,7 @@ int main(void) {
 
 ## Copy Constructor
 
-The **Copy Constructor** initializes a new object as a copy of an existing object. This is useful when passing an object by value or when we need to duplicate an object.
+The copy constructor initializes a new object as a copy of an existing object. This is useful when passing an object by value or when we need to duplicate an object.
 
 ```cpp
 class Human {
@@ -121,7 +121,7 @@ int main(void) {
 
 ## Assignment Operator
 
-The **Assignment Operator** assigns the value of one object to another already-existing object. Here, we need to handle deep copying and self-assignment.
+The assignment operator assigns the value of one object to another already-existing object. Here, we need to handle deep copying and self-assignment.
 
 ```cpp
 class Human {
@@ -161,7 +161,7 @@ int main() {
 
 ## Destructor
 
-The **Destructor** is called when an object goes out of scope or is explicitly deleted. It is used to clean up resources such as memory or file handles.
+The destructor is called when an object goes out of scope or is explicitly deleted. It is used to clean up resources such as memory or file handles.
 
 ```cpp
 class Human {

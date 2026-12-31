@@ -201,41 +201,41 @@ We need three interconnected tables: `entry`, `heteronym`, and `definition`. We 
 
 1. `entry` table:
 
-```sql
-CREATE TABLE entry (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title TEXT,
-    radical TEXT,
-    stroke_count INTEGER,
-    non_radical_stroke_count INTEGER
-);
-```
+   ```sql
+   CREATE TABLE entry (
+       id INTEGER PRIMARY KEY AUTOINCREMENT,
+       title TEXT,
+       radical TEXT,
+       stroke_count INTEGER,
+       non_radical_stroke_count INTEGER
+   );
+   ```
 
 2. `heteronym` table: containing the different readings of a character:
 
-```sql
-CREATE TABLE heteronym (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    entry_id INTEGER,
-    pinyin TEXT,
-    bopomofo TEXT,
-    FOREIGN KEY(entry_id) REFERENCES entry(id)
-);
-```
+   ```sql
+   CREATE TABLE heteronym (
+       id INTEGER PRIMARY KEY AUTOINCREMENT,
+       entry_id INTEGER,
+       pinyin TEXT,
+       bopomofo TEXT,
+       FOREIGN KEY(entry_id) REFERENCES entry(id)
+   );
+   ```
 
 3. `definition` table: storing the definitions for each reading:
 
-```sql
-CREATE TABLE definition (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    heteronym_id INTEGER,
-    type TEXT,
-    def TEXT,
-    example TEXT,
-    quote TEXT,
-    FOREIGN KEY (heteronym_id) REFERENCES heteronym(id)
-);
-```
+   ```sql
+   CREATE TABLE definition (
+       id INTEGER PRIMARY KEY AUTOINCREMENT,
+       heteronym_id INTEGER,
+       type TEXT,
+       def TEXT,
+       example TEXT,
+       quote TEXT,
+       FOREIGN KEY (heteronym_id) REFERENCES heteronym(id)
+   );
+   ```
 
 ## Inserting Data into the Database
 
@@ -325,9 +325,9 @@ Now, for the definitions:
 
 1. As `example` and `quote` are lists, we need to convert them into strings as SQL cannot handle them.
 
-```json
-["直行", "寸步難行"] → '["直行", "寸步難行"]'
-```
+   ```text
+   ["直行", "寸步難行"] → '["直行", "寸步難行"]'
+   ```
 
 2. `json.dumps()` turns the list into a string.
 3. `[]` is specified inside the `d.get()` to ensure an empty list is returned if `example` or `quote` are missing instead of `None`.
@@ -394,8 +394,7 @@ struct Definition: Identifiable {
 }
 ```
 
-> [!important] What are @Table and @Column?
-> `@Table` is used to map the struct in Swift to the corresponding table in the database. `@Column` is used when the name of a property into a table in Swift and the database column don’t match.
+`@Table` is used to map the struct in Swift to the corresponding table in the database. `@Column` is used when the name of a property into a table in Swift and the database column don’t match.
 
 ### App.swift
 
@@ -447,8 +446,7 @@ class DictionaryModel {
 }
 ```
 
-> [!important] What is `@Observable`?
-> `@Observable` is a Swift macro (introduced in iOS 17+) that automatically makes all properties of this class **observable**. Before it, we would have to conform the model to `ObservableObject` and mark each of the changing properties with `@Published`.
+`@Observable` is a Swift macro (introduced in iOS 17+) that automatically makes all properties of this class **observable**. Before it, we would have to conform the model to `ObservableObject` and mark each of the changing properties with `@Published`.
 
 > [!info] Why a class?
 > Because all views should share the same instance.
@@ -460,8 +458,7 @@ Inside the ViewModel, we are going to declare a variable to represent the connec
 @Dependency(\.defaultDatabase) var database
 ```
 
-> [!important] What is `@Dependency`?
-> `@Dependency` is a property wrapper from the Dependencies library. It uses a key path syntax `\.defaultDatabase` to access the database we configured in `App.swift`. This is called Dependency Injection which means that we are not creating our own database connection but receiving it from outside.
+`@Dependency` is a property wrapper from the Dependencies library. It uses a key path syntax `\.defaultDatabase` to access the database we configured in `App.swift`. This is called Dependency Injection which means that we are not creating our own database connection but receiving it from outside.
 
 ```mermaid
 graph TB
@@ -615,7 +612,7 @@ struct TabViewSearch: View {
 
 For the home view, I just implemented a dummy view for the moment:
 
-![Home](/media/dictionary/home.webp)
+![Dictionary home screen with search options, in light and dark mode](/media/dictionary/home.webp)
 
 Let’s start building the `SearchView()` for searching by stroke count. Here, we are going to use a pattern of having one main view switching between different states. Let’s start by defining some `@State` variables:
 
@@ -664,8 +661,7 @@ Group {
 }
 ```
 
-> [!important] What is a Group?
-> It is a transparent container (like a `VStack`) but that does not add any visual styling.
+`Group` is a transparent container (like a `VStack`) that does not add any visual styling.
 
 ### The Search Interface State Machine
 
@@ -682,9 +678,9 @@ graph TD
     H -->|No| J[SearchResults<br/>ListView]
 ```
 
-### State 1: No Search Input
+#### State 1: No Search Input
 
-![Empty](/media/dictionary/empty.webp)
+![Stroke-count search prompting for a number before any query runs](/media/dictionary/empty.webp)
 
 ```swift
 if searchText.isEmpty {
@@ -707,9 +703,9 @@ struct EmptySearchStateView: View {
 > [!note] What is ContentUnavailableView()?
 > A built-in view to display empty states. It displays a custom centered icon with a title and a description.
 
-### State 2: Database Query in Progress
+#### State 2: Database Query in Progress
 
-![Loading](/media/dictionary/loading.webp)
+![Loading spinner above the numeric keyboard in the stroke-count search](/media/dictionary/loading.webp)
 
 ```swift
 else if model.isLoading {
@@ -725,12 +721,11 @@ struct LoadingStateView: View {
 }
 ```
 
-> [!note] What is ProgressView()?
-> A built-in view for displaying a loading indicator (a spinner)
+`ProgressView` is a built-in view for displaying a loading indicator.
 
-### State 3: An Error Occurred
+#### State 3: An Error Occurred
 
-![Error](/media/dictionary/error.webp)
+![Warning icon and error message in the stroke-count search](/media/dictionary/error.webp)
 
 ```swift
 else if let error = model.errorMessage {
@@ -752,9 +747,9 @@ struct ErrorStateView: View {
 }
 ```
 
-### State 4: Search Completed but No Results Found
+#### State 4: Search Completed but No Results Found
 
-![No results](/media/dictionary/no-results.webp)
+![No matching characters message above the numeric keyboard](/media/dictionary/no-results.webp)
 
 ```swift
 else if model.entries.isEmpty {
@@ -776,9 +771,9 @@ struct NoResultsStateView: View {
 }
 ```
 
-### State 5: Search Completed with Results
+#### State 5: Search Completed with Results
 
-![Results](/media/dictionary/results.webp)
+![List of matching Chinese characters above the numeric keyboard](/media/dictionary/results.webp)
 
 ```swift
 else {
@@ -832,7 +827,7 @@ struct CharacterListRow: View {
 
 ### The Character Detail View
 
-![Details](/media/dictionary/details.webp)
+![Detail view for 米 showing its radical and stroke counts](/media/dictionary/details.webp)
 
 Here, the `GroupBox` is used to create a section in the view that visually groups some content.
 

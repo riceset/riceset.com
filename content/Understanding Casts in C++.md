@@ -24,11 +24,12 @@ int y = 3;
 float res = x / y;
 ```
 
-## Explicit Conversion
+<div id="explicit-conversion" aria-hidden="true"></div>
+<div id="types-of-cast" aria-hidden="true"></div>
+
+## Explicit Conversion and Cast Types
 
 When the conversion is done **explicitly** by the programmer.
-
-## Types of Cast
 
 ### Static Cast
 
@@ -45,28 +46,28 @@ int res = static_cast<int>(m);
 
 ### Upcasting and Downcasting
 
-First, consider these 2 classes where `player` is inherited from `entity`:
+First, consider these 2 classes where `Player` inherits from `Entity`:
 
 ```cpp
 Entity *entity = new Entity;
 Player *player = new Player;
 ```
 
-### Upcasting
+#### Upcasting
 
 - **What it is**: Casting a derived class pointer to a base class pointer.
 
-- **Why it’s safe**: Every Player is also an Entity, so this cast is safe.
+- **Why it’s safe**: Every `Player` is also an `Entity`, so this cast is safe.
 
 ```cpp
 Entity *ep = player;
 ```
 
-### Downcasting
+#### Downcasting
 
 - **What it is**: Casting a base class pointer to a derived class pointer.
 
-- **Why it’s dangerous**: Not every Entity is a Player, so this cast can be unsafe.
+- **Why it’s dangerous**: Not every `Entity` is a `Player`, so this cast can be unsafe.
 
 ```cpp
 Player *pp = entity;

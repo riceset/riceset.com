@@ -80,7 +80,10 @@ re: fclean all
 
 Let’s analyze each line here.
 
-### all
+<div id="all" aria-hidden="true"></div>
+
+### The Default Target, `all`
+
 To compile the program we just have to run `make all` but as `all` is the first rule that is getting specified, simply running `make` will execute `make all`.
 
 ```makefile
@@ -98,10 +101,8 @@ The creation of `$(NAME)` depends on the creation of all object files on this pr
 
 To better illustrate this imagine you have 2 C++ files:
 
-```sh
-main.cpp
-other.cpp
-```
+- `main.cpp`
+- `other.cpp`
 
 We want to name our executable file as `program`:
 
@@ -120,7 +121,9 @@ This is the rule used to create object files. It basically says: For any C++ fil
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 ```
 
-### Implementing clean
+<div id="implementing-clean" aria-hidden="true"></div>
+
+### Cleanup and Rebuild Targets
 
 To implement `clean`, `fclean` and `re` is really simple.
 
@@ -131,7 +134,7 @@ clean:
 	$(RM) $(OBJS)
 ```
 
-`fclean` calls clean to remove all object files and in addition, also removes the executable file:
+`fclean` calls `clean` to remove all object files and in addition, also removes the executable file:
 
 ```makefile
 fclean: clean
@@ -144,7 +147,10 @@ fclean: clean
 re: fclean all
 ```
 
-### .PHONY?
+<div id="phony" aria-hidden="true"></div>
+
+### Declaring `.PHONY` Targets
+
 `.PHONY` is used to indicate that a target is not a real file but a command or routine to be executed. For example, running `make clean` executes the `clean` routine, even though there is no file named `clean`.
 
 ```makefile

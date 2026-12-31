@@ -96,13 +96,11 @@ for (int i = 1; i < size; i++)
 }
 ```
 
----
-
 #### First Iteration
 
-Values:
+**Values**
 
-```
+```text
 key = 5
 i = 1
 sortedIndex = 0
@@ -125,11 +123,13 @@ for (int i = 1; i < size; i++)
 }
 ```
 
-##### Inside `binarySearch()`
+<div id="inside-binarysearch" aria-hidden="true"></div>
 
-Values:
+##### First iteration inside `binarySearch()`
 
-```
+**Values**
+
+```text
 key = 5
 low = 0
 high = 0
@@ -152,11 +152,13 @@ if (key > arr[mid])
 return (binarySearch(arr, key, low, mid - 1));
 ```
 
-##### Back to `binaryInsertionSort()`
+<div id="back-to-binaryinsertionsort" aria-hidden="true"></div>
+
+##### First iteration back in `binaryInsertionSort()`
 
 Now, we got to know the value for the `insertionIndex`:
 
-```
+```text
 key = 5
 i = 1
 sortedIndex = 0
@@ -181,9 +183,11 @@ for (int i = 1; i < size; i++)
 
 In the first iteration, `j` gets the value of 0 and as $0 \geq 0$, we enter the loop.
 Then, the array’s element at index 1 gets the value of the array’s element at index 0.
+
 $$
 A = [6, 6, 3]
 $$
+
 In the second iteration, `j` gets decremented to -1, breaking out of the loop. After that, the key is inserted at the index 0 of the array:
 
 ```cpp
@@ -200,19 +204,17 @@ for (int i = 1; i < size; i++)
 }
 ```
 
-Result:
+**Result**
 
 $$
 A = [5, 6, 3]
 $$
 
----
-
 #### Second Iteration
 
-Values:
+**Values**
 
-```
+```text
 key = 3
 i = 2
 sortedIndex = 1
@@ -221,11 +223,13 @@ insertionIndex = ?
 
 Now, we are going to enter `binarySearch()` again to retrieve the index for inserting the `key`:
 
-##### Inside `binarySearch()`
+<div id="inside-binarysearch-1" aria-hidden="true"></div>
 
-Values:
+##### Second iteration inside `binarySearch()`
 
-```
+**Values**
+
+```text
 key = 3
 low = 0
 high = 1
@@ -250,7 +254,7 @@ return (binarySearch(arr, key, low, mid - 1));
 
 The value for `mid` gets calculated resulting in 0:
 
-```
+```text
 key = 3
 low = 0
 high = 1
@@ -273,9 +277,11 @@ return (binarySearch(arr, key, low, mid - 1));
 ```
 
 Then, we check if the `key` is equal to `arr[mid]`. As $3 \neq 5$, we skip this line:
+
 $$
 A = [5, 6, 3]
 $$
+
 ```cpp
 if (high <= low)
 	return (key > arr[low]) ? (low + 1) : low;
@@ -310,7 +316,7 @@ return (binarySearch(arr, key, low, mid - 1));
 
 Here, we recursively enter `binarySearch()` with the following values:
 
-```
+```text
 key = 3
 low = 0
 high = -1
@@ -333,11 +339,13 @@ if (key > arr[mid])
 return (binarySearch(arr, key, low, mid - 1));
 ```
 
-##### Back to `binaryInsertionSort()`
+<div id="back-to-binaryinsertionsort-1" aria-hidden="true"></div>
+
+##### Second iteration back in `binaryInsertionSort()`
 
 Now, we got to know the value for the `insertionIndex`:
 
-```
+```text
 key = 3
 i = 2
 sortedIndex = 1
@@ -362,13 +370,17 @@ for (int i = 1; i < size; i++)
 
 In the first iteration, `j` gets the value of 1 and as $1 \geq 0$, we enter the loop.
 Then, the array’s element at index 2 gets the value of the array’s element at index 1.
+
 $$
 A = [5, 6, 6]
 $$
+
 `j` gets decremented to 0 and the condition is checked again. It checks as true as $0 \geq 0$. Then, inside the loop, the array’s second element gets the value of the array’s first element.
+
 $$
 A = [5, 5, 6]
 $$
+
 `j` gets decremented to -1 and we break out of the loop as $-1 \ngeq 0$. After that, the key is inserted at the `insertionIndex` position in the array:
 
 ```cpp
@@ -385,7 +397,7 @@ for (int i = 1; i < size; i++)
 }
 ```
 
-Result:
+**Result**
 
 $$
 A = [3, 5, 6]
