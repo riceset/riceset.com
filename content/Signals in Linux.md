@@ -86,3 +86,5 @@ Usage:
 ```c
 signal(SIGINT, SIG_IGN);
 ```
+
+[Temporary merge-gate test link](#temporary-markdown-merge-gate-missing-heading)
