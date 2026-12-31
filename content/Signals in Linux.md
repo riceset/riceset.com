@@ -86,3 +86,5 @@ Usage:
 ```c
 signal(SIGINT, SIG_IGN);
 ```
+
+See also: [Handling Signals](#handling-signals).
