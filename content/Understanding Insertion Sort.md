@@ -64,21 +64,19 @@ for (int i = 1; i < n; i++) {
 }
 ```
 
----
-
 #### First Iteration
 
-Values:
+**Values**
 
-```
+```text
 key = 5
 i = 1
 j = 0
 ```
 
-Indices:
+**Indices**
 
-```
+```text
 [6, 5, 3]
  ^  ^
  j  i
@@ -86,73 +84,71 @@ Indices:
 
 1. In the nested loop, $0 \geq 0$ and $6 > 5$ so the loop is entered.
 
-```cpp
-while (j >= 0 && a[j] > key)
-```
+   ```cpp
+   while (j >= 0 && a[j] > key)
+   ```
 
 2. `a[j + 1]` which is 5 gets the value of `a[j]` which is 6.
 
-```cpp
-a[j + 1] = a[j];
-```
+   ```cpp
+   a[j + 1] = a[j];
+   ```
 
-Indices:
+   **Indices**
 
-```
-[6, 6, 3]
- ^  ^
- j  i
-```
+   ```text
+   [6, 6, 3]
+    ^  ^
+    j  i
+   ```
 
 3. `j` gets decremented becoming `-1`.
 
-```cpp
-j--;
-```
+   ```cpp
+   j--;
+   ```
 
-Values:
+   Values:
 
-```
-key = 5
-i = 1
-j = -1
-```
+   ```text
+   key = 5
+   i = 1
+   j = -1
+   ```
 
 4. The condition is checked again but now $j \ngeq 0$ so we break out of the loop.
 
-```cpp
-while (j >= 0 && a[j] > key)
-```
+   ```cpp
+   while (j >= 0 && a[j] > key)
+   ```
 
 5. `a[j + 1]` which is 6, the first element, gets replaced by the key which is 5.
 
-```cpp
-a[j + 1] = key;
-```
+   ```cpp
+   a[j + 1] = key;
+   ```
 
-Indices:
+   **Indices**
 
-```
-   [5, 6, 3]
- ^     ^
- j     i
-```
-
----
+   ```text
+      [5, 6, 3]
+    ^     ^
+    j     i
+   ```
 
 #### Second Iteration
 
-Values:
+**Values**
 
-```
+```text
 key = 3
 i = 2
 j = 1
 ```
 
-Indices:
+**Indices**
 
-```
+```text
 [5, 6, 3]
     ^  ^
     j  i
@@ -160,99 +156,99 @@ Indices:
 
 1. In the nested loop, $1 \geq 0$ and $6 > 5$ so the loop is entered.
 
-```cpp
-while (j >= 0 && a[j] > key)
-```
+   ```cpp
+   while (j >= 0 && a[j] > key)
+   ```
 
 2. `a[j + 1]` which is 3 gets the value of `a[j]` which is 6.
 
-```cpp
-a[j + 1] = a[j];
-```
+   ```cpp
+   a[j + 1] = a[j];
+   ```
 
-Indices:
+   **Indices**
 
-```
-[5, 6, 6]
-    ^  ^
-    j  i
-```
+   ```text
+   [5, 6, 6]
+       ^  ^
+       j  i
+   ```
 
 3. `j` gets decremented becoming `0`.
 
-```cpp
-j--;
-```
+   ```cpp
+   j--;
+   ```
 
-Values:
+   Values:
 
-```
-key = 3
-i = 2
-j = 0
-```
+   ```text
+   key = 3
+   i = 2
+   j = 0
+   ```
 
-Indices:
+   **Indices**
 
-```
-[5, 6, 6]
- ^     ^
- j     i
-```
+   ```text
+   [5, 6, 6]
+    ^     ^
+    j     i
+   ```
 
 4. The condition is checked again $(j \geq 0)$ and it matches it as $(0 \geq 0)$. `a[j]` which is 5 is also greater than the key which is 3.
 
-```cpp
-while (j >= 0 && a[j] > key)
-```
+   ```cpp
+   while (j >= 0 && a[j] > key)
+   ```
 
 5. `a[j + 1]` which is 6 gets the value of `a[j]` which is 5.
 
-```cpp
-a[j + 1] = a[j];
-```
+   ```cpp
+   a[j + 1] = a[j];
+   ```
 
-Indices:
+   **Indices**
 
-```
-[5, 5, 6]
- ^     ^
- j     i
-```
+   ```text
+   [5, 5, 6]
+    ^     ^
+    j     i
+   ```
 
 6. `j` gets decremented becoming `-1`.
 
-```cpp
-j--
-```
+   ```cpp
+   j--
+   ```
 
-Indices:
+   **Indices**
 
-```
-   [5, 5, 6]
- ^        ^
- j        i
-```
+   ```text
+      [5, 5, 6]
+    ^        ^
+    j        i
+   ```
 
 7. The condition is checked again but now $j \ngeq 0$ so we break out of the loop.
 
-```cpp
-while (j >= 0 && a[j] > key)
-```
+   ```cpp
+   while (j >= 0 && a[j] > key)
+   ```
 
 8. `a[j + 1]` which is 5, the first element, gets replaced by the key which is 3.
 
-```cpp
-a[j + 1] = key;
-```
+   ```cpp
+   a[j + 1] = key;
+   ```
 
-Indices:
+   **Indices**
 
-```
-   [3, 5, 6]
- ^        ^
- j        i
-```
+   ```text
+      [3, 5, 6]
+    ^        ^
+    j        i
+   ```
 
 The array got sorted!
 

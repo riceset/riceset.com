@@ -18,13 +18,15 @@ tags:
 
 A variadic function, just like `printf()` is a function that can receive an indeterminate number of parameters.
 
-## Prototype
+<div id="prototype" aria-hidden="true"></div>
+
+## The `my_printf()` Prototype
 
 ```c
 int my_printf(char *fmt, ...);
 ```
 
-> [!note] Note
+> [!note] The variadic parameter
 > The three dots (`...`) also called **ellipsis** indicates that a function is variadic. A variadic function in C requires at least one parameter, in this case the format string.
 
 ## Getting Started
@@ -49,7 +51,7 @@ To actually initialize this list, we are going to call `va_start()` by passing o
 va_start(args, fmt);
 ```
 
-> [!note] Note
+> [!note] Remember to call `va_end()`
 > Just like when using something like `malloc()` with `free()`, `va_start()` requires us to use `va_end()` after handling the list.
 
 ## Looping through the Format String
@@ -72,7 +74,7 @@ for (i = 0; fmt[i] != '\0'; i++)
 }
 ```
 
-> [!note] Note
+> [!note] Why pass the address?
 > Here we are passing the address of `i` because we are going to modify it into `put_fmt()` and we want to keep this modification in the caller function (`my_printf()` in this case)
 
 ### Implementing Our Own `putchar()`
@@ -95,7 +97,9 @@ In this example, we are only going to support the following formats:
 - `%d` for printing a decimal number
 - `%x` for printing a number in hexadecimal format
 
-### Prototype
+<div id="prototype-1" aria-hidden="true"></div>
+
+### The `put_fmt()` Prototype
 
 ```c
 void put_fmt(va_list *args, const char c, size_t *size);
@@ -170,13 +174,13 @@ void my_putnbr(int n, size_t *size)
 }
 ```
 
-This function works as follows:
+#### How the Recursion Works
 
 1. Checks if a number is negative. If so, it prints the minus sign and converts the number to positive.
 2. If a number is less than 10, we print the number indexing it from the string.
 3. If a number is greater or equal to 10, we call the `my_putnbr()` function recursively dividing the number by 10 until we get only one digit.
 
-Example:
+#### Tracing `42`
 
 Imagine we want to print the number `42`:
 

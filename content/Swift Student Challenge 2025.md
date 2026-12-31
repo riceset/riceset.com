@@ -15,11 +15,11 @@ tags:
 
 In 2023, I got the chance to go to an event organized by the try! Swift Tokyo Student Club at Apple’s headquarters in Tokyo. I met many students and developers from Japan’s iOS community and learned about the yearly [try! Swift Tokyo](https://tryswift.jp/) event and the [Swift Student Challenge](https://developer.apple.com/swift-student-challenge/). The next year, I joined the try! Swift Tokyo for the first time. I listened to some great talks and talked with a few companies in Japan. I also made new friends who helped me learn more about the iOS community, and learned a lot from them.
 
-This year, I decided to participate for the first time in the Swift Student Challenge with my new app **NeoMnemo**. In this article, I will be sharing some background on why I developed the app and how the developing process was for me.
+This year, I decided to participate for the first time in the Swift Student Challenge with my new app NeoMnemo. In this article, I will be sharing some background on why I developed the app and how the developing process was for me.
 
 ## The App Concept and Idea
 
-> **NeoMnemo** is a visual learning app that transforms stories used for memorization into vivid images, making complex concepts easier to understand and remember.
+**NeoMnemo** is a visual learning app that transforms stories used for memorization into vivid images, making complex concepts easier to understand and remember.
 
 ### Background
 
@@ -29,27 +29,27 @@ I’m currently a freshman at Tokyo University of Foreign Studies. As a Japanese
 
 After watching last yearʼs WWDC, where the Image Playground was introduced, I immediately thought of integrating the Image Playground API into an app to create visual mnemonics as our brains tend to remember pictures better than words.
 
-![image](/media/neomnemo/concept.webp)
+![Two Image Playground screens with generated images and concept choices](/media/neomnemo/concept.webp)
 
 ### Branding and Design
 
-The name “**NeoMnemo**” reflects a new approach to mnemonics by turning stories into images. The icon, designed with Freeform, Figma and Illustrator features a card displaying a Macaw, a bird renowned for its strong memory in the Brazilian Amazon. Its colorful feathers symbolize NeoMnemo’s abilities to generate a diverse range of images. The card is encased in a bubble, emphasizing its integration with Image Playground.
+The name “NeoMnemo” reflects a new approach to mnemonics by turning stories into images. The icon, designed with Freeform, Figma and Illustrator features a card displaying a Macaw, a bird renowned for its strong memory in the Brazilian Amazon. Its colorful feathers symbolize NeoMnemo’s abilities to generate a diverse range of images. The card is encased in a bubble, emphasizing its integration with Image Playground.
 
-![image](/media/neomnemo/branding.webp)
+![NeoMnemo’s macaw icon on light and dark backgrounds](/media/neomnemo/branding.webp)
 
 ### User Experience
 
 When users first open the app, they see a screen that explains NeoMnemoʼs core features. These include creating custom flashcards by pairing concepts with creative stories for smarter learning, generating visual mnemonics by transforming stories into vivid and memorable images, and learning with engaging visuals that make complex concepts easier to recall. This introduction was inspired by Appleʼs native apps, such as [Numbers](https://www.apple.com/in/numbers/), which highlight core features on the first launch.
 
-![image](/media/neomnemo/onboarding.webp)
+![NeoMnemo’s introduction and Get Started button in light and dark mode](/media/neomnemo/onboarding.webp)
 
 After the introduction, users arrive at the main screen, which displays a flashcard grid featuring sample flashcards that showcase the variety of topics NeoMnemo can cover. In the card review section, I added smooth animations to create a more intuitive and enjoyable experience. Users can tap a card to flip it and reveal the answer, then swipe left or right to navigate through the deck. Once all cards have been reviewed, a congratulatory screen with a confetti effect appears, delivering positive reinforcement by celebrating progress and inspiring continued learning.
 
-![image](/media/neomnemo/review.webp)
+![Flashcard grid, review card, and confetti after completing a review](/media/neomnemo/review.webp)
 
 For the add/edit card screen, I focused on input validation to ensure a seamless user experience. Each field includes placeholder text with sample content for the story, concept, and notes, guiding users on where to insert each element. As users type, labels update to indicate which fields are required or optional for generating an image and adding a card. I also implemented a word count limit in the story field, with a smooth animation updating the count as users type. This limit ensures that the Image Playground API can generate accurate images from the stories.
 
-![image](/media/neomnemo/card-form.webp)
+![A completed Edit Mnemonic form beside the blank New Mnemonic form](/media/neomnemo/card-form.webp)
 
 ## Development
 
@@ -71,7 +71,7 @@ func imagePlaygroundSheet(
 Here:
 
 - `isPresented` is a boolean value which determines if the sheet is presented or not.
-- `concepts` is an array of `ImagePlaygroundConcept`, a type which contains elements to include in the image sent to the Image Playground. In the case of **NeoMnemo**, it is the **Mnemonic Story** field.
+- `concepts` is an array of `ImagePlaygroundConcept`, a type which contains elements to include in the image sent to the Image Playground. In the case of NeoMnemo, it is the **Mnemonic Story** field.
 - `sourceImageURL` wasn’t used for this project but it represents the input image that can be sent to Image Playground so that it can use it as a base image to generate an image.
 - `onCompletion` is the block that receives the URL for the image generated by the Image Playground in case of success.
 - `onCancellation` is a block that we can specify an action in case the user exits the Image Playground without choosing an image. In my project, I opted for not using this block.
@@ -97,7 +97,7 @@ private var concept: ImagePlaygroundConcept {
 
 The resulting initial views looked like this:
 
-![image](/media/neomnemo/prototype.webp)
+![Early mnemonic editor beside an Image Playground preview of a dragon](/media/neomnemo/prototype.webp)
 
 ### Managing Data
 
@@ -174,7 +174,7 @@ if let url = imageURL {
 
 To test whether my data was stored correctly, I created a simple view that displays the retrieved elements, both images and text. I also experimented with a blurred background for the card’s back, but eventually discarded that idea to keep the information clear and concise.
 
-![image](/media/neomnemo/card-view.webp)
+![Two flashcards pairing an image with the text to recall](/media/neomnemo/card-view.webp)
 
 ### Animating the Card
 
@@ -298,17 +298,17 @@ cardView
 
 The resulting grid view looked like this:
 
-![image](/media/neomnemo/grid.webp)
+![Mnemonic card grid and the confirmation dialog for deleting a card](/media/neomnemo/grid.webp)
 
 After that, I experimented with several card sizes and spacing to produce a symmetrical spacing and size to the cards. I also added a view for when the user has no mnemonic cards available:
 
-![image](/media/neomnemo/empty-grid.webp)
+![Empty All Mnemonics grid with a Create button in light and dark mode](/media/neomnemo/empty-grid.webp)
 
 ### Landscape Card View
 
 I also implemented a different design for when the card is displayed in landscape mode:
 
-![image](/media/neomnemo/landscape-early.webp)
+![Early landscape card with a monkey illustration beside the mnemonic text](/media/neomnemo/landscape-early.webp)
 
 To identify landscape mode, I used `GeometryReader` to compare the screen’s width and height:
 
@@ -342,11 +342,17 @@ private func isWideLayout(_ geometry: GeometryProxy) -> Bool {
 
 The final version looked like this in landscape mode:
 
-![image](/media/neomnemo/landscape-final.webp)
+<figure class="article-figure">
+  <img src="/media/neomnemo/landscape-final.webp" alt="Final landscape card with the illustration and mnemonic side by side" />
+  <figcaption>In landscape, the illustration and text sit side by side.</figcaption>
+</figure>
 
 and this in portrait mode:
 
-![image](/media/neomnemo/portrait-final.webp)
+<figure class="article-figure">
+  <img src="/media/neomnemo/portrait-final.webp" alt="Two portrait cards with the picture above the mnemonic text" />
+  <figcaption>In portrait, the illustration sits above the text.</figcaption>
+</figure>
 
 ### Input Validation
 
@@ -390,8 +396,8 @@ Text("Remaining: \(remainingWords)")
 
 I also decided to change the labels as the user types. This helps guide them on what to enter for each field. Once they start typing, the labels switch to indicate which fields are required and which are optional:
 
-![image](/media/neomnemo/validation-empty.webp)
-![image](/media/neomnemo/validation-filled.webp)
+![New Mnemonic form showing field validation before text is entered](/media/neomnemo/validation-empty.webp)
+![New Mnemonic form showing field validation after text is entered](/media/neomnemo/validation-filled.webp)
 
 ### Building Adaptive Layouts
 
@@ -436,20 +442,19 @@ and `screenWidth` as:
 let screenWidth = UIScreen.main.bounds.width
 ```
 
-In landscape mode:
+<figure class="article-figure">
+  <img src="/media/neomnemo/adaptive-landscape-1.webp" alt="One mnemonic card in full-screen landscape on iPad" />
+  <img src="/media/neomnemo/adaptive-landscape-2.webp" alt="Two tall mnemonic cards sharing an iPad screen evenly" />
+  <img src="/media/neomnemo/adaptive-landscape-3.webp" alt="A narrow left pane beside a wider right pane with a landscape card" />
+  <img src="/media/neomnemo/adaptive-landscape-4.webp" alt="A landscape card in a wide left pane beside a tall card in a narrow right pane" />
+  <figcaption>The iPad card in full-screen landscape and three split-screen widths.</figcaption>
+</figure>
 
-![image](/media/neomnemo/adaptive-landscape-1.webp)
-
-![image](/media/neomnemo/adaptive-landscape-2.webp)
-
-![image](/media/neomnemo/adaptive-landscape-3.webp)
-
-![image](/media/neomnemo/adaptive-landscape-4.webp)
-
-In portrait mode:
-
-![image](/media/neomnemo/adaptive-portrait.webp)
+<figure class="article-figure">
+  <img src="/media/neomnemo/adaptive-portrait.webp" alt="An iPad mnemonic card in portrait, shown full screen and in split view" />
+  <figcaption>The same card layout in portrait.</figcaption>
+</figure>
 
 ## Conclusion
 
-Building **NeoMnemo** was an interesting experience for me. It pushed me to explore more SwiftUI, Apple’s APIs, and rethink how app development works. As someone who has been writing C/C++ code for the last few years as part of my school curriculum, building an app was a truly rewarding experience. I also realized once more the power of visual mnemonics and how it can be applied to improve education, and I felt how fulfilling it was to craft an app that helps others study more effectively. I’m proud of the growth I’ve experienced while developing **NeoMnemo** and what I was able to accomplish in just one month. I plan on expanding its features and continuing to update the app, and I hope this article inspires you to experiment with your own creative ideas and share them with the world using Swift.
+Building NeoMnemo was an interesting experience for me. It pushed me to explore more SwiftUI, Apple’s APIs, and rethink how app development works. As someone who has been writing C/C++ code for the last few years as part of my school curriculum, building an app was a truly rewarding experience. I also realized once more the power of visual mnemonics and how it can be applied to improve education, and I felt how fulfilling it was to craft an app that helps others study more effectively. I’m proud of the growth I’ve experienced while developing **NeoMnemo** and what I was able to accomplish in just one month. I plan on expanding its features and continuing to update the app, and I hope this article inspires you to experiment with your own creative ideas and share them with the world using Swift.

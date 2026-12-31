@@ -16,7 +16,7 @@ const PageTitle: QuartzComponent = ({ fileData, cfg, displayClass }: QuartzCompo
         href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@400;600;700&display=block"
         rel="stylesheet"
       />
-      <h2 class={classNames(displayClass, "page-title")}>
+      <div class={classNames(displayClass, "page-title")}>
         <a href={baseDir} class="page-title-link" title={title} aria-label={title}>
           <svg
             class="site-logo"
@@ -33,14 +33,16 @@ const PageTitle: QuartzComponent = ({ fileData, cfg, displayClass }: QuartzCompo
           </svg>
           {title}
         </a>
-      </h2>
+      </div>
     </>
   )
 }
 
 PageTitle.css = `
 .page-title {
+  font-family: var(--headerFont);
   font-size: 1.7rem;
+  font-weight: bold;
   margin: 0;
   color: var(--dark);
   transition: color 0.2s ease;

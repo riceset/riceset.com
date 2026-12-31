@@ -33,12 +33,12 @@ Output:
 PID: 12345
 ```
 
-> [!note] Note
+> [!note] Example process ID
 > `12345` is a PID for an arbitrary process.
 
 ## What Is a Signal?
 
-A signal is a one-way message to inform that something important happened sent by a process to a process, the kernel to the process, or a process to itself. Some examples of signals are `SIGINT` and `SIGSTOP` mapped to `ctrl-C` and `ctrl-Z` respectively on **Unix-like Operating Systems.**
+A signal is a **one-way message** to inform that something important happened sent by a process to a process, the kernel to the process, or a process to itself. Some examples of signals are `SIGINT` and `SIGSTOP` mapped to `ctrl-C` and `ctrl-Z` respectively on Unix-like operating systems.
 
 ## Sending Signals
 
@@ -53,8 +53,6 @@ or in C (don’t forget to include the header file `signal.h`):
 ```c
 kill(12345, SIGINT);
 ```
-
----
 
 ## Handling Signals
 

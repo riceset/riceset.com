@@ -74,7 +74,7 @@ y_0 = 010_2
 \end{align*}
 $$
 
-> [!info] Info
+> [!info] Notation
 > Let $x_0$ and $y_0$ denote the initial values of variables $x$ and $y$, respectively. Here, the subscript $2$ indicates that the numbers are in base-2 (binary) notation.
 
 Applying the XOR operation on these values:

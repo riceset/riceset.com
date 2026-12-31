@@ -15,7 +15,9 @@ tags:
 ## Overview
 The **Dining Philosophers Problem** is a computer science problem formulated in 1965 by [Edsger Dijkstra](https://en.wikipedia.org/wiki/Edsger_W._Dijkstra). It involves dealing with concurrent programming, synchronization issues, threads, deadlocks, and race conditions.
 
-### The Problem
+<div id="the-problem" aria-hidden="true"></div>
+
+**The problem**
 
 There are one or more philosophers sitting around a table, with a large bowl of spaghetti placed in the middle. In order for a philosopher to eat, they need to use both their left and right forks simultaneously. There are as many forks as there are philosophers. Additionally, the philosophers cannot communicate with each other.
 
@@ -112,7 +114,7 @@ typedef struct s_philo
 
 Before actually start creating threads and running the philosopher routines we have to prepare the dinner party. By preparing the dinner party I mean doing some input error checking and variable initialization.
 
-### can_prepare_dinner()
+### `can_prepare_dinner()`
 
 ```c
 bool	can_prepare_dinner(t_dinner *dinner, int argc, char **argv)
@@ -213,7 +215,7 @@ bool	can_initialize_forks(t_dinner *dinner)
 }
 ```
 
-> [!note] Note
+> [!note] Handling mutex initialization errors
 > When creating mutexes, we have to handle possible errors just like when
 > using malloc. In case of an error, `pthread_mutex_create()` returns a value
 > different from `0` and we have to call a function called
@@ -322,7 +324,7 @@ $$
 
 Resulting into:
 
-```
+```text
 ID: 1 L: 0 R: 1
 ```
 
@@ -340,7 +342,7 @@ $$
 
 Output:
 
-```
+```text
 ID: 2 L: 1 R: 2
 ```
 
@@ -360,7 +362,7 @@ $$
 
 Output:
 
-```
+```text
 ID: 3 L: 2 R: 0
 ```
 
@@ -378,7 +380,9 @@ $$
 
 See: Seconds Unit Conversion
 
-### Implementation
+<div id="implementation" aria-hidden="true"></div>
+
+### Converting Time to Milliseconds
 
 We can create 3 separate functions for each conversion seen above to get the current time in milliseconds ($ms$):
 
@@ -617,7 +621,7 @@ Now, if there are more than 1 philosopher, we repeat the routine of `eat()`, `re
 
 ## The Routine
 
-### eat()
+### `eat()`
 
 To implement `eat()` we first:
 - Take 2 forks and announce it
@@ -727,7 +731,7 @@ time_t	check_last_meal_time_safely(pthread_mutex_t *mutex,
 }
 ```
 
-### rest()
+### `rest()`
 
 `rest()` is simpler. It just prints and announces that a philosopher is sleeping:
 
@@ -739,7 +743,7 @@ void	rest(t_philo *philo)
 }
 ```
 
-### think()
+### `think()`
 
 `think()` is also similar:
 
@@ -770,7 +774,7 @@ if (thinking_duration > 600)
 
 Back to the `start_dinner()` function, after creating threads for each philosopher, we are going to create one extra thread for the supervisor. The supervisor’s roles is to update the `end` variable that gets changed if a philosopher dies or if all the philosophers ate at least `min_meals` times.
 
-> [!info] info
+> [!info] When the supervisor starts
 > The supervisor only gets created if there are more than 1 philosophers.
 
 ### The Supervisor Routine
@@ -803,7 +807,7 @@ void	*supervisor_routine(void *arg)
 
 As with the `philo_routine()`, here we wait for all the other threads to start at the same time using the `align_times()` function. Then, we loop infinitely through all the philosophers and see if someone `died_from_starvation()` or if a `philosopher_if_full()`
 
-#### died_from_starvation()
+#### `died_from_starvation()`
 
 This function checks if the span a philosopher spent without eating (the difference between the current time and the last meal time) is bigger than his lifespan:
 
@@ -822,7 +826,7 @@ bool	died_from_starvation(t_dinner *dinner, int i)
 }
 ```
 
-#### philosopher_is_full()
+#### `philosopher_is_full()`
 
 This function just compares the times a philosopher ate with the minimal number of times a philosopher must it if it is set:
 
@@ -844,7 +848,7 @@ bool	philosopher_is_full(t_dinner *dinner, int i)
 }
 ```
 
-## end_dinner()
+## `end_dinner()`
 
 `end_dinner()` is really similar to `start_dinner()` but the difference is that here we are not creating threads but joining them back to the main thread. In other words, even if a thread finished after or before the main thread, they will all wait until the other threads stops executing:
 

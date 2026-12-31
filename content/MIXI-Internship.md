@@ -12,7 +12,7 @@ tags:
 
 # My Internship Experience at MIXI
 
-![image](/media/IMG_0370.webp)
+![FamilyAlbum hoodie beside a laptop by a window overlooking Shibuya](/media/IMG_0370.webp)
 
 ## Introduction
 
@@ -34,7 +34,7 @@ Before joining MIXI, most of my development experience came from personal projec
 
 ### Learning to Work Out Loud
 
-One thing I appreciated early on was that this internship felt like real development work rather than a short workshop. Because I was working in a large production codebase, my first instinct was to try to understand its architecture as a whole. I used tools like Claude Code to help explain unfamiliar structures, but I soon realized that trying to fully understand the entire codebase would take far longer than the internship itself. My mentor told me that even full-time engineers were not familiar with every part of the codebase, and hearing that was a major shift for me, because in my personal projects I was used to understanding everything myself. After that, I changed my approach. Instead of trying to understand the whole system first, I began by describing the specific problem I was working on, thinking through a plan, and using AI tools to help me locate the parts of the codebase that were most likely relevant. From there, I had to judge whether the suggestion was coherent, share both the AI output and my own reasoning with teammates, and only then move forward with implementation. This helped me learn one of the most important habits of the internship: working out loud. Over time, I started sharing what I was planning to do in chat before acting, so that I could get feedback from my teammates earlier and reduce misunderstandings.
+One thing I appreciated early on was that this internship felt like real development work rather than a short workshop. Because I was working in a large production codebase, my first instinct was to try to understand its architecture as a whole. I used tools like Claude Code to help explain unfamiliar structures, but I soon realized that trying to fully understand the entire codebase would take far longer than the internship itself. My mentor told me that even full-time engineers were not familiar with every part of the codebase, and hearing that was a major shift for me, because in my personal projects I was used to understanding everything myself. After that, I changed my approach. Instead of trying to understand the whole system first, I began by describing the specific problem I was working on, thinking through a plan, and using AI tools to help me locate the parts of the codebase that were most likely relevant. From there, I had to judge whether the suggestion was coherent, share both the AI output and my own reasoning with teammates, and only then move forward with implementation. This helped me learn one of the most important habits of the internship: **working out loud**. Over time, I started sharing what I was planning to do in chat before acting, so that I could get feedback from my teammates earlier and reduce misunderstandings.
 
 ### Asking Better Questions
 
@@ -50,7 +50,10 @@ Most of my team worked remotely, but I still decided to go to the office every d
 
 Another reason I enjoyed going to the office was the environment itself. The office made it easy to balance communication and focused work depending on what I needed that day. When I wanted to concentrate deeply on a task, I could use the Deep Zone, a dark room designed for quiet, focused work. At the same time, the building had convenience stores, coffee shops, and restaurants, which made it easy to spend the whole day there. The view over Tokyo from Shibuya Scramble Square also made the office feel like a special place to work.
 
-![image](/media/IMG_1856.webp)
+<figure class="article-figure">
+  <img src="/media/IMG_1856.webp" alt="Crowds and illuminated buildings at Shibuya Crossing as seen from above" />
+  <figcaption>The view from the MIXI office in Shibuya Scramble Square.</figcaption>
+</figure>
 
 ## Growing Through Team Workflow
 
