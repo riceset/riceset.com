@@ -1,19 +1,20 @@
 name: Deploy Quartz site to GitHub Pages
- 
+
 on:
   push:
     branches:
       - v4
- 
+  pull_request:
+    branches:
+      - v4
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
- 
+
 concurrency:
-  group: "pages"
+  group: ${{ github.event_name == 'push' && 'pages' || format('pages-pr-{0}', github.event.pull_request.number) }}
   cancel-in-progress: false
- 
+
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -28,13 +29,21 @@ jobs:
         run: npm ci
       - name: Build Quartz
         run: npx quartz build
+      - name: Check article Markdown
+        run: npm run check:articles
       - name: Upload artifact
+        if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
- 
+
   deploy:
+    if: github.event_name == 'push'
     needs: build
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
